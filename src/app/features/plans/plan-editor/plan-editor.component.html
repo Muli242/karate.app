@@ -1,0 +1,191 @@
+<div class="page editor">
+  <!-- Aktionsleiste -->
+  <div class="bar">
+    <h2>{{ key() ? 'Plan bearbeiten' : 'Neuer Plan' }}</h2>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-primary btn-sm" [disabled]="errors().length > 0" (click)="save()">💾 Speichern</button>
+      <button type="button" class="btn btn-ghost btn-sm" [disabled]="errors().length > 0" (click)="download()"
+        title="Als JSON-Datei herunterladen">⬇ JSON</button>
+      <label class="btn btn-ghost btn-sm" title="JSON-Datei in den Editor laden">
+        📂 Öffnen
+        <input type="file" accept=".json,application/json" hidden (change)="openFile($event)">
+      </label>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="discard()">Verwerfen</button>
+    </div>
+  </div>
+
+  @if (notFound()) {
+    <p class="banner warn">Der Plan „{{ key() }}“ wurde nicht gefunden. Beim Speichern wird er neu angelegt.</p>
+  }
+  @if (restored()) {
+    <p class="banner">Ungespeicherter Entwurf wiederhergestellt. „Verwerfen“ setzt ihn zurück.</p>
+  }
+
+  <app-plan-notices [errors]="fileErrors()" />
+  @if (errors().length) {
+    <details class="problems">
+      <summary>⚠️ {{ errorTitle() }}</summary>
+      <ul>
+        @for (e of errors(); track $index) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    </details>
+  } @else {
+    <p class="ok">✔ Alle Pflichtfelder sind ausgefüllt.</p>
+  }
+
+  @let s = state();
+
+  <!-- Kopf -->
+  <section class="card">
+    <h3>Kopf</h3>
+    <div class="row">
+      <label class="narrow">Icon *
+        <input [value]="s.meta.icon" (input)="setMeta('icon', val($event))">
+      </label>
+      <label>Titel *
+        <input [value]="s.meta.title" (input)="setMeta('title', val($event))">
+      </label>
+    </div>
+    <div class="row">
+      <label>Browser-Titel (optional)
+        <input [value]="s.meta.pageTitle" (input)="setMeta('pageTitle', val($event))">
+      </label>
+      <label>planId (optional, eindeutig je Plan)
+        <input [value]="s.meta.planId" (input)="setMeta('planId', val($event))" placeholder="z. B. kihon-7-9-12"
+          autocapitalize="off" spellcheck="false">
+      </label>
+    </div>
+  </section>
+
+  <!-- Info-Box -->
+  <section class="card goal">
+    <h3>Info-Box</h3>
+    <div class="row">
+      <label>Überschrift *
+        <input [value]="s.goal.heading" (input)="setGoal('heading', val($event))">
+      </label>
+    </div>
+    <div class="row">
+      <label>Stichpunkte (eine Zeile pro Punkt)
+        <textarea rows="4" [value]="s.goal.points" (input)="setGoal('points', val($event))"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <!-- Blöcke -->
+  @for (b of s.blocks; track b.uid; let bi = $index; let firstB = $first; let lastB = $last) {
+    <details class="block" [open]="isOpen(b.uid)" (toggle)="onToggle(b.uid, $event)">
+      <summary>
+        <b>{{ b.title || '(ohne Titel)' }}</b>
+        @if (b.kanji) {
+          <span lang="ja">{{ b.kanji }}</span>
+        }
+        <small>{{ b.steps.length }} {{ b.steps.length === 1 ? 'Schritt' : 'Schritte' }}</small>
+      </summary>
+      <div class="inner">
+        <div class="row">
+          <label>Block-Titel *
+            <input [value]="b.title" (input)="setBlock(bi, 'title', val($event))">
+          </label>
+          <label class="narrow">Kanji
+            <input [value]="b.kanji" (input)="setBlock(bi, 'kanji', val($event))" lang="ja">
+          </label>
+          <label class="mid">ID *
+            <input [value]="b.id" (input)="setBlock(bi, 'id', val($event))" autocapitalize="off" spellcheck="false">
+          </label>
+          <label class="check">
+            <input type="checkbox" [checked]="b.defaultExpanded" (change)="setBlockExpanded(bi, checked($event))">
+            beim Start offen
+          </label>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn btn-ghost btn-xs" [disabled]="firstB" (click)="moveBlock(bi, -1)">↑ Block</button>
+          <button type="button" class="btn btn-ghost btn-xs" [disabled]="lastB" (click)="moveBlock(bi, 1)">↓ Block</button>
+          <button type="button" class="btn btn-ghost btn-xs danger" (click)="removeBlock(bi)">Block löschen</button>
+        </div>
+
+        @for (st of b.steps; track st.uid; let si = $index; let firstS = $first; let lastS = $last) {
+          <details class="step" [open]="isOpen(st.uid)" (toggle)="onToggle(st.uid, $event)">
+            <summary>
+              <span class="num">{{ si + 1 }}</span>
+              <b>{{ st.title || '(ohne Titel)' }}</b>
+              @if (st.ex.length) {
+                <small>ℹ️ {{ st.ex.length }}</small>
+              }
+            </summary>
+            <div class="inner">
+              <div class="row">
+                <label>Technik *
+                  <input [value]="st.title" (input)="setStep(bi, si, 'title', val($event))">
+                </label>
+                <label class="mid">ID *
+                  <input [value]="st.id" (input)="setStep(bi, si, 'id', val($event))" autocapitalize="off" spellcheck="false">
+                </label>
+              </div>
+              <div class="row">
+                <label>Ausführung (Stand → Richtung) *
+                  <textarea rows="2" [value]="st.desc" (input)="setStep(bi, si, 'desc', val($event))"></textarea>
+                </label>
+              </div>
+              <div class="row">
+                <label>Hinweis, blau (optional)
+                  <input [value]="st.tag" (input)="setStep(bi, si, 'tag', val($event))" placeholder="z. B. ✅ Hüfte: Shomen → Hanmi">
+                </label>
+              </div>
+
+              <p class="hint">
+                Anwendungs-Erklärungen (optional, max. {{ MAX_EX }}): Ohne Eintrag gibt es keinen Button „Anwendung“.
+                Mehrere werden mit a), b), c) … nummeriert.
+              </p>
+              @for (e of st.ex; track $index; let k = $index) {
+                <div class="ex">
+                  <div class="ex-head">
+                    <b>{{ st.ex.length > 1 ? letter(k) + ')' : 'Erklärung' }}</b>
+                    <button type="button" class="btn btn-ghost btn-xs danger" (click)="removeEx(bi, si, k)">entfernen</button>
+                  </div>
+                  <div class="row">
+                    <label>Erklärung *
+                      <textarea rows="2" [value]="e.general" (input)="setEx(bi, si, k, 'general', val($event))"></textarea>
+                    </label>
+                  </div>
+                  <div class="row">
+                    <label>Uke (Angriff) *
+                      <textarea rows="2" [value]="e.uke" (input)="setEx(bi, si, k, 'uke', val($event))"></textarea>
+                    </label>
+                    <label>Tori (Abwehr, Konter) *
+                      <textarea rows="2" [value]="e.tori" (input)="setEx(bi, si, k, 'tori', val($event))"></textarea>
+                    </label>
+                  </div>
+                </div>
+              }
+              <div class="acts">
+                <button type="button" class="btn btn-ghost btn-xs" [disabled]="st.ex.length >= MAX_EX" (click)="addEx(bi, si)">
+                  ＋ Erklärung
+                </button>
+              </div>
+              <div class="acts">
+                <button type="button" class="btn btn-ghost btn-xs" [disabled]="firstS" (click)="moveStep(bi, si, -1)" aria-label="Nach oben">↑</button>
+                <button type="button" class="btn btn-ghost btn-xs" [disabled]="lastS" (click)="moveStep(bi, si, 1)" aria-label="Nach unten">↓</button>
+                <button type="button" class="btn btn-ghost btn-xs" (click)="duplicateStep(bi, si)">Duplizieren</button>
+                <button type="button" class="btn btn-ghost btn-xs danger" (click)="removeStep(bi, si)">Löschen</button>
+              </div>
+            </div>
+          </details>
+        }
+        <button type="button" class="btn btn-ghost btn-sm add-step" (click)="addStep(bi)">＋ Schritt hinzufügen</button>
+      </div>
+    </details>
+  }
+
+  <button type="button" class="btn btn-primary btn-block" (click)="addBlock()">＋ Block hinzufügen</button>
+
+  <p class="hint footer-hint">
+    Der Entwurf wird automatisch gespeichert und bleibt auch beim Verlassen der Seite erhalten.
+    Schrittnummern werden beim Speichern fortlaufend vergeben, IDs bleiben stabil.
+    @if (key()) {
+      <a [routerLink]="['/plaene', key()]">Zur Ansicht</a>
+    }
+  </p>
+</div>

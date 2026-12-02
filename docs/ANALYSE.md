@@ -1,0 +1,111 @@
+# Karate App – Analyse und Stand
+
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.3.0 (Angular 18)
+
+## Ausgangslage
+
+Analysiert wurde das Archiv `Karate_Kata_App.7z`: die ursprüngliche **Vanilla-JS-PWA „Kata Trainer“ v1.1.0**
+(index.html, script.js, kata.js, style.css, serviceWorker.js, 27 Kata-PDFs).
+
+Funktionen der Altversion: Zufalls-Kata als drehbare Karte (Wischen, Button, Auswahlliste), Rückseite mit Info,
+Video- und PDF-Links, Kata des Monats, Filter-Einstellungen, Über-Seite.
+
+## Gefundene Fehler und Schwachstellen → Lösung in v2.0.0
+
+| # | Problem in v1.1.0 | Lösung |
+|---|---|---|
+| 1 | Drei Datenquellen (`kata.js`, `katas.js`, `katas.json`) mit unterschiedlichen Video-Links; geladen wurde nur `kata.js` | Eine Quelle: `public/data/katas.json` (Inhalte aus `kata.js`) |
+| 2 | Tekki Sandan: YouTube-Link stand im PDF-Feld, DKV-Link leer → PDF-Button öffnete ein Video, vorhandenes PDF nie erreichbar | Link ins DKV-Feld, PDF verknüpft |
+| 3 | Button „Bunkai“ öffnete das JKA-Kata-Video (falsch beschriftet) | Getrennt: „Video JKA“ und eigenes Feld `urlBunkai` (sonst Bunkai-Suche) |
+| 4 | Ersatz-Suche `site:youtube.com/@Kanal` funktioniert in der YouTube-Suche nicht | Suche direkt im Kanal (`/@Kanal/search?query=…`), im Button als „Suche“ markiert |
+| 5 | Service Worker „Cache-First für immer“: Updates kamen nie an; `kata.js`, PDFs, Icons fehlten im Cache, dafür ungenutzte `katas.json` | Angular Service Worker mit Versions-Hashes, Update-Hinweis, PDFs werden beim ersten Öffnen offline gespeichert |
+| 6 | Google Fonts von Google-Servern: offline keine Schrift, Datenschutz (IP-Übertragung) | Schriften lokal über `@fontsource` (nur benötigte Zeichensätze) |
+| 7 | Manifest: Erweiterungs-Feld `manifest_version`, nur ein 640×640-Icon (Textbanner, auf dem Homescreen unlesbar), Screenshot als „wide“ deklariert | Gültiges Manifest, neue Icons 192/512 + maskable + Apple-Touch-Icon aus dem Tiger-Logo, Screenshot „narrow“ |
+| 8 | `JSON.parse` ohne Fehlerbehandlung → defekter localStorage legt die App lahm | `StorageService` mit Prüfung und try/catch; App-Daten-Persistenz angefordert |
+| 9 | Kata des Monats mit lokalisiertem Text als Schlüssel („Dezember 2026“) | Schlüssel `YYYY-MM`, zusätzlich Verlauf der Vormonate |
+| 10 | Einstellungen veränderten den Filter schon beim Anklicken, auch bei „Schließen“ ohne Speichern | Arbeitskopie, Übernahme erst bei „Speichern“; Speichern gesperrt, wenn nichts ausgewählt |
+| 11 | Nach Durchlauf aller Katas konnte dieselbe Kata direkt zweimal kommen | Zufalls-Pool vermeidet direkte Wiederholung (mit Tests) |
+| 12 | „Zurück zum Trainer“ aus „Kata des Monats“ lud versteckt die Monats-Kata | Eigener Button „Im Trainer üben“; Monats-Kata im Trainer mit Abzeichen |
+| 13 | Menüpunkt „App beenden“: `window.close()` funktioniert in Browser/PWA nicht | Entfernt |
+| 14 | Zoom gesperrt (`user-scalable=no`), `100vh` auf Handys zu hoch | Zoom erlaubt, `100dvh`, Safe-Area für Notch |
+| 15 | Versionsnummer an drei Stellen verschieden (1.0.0 / 1.0.1 / 1.1.0) | Zentral in `version.ts` |
+| 16 | Embusen-SVG per `innerHTML`, Links ohne `rel="noopener"` | SVG-Komponente, sichere Links |
+| 17 | Wischgeste löste auch bei schrägem Scrollen aus; Karte nicht per Tastatur bedienbar | Nur klar horizontale Gesten; Enter/Leertaste dreht, Pfeiltasten wechseln |
+| 18 | Taikyoku-Shodan-PDF doppelt so groß formatiert, 1,36 MB | Auf A4-Höhe skaliert, Graustufen, ~200 KB |
+| 19 | Nijushiho-Kanji mit chinesischer Zeichenvariante 步 | Einheitlich 歩 (wie Gojushiho) |
+| 20 | README als UTF-16 gespeichert (unlesbar) | Neue README |
+
+Bewusst **nicht** geändert: Anzahl Moves und Dauer der Katas (Daten der App gelten als korrekt).
+
+## Architektur v2.0.0
+
+- Angular 18, Standalone Components, Signals, neue Control-Flow-Syntax, OnPush, lazy geladene Seiten
+- Hash-Routing (GitHub Pages ohne 404-Trick): `#/kata`, `#/kata-des-monats`, `#/einstellungen`, `#/ueber`
+- Alte Einstellungen (`kata_preferences`, `kata_of_the_month`) werden beim ersten Start übernommen
+- GitHub-Actions-Workflow für Pages enthalten
+
+## v2.1.0 – Trainingspläne (TrainingsplanLoader + Editor integriert)
+
+Übernommen aus `TrainingsplanLoader.html`, `TrainingsplanEditor.html`, `trainingsdaten.schema.json` und der
+Datenformat-Doku. Menüpunkt **Trainingspläne**, Routen `#/plaene`, `#/plaene/neu`, `#/plaene/<planId>`,
+`#/plaene/<planId>/bearbeiten`. Das JSON-Format ist unverändert, vorhandene Dateien lassen sich direkt importieren.
+
+| # | Problem in Loader/Editor | Lösung |
+|---|---|---|
+| 1 | Schema erlaubte bei `explanation` nur ein Objekt, Loader und Doku auch Listen (1–20) → VS Code meldete gültige Dateien als fehlerhaft | Schema korrigiert (`oneOf` Objekt oder Liste 1–20) |
+| 2 | Zwei getrennte Prüfungen mit unterschiedlichen Regeln (Editor: Block- und Schritt-IDs gemeinsam, Loader getrennt) | Eine gemeinsame Prüfung für Import, Ansicht und Editor |
+| 3 | Loader konnte nur einen Plan halten | Beliebig viele Pläne mit Übersicht, Import (auch mehrere Dateien), Export, Löschen |
+| 4 | Editor → Loader nur über Download und erneutes Laden | „Speichern“ übernimmt den Plan direkt in die App |
+| 5 | Editor baute bei jedem Klick die ganze Seite neu auf (Fokus und Scrollposition gingen verloren) | Angular-Komponente mit stabilen internen Kennungen |
+| 6 | Datei irgendwo ins Editor-Fenster gezogen → Entwurf ohne Rückfrage ersetzt | Laden nur über „📂 Öffnen“, mit Rückfrage |
+| 7 | Nur ein Editor-Entwurf für alles | Entwurf je Plan, wird beim Öffnen wiederhergestellt |
+| 8 | Auf-/Zuklapp-Zustand als je ein localStorage-Eintrag pro Karte, wurde nie aufgeräumt | Ein Eintrag je Plan, wird mit dem Plan gelöscht |
+| 9 | Automatisches Laden von `trainingsdaten.json` nur über Webserver | Optional mitgelieferte Pläne über `public/data/plans/index.json` |
+| 10 | Drucken: nur sichtbarer Ausschnitt in der App-Hülle | Druckansicht über alle Seiten, alles aufgeklappt, ohne Bedienelemente |
+| 11 | Eigenes helles Design | An das dunkle App-Design angepasst (Schrittnummern rot, Hinweise blau, Info-Box grün) |
+
+Neue Tests: Plan-Prüfung (9) und Editor-Rundlauf Plan → Editor → Plan (5).
+
+## v2.2.0 – Startseite und Karate-Fibel
+
+- **Startseite** (`#/`): Kacheln Kata-Zufallsgenerator, Trainingspläne, Karate-Fibel; darunter die Kata des Monats.
+  Menü: Start, Kata-Trainer, Kata des Monats, Trainingspläne, Karate-Fibel, Einstellungen, Über.
+- **Fibel** (`#/fibel`, `#/fibel/<kapitel>?eintrag=<id>`): aus `karate_fibel.html` in `public/data/fibel.json` überführt
+  (10 Kapitel, 47 Einträge in Kap. 1–9). Suche über alle Einträge inkl. Kata, Inhaltsverzeichnis mit aufklappbaren
+  Einträgen, Sprungleiste je Kapitel, Vor/Zurück, Druckansicht. Wird erst beim Öffnen geladen.
+- **Kata-Kapitel aus App-Daten**: Übersichtstabelle und 27 Kata-Einträge nutzen `katas.json` (Reihenfolge, Kanji,
+  Bedeutung, Dauer, Moves, Embusen-Grafik, Video-/PDF-Links). Aus der Fibel stammen nur Untertitel und Beschreibung.
+  Querverweise: Fibel → „Im Trainer üben“, Trainer-Kartenrückseite → „📖 In der Fibel“.
+- **Bilder** optional in `public/img/fibel/` (gleiche Namen wie bisher); fehlende werden ausgeblendet.
+- Das Umschalten auf das helle „Trainingsplan-Design“ der Fibel entfällt – die Fibel nutzt das App-Design.
+
+| # | Problem in der Fibel | Lösung |
+|---|---|---|
+| 1 | Kata-Daten abweichend von der App (Moves bei Bassai Sho, Kanku Sho, Jitte, Jiin, Chinte, Meikyo, Wankan; Kanji bei Taikyoku Shodan 太初→太極, Bassai, Sochin; Dauer „ca. 45s“ u. ä.; Embusen-Grafiken teils falsch) | Kata-Kapitel vollständig aus `katas.json` |
+| 2 | Happo-Infografik war per `data-chapter` Kapitel 10 zugeordnet | Kapitel 9 |
+| 3 | Shoto Niju Kun Nr. 19: Kanji (線の伸縮、体の軽重) passten nicht zur Lesung „Chikara no …“ | 力の強弱、体の伸縮、技の緩急を忘るな, Übersetzung angepasst |
+| 4 | Shoto Niju Kun Nr. 14: Kyo/Jitsu vertauscht („Fülle (Kyo)“) | Leere (Kyo) und Fülle (Jitsu) |
+| 5 | Inline-Styles, `onerror`-Handler, eine 114-KB-Datei mit Bildern im Nebenordner | Saubere Daten (JSON), Bilder optional und offline erst bei Bedarf |
+
+**Zu prüfen (App-Daten):** Die Fibel nannte bei einigen Kata andere Moves als die App (u. a. Kanku Sho 47 statt 39,
+Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; bei Abweichungen nur `katas.json` ändern.
+
+## v2.3.0 – Umschaltbare Designs
+
+- Drei Designs: **Dojo Dunkel** (Standard), **Trainingsplan** (Light Green nach Style-Dokumentation), **Hell & Blau** (neu, schlicht).
+- Auswahl im Menü (kompakt) und in den Einstellungen; gespeichert, vor dem App-Start gesetzt (kein Aufflackern),
+  Statusleistenfarbe passt sich an. Details und Regeln: `docs/DESIGNS.md`.
+- Alle ~90 festen Farbwerte in Komponenten durch Design-Variablen ersetzt.
+- Kontrast geprüft (≥ 4,5 : 1). Dabei im dunklen Design Rot für kleine Schrift leicht aufgehellt (`#f87171`) und
+  Buttons leicht abgedunkelt (`#dc2626`) – vorher 3,8–3,9 : 1.
+- Einstellungen: Seite scrollt als Ganzes, „Speichern“ bleibt unten sichtbar. Menü scrollt auf kleinen Handys.
+
+## Offene Punkte / nächste Schritte
+
+1. Projekt lokal bauen (`npm install`, `npm start`) und auf dem Handy testen
+2. Repository anlegen, Pages-Quelle auf „GitHub Actions“ stellen
+3. Plan-Datei `kihon_bunkai_7_9_12.json` importieren (oder als mitgelieferten Plan in `public/data/plans/` aufnehmen)
+4. Bilder der Fibel nach `public/img/fibel/` kopieren
+5. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
+6. Zusammenführung mit dem Fitness-Trainer (Workouts/Trainings) als weiterer Menüpunkt
+7. Optional: Kanji-Schrift auf die verwendeten Zeichen reduzieren, damit sie auch beim allerersten Start offline da ist

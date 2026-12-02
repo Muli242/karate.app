@@ -1,0 +1,61 @@
+/** Karate-Fibel – Struktur von public/data/fibel.json (erzeugt aus karate_fibel.html) */
+
+export interface FibelEntry {
+  id: string;
+  /** entry = Begriffskarte, box = Infobox (z. B. Dojo-Kun) */
+  kind: 'entry' | 'box';
+  /** Farbvariante: ethik, principle, biomechanics, bunkai, raum, fussarbeit bzw. orange, teal */
+  variant: string;
+  icon?: string;
+  title: string;
+  subtitle: string;
+  kanji: string;
+  /** Inhalt als einfaches HTML (p, ul, ol, li, strong, em, br, div) */
+  html: string;
+  /** Reiner Text für die Suche */
+  text: string;
+  /** Dateiname in public/img/fibel/ (optional) */
+  image?: string;
+}
+
+export interface FibelChapter {
+  id: string;
+  number: number;
+  title: string;
+  kanji: string;
+  entries: FibelEntry[];
+  /** true: Kata-Kapitel – Inhalte kommen aus den Kata-Daten der App */
+  kata?: boolean;
+}
+
+export interface FibelKataText {
+  subtitle: string;
+  description: string;
+}
+
+export interface FibelData {
+  title: string;
+  kanji: string;
+  subtitle: string;
+  cover?: string;
+  chapters: FibelChapter[];
+  /** Fibel-Texte je Kata-ID (Stammdaten wie Kanji, Moves, Dauer kommen aus katas.json) */
+  kata: Record<string, FibelKataText>;
+}
+
+export interface FibelSearchHit {
+  chapterId: string;
+  chapterNumber: number;
+  entryId: string;
+  title: string;
+  kanji: string;
+  snippet: string;
+}
+
+/** Element-ID eines Eintrags auf der Kapitelseite */
+export const fibelAnchor = (entryId: string): string => `fibel-${entryId}`;
+export const kataEntryId = (kataId: string): string => `kata-${kataId}`;
+export const KATA_OVERVIEW_ID = 'kata-uebersicht';
+
+/** Kapitel der Fibel mit den Kata (für Verweise aus anderen Bereichen) */
+export const FIBEL_KATA_CHAPTER = 'kapitel-10';

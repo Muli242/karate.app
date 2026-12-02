@@ -1,0 +1,39 @@
+<div class="settings">
+  <section class="panel">
+    <h2>Einstellungen</h2>
+
+    <h3 class="section">Design</h3>
+    <app-theme-picker />
+    <p class="muted hint">Wird sofort übernommen und gespeichert.</p>
+
+    <h3 class="section">Kata-Zufallsgenerator</h3>
+    <p class="muted subtitle">Welche Katas soll der Zufallsgenerator vorschlagen?</p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ghost btn-sm" (click)="selectAll()">Alle</button>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="selectNone()">Keine</button>
+      <span class="count" aria-live="polite">{{ count() }} / {{ total() }}</span>
+    </div>
+
+    <ul class="list">
+      @for (k of data.katas(); track k.id) {
+        <li>
+          <label class="item">
+            <input type="checkbox" [checked]="included().has(k.id)" (change)="toggle(k.id)">
+            <span class="item-name">{{ k.name }}</span>
+            <span class="item-kanji" lang="ja">{{ k.kanji }}</span>
+          </label>
+        </li>
+      }
+    </ul>
+
+    @if (count() === 0) {
+      <p class="warning" role="alert">Bitte mindestens eine Kata auswählen.</p>
+    }
+
+    <div class="footer">
+      <button type="button" class="btn btn-ghost" (click)="cancel()">Abbrechen</button>
+      <button type="button" class="btn btn-primary" [disabled]="count() === 0" (click)="save()">Speichern</button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,71 @@
+<div class="page">
+  <div class="title-row">
+    <h2 class="page-title">Trainingspläne</h2>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="help.open()">❓ Hilfe</button>
+  </div>
+
+  <app-plan-notices [errors]="errors()" [warnings]="warnings()" />
+  @if (info(); as msg) {
+    <p class="info" role="status">✔ {{ msg }}</p>
+  }
+  @if (!store.persistent()) {
+    <p class="info warn">Der Browser-Speicher ist nicht verfügbar – Pläne gelten nur für diese Sitzung.</p>
+  }
+
+  @if (store.plans().length) {
+    <ul class="plans">
+      @for (p of store.plans(); track p.key) {
+        <li class="plan">
+          <a class="plan-main" [routerLink]="['/plaene', p.key]">
+            <span class="plan-icon" aria-hidden="true">{{ p.plan.meta.icon }}</span>
+            <span class="plan-text">
+              <span class="plan-title">{{ p.plan.meta.title }}</span>
+              <span class="plan-meta">{{ p.plan.blocks.length }} Blöcke · {{ countSteps(p.plan) }} Techniken</span>
+            </span>
+          </a>
+          <div class="plan-actions">
+            <a class="btn btn-ghost btn-sm" [routerLink]="['/plaene', p.key, 'bearbeiten']" aria-label="Bearbeiten">✏️</a>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="export(p)" aria-label="Als JSON exportieren">⬇</button>
+            <button type="button" class="btn btn-ghost btn-sm danger" (click)="remove(p)" aria-label="Löschen">🗑</button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty muted">
+      Noch keine Trainingspläne vorhanden. Importiere eine JSON-Datei (z. B. <code>kihon_bunkai_7_9_12.json</code>)
+      oder erstelle einen neuen Plan.
+    </p>
+  }
+
+  <div class="drop" [class.over]="dragOver()" (dragover)="onDragOver($event)" (dragleave)="dragOver.set(false)"
+    (drop)="onDrop($event)">
+    <p>JSON-Datei hierher ziehen oder auswählen</p>
+    <div class="drop-actions">
+      <label class="btn btn-primary">
+        📂 Importieren
+        <input type="file" accept=".json,application/json" multiple hidden (change)="onFileInput($event)">
+      </label>
+      <a class="btn btn-ghost" routerLink="/plaene/neu">＋ Neuer Plan</a>
+    </div>
+  </div>
+
+  @if (bundled().length) {
+    <section class="bundled">
+      <h3>Mitgelieferte Pläne</h3>
+      @for (b of bundled(); track b.file) {
+        <div class="bundled-item">
+          <span>
+            <strong>{{ b.title }}</strong>
+            @if (b.description) {
+              <br><span class="muted">{{ b.description }}</span>
+            }
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="addBundled(b)">Hinzufügen</button>
+        </div>
+      }
+    </section>
+  }
+</div>
+
+<app-plan-help-dialog #help />

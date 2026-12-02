@@ -1,0 +1,85 @@
+<section class="trainer">
+  <div class="selector">
+    <label class="visually-hidden" for="kata-select">Kata auswählen</label>
+    <select id="kata-select" class="select" (change)="onSelect($event)">
+      <option value="" disabled [selected]="!kata()">Kata wählen …</option>
+      @for (k of data.katas(); track k.id) {
+        <option [value]="k.id" [selected]="k.id === kata()?.id">{{ k.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="card-area" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+    @let k = kata();
+    <div class="kata-card {{ anim() }}" [class.flipped]="flipped()" tabindex="0"
+      [attr.aria-label]="k ? (flipped() ? 'Details zu ' + k.name + ', antippen zum Zurückdrehen' : k.name + ', antippen für Details') : null"
+      (click)="toggleFlip()" (keydown)="onCardKey($event)">
+      <div class="card-inner">
+
+        <!-- Vorderseite -->
+        <div class="face front" [attr.aria-hidden]="flipped()">
+          <div class="kanji" lang="ja">{{ k?.kanji ?? '空手' }}</div>
+          <div class="name">{{ k?.name ?? 'Bereit' }}</div>
+          <div class="meaning">{{ k?.meaning ?? 'Tippe den Button oder wische' }}</div>
+          @if (isMonthKata()) {
+            <span class="badge">Kata des Monats</span>
+          }
+
+          <dl class="stats">
+            <div class="stat">
+              <dt>Dauer</dt>
+              <dd>{{ k?.durationLabel ?? '--:--' }}</dd>
+            </div>
+            <div class="stat">
+              <dt>Moves</dt>
+              <dd>{{ k?.movements ?? '--' }}</dd>
+            </div>
+            <div class="stat">
+              <dt>Embusen</dt>
+              <dd>
+                @if (k) {
+                  <app-embusen-icon [type]="k.embusen" />
+                } @else {
+                  --
+                }
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Rückseite -->
+        <div class="face back" [attr.aria-hidden]="!flipped()">
+          @if (k) {
+            <h3 class="back-title">{{ k.name }}</h3>
+            <div class="accent-line"></div>
+            <p class="info">{{ k.info }}</p>
+            <div class="links">
+              @for (link of k.links; track link.label) {
+                <a class="link" [class.link-pdf]="link.kind === 'pdf'" [href]="link.url" target="_blank"
+                  rel="noopener noreferrer" [attr.tabindex]="flipped() ? null : -1"
+                  (click)="$event.stopPropagation()">
+                  <span class="link-icon" aria-hidden="true">{{ link.kind === 'pdf' ? '📄' : '▶' }}</span>
+                  {{ link.label }}
+                  @if (link.isSearch) {
+                    <span class="link-hint">Suche</span>
+                  }
+                </a>
+              }
+              <a class="link link-fibel" [routerLink]="['/fibel', FIBEL_KATA_CHAPTER]"
+                [queryParams]="{ eintrag: kataEntryId(k.id) }" [attr.tabindex]="flipped() ? null : -1"
+                (click)="$event.stopPropagation()">
+                <span class="link-icon" aria-hidden="true">📖</span> In der Fibel
+              </a>
+            </div>
+            <span class="flip-hint">⟲ Antippen zum Zurückdrehen</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="next-btn" (click)="next('pop')">Nächste Kata</button>
+    <p class="hint">Oder nach links / rechts wischen</p>
+  </div>
+</section>

@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Karate-Do Trainer – globale Styles und Designs
+   Designs werden über <html data-theme="…"> umgeschaltet (ThemeService).
+   Komponenten verwenden ausschließlich die Variablen unten – keine festen Farben.
+   ========================================================================== */
+
+/* ---------- Gemeinsame Werte ---------- */
+:root {
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --content-max: 500px;
+  --font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-kanji: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --on-accent: #fff;
+}
+
+/* Abgeleitete Werte – je Design neu berechnet */
+:root,
+[data-theme] {
+  --accent-glow: color-mix(in srgb, var(--accent) var(--glow-strength, 50%), transparent);
+  --v-default: var(--accent);
+}
+
+/* ---------- Design 1: Dojo Dunkel (Standard, bisheriges Design) ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f172a;
+  --bg-elevated: #1e293b;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+  --surface: rgb(30 41 59 / 0.7);
+  --border: color-mix(in srgb, var(--text) 10%, transparent);
+  --text: #f1f5f9;
+  --text-strong: #fff;
+  --text-muted: #94a3b8;
+  --accent: #ef4444;
+  /* Etwas kräftiger bzw. heller als der Akzent – für ausreichenden Kontrast (≥ 4,5 : 1) */
+  --accent-strong: #dc2626;
+  --accent-text: #f87171;
+  --kanji-accent: #d4d96a;
+  --kanji-shadow: 0 4px 20px rgb(0 0 0 / 0.8), 0 0 40px rgb(239 68 68 / 0.2);
+  --box-bg: rgb(24 34 42 / 0.85);
+  /* Schatten/Vertiefungen: RGB-Basis und Stärke */
+  --shade: 0 0 0;
+  --shade-k: 1;
+  --logo-filter: invert(1) brightness(1.5) drop-shadow(0 0 8px rgb(255 255 255 / 0.3));
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  /* Statusfarben */
+  --success: #34d399;
+  --success-bg: rgb(52 211 153 / 0.1);
+  --info: #7bb8f0;
+  --danger: #e74c3c;
+  --danger-bg: #3a1d1d;
+  --danger-text: #f1a39a;
+  --warn: #e0b33a;
+  --warn-bg: #3a3010;
+  --warn-text: #f0d98a;
+  /* Farbvarianten der Fibel-Karten */
+  --v-ethik: #f97316;
+  --v-principle: #a855f7;
+  --v-biomechanics: #22c55e;
+  --v-bunkai: #06b6d4;
+  --v-raum: #14b8a6;
+  --v-fussarbeit: #a1887f;
+}
+
+/* ---------- Design 2: Trainingsplan (Light Green, nach Style-Dokumentation) ---------- */
+[data-theme='training'] {
+  color-scheme: light;
+
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --radius-lg: 16px;
+  --bg: #f8f9fa;
+  --bg-elevated: #fff;
+  --bg-gradient: linear-gradient(#f8f9fa, #f8f9fa);
+  --surface: #fff;
+  --border: #e0e0e0;
+  --text: #333;
+  --text-strong: #2c3e50;
+  --text-muted: #666;
+  /* Petrol als Hauptakzent; dunkleres Petrol für Text und Flächen mit weißer Schrift (Kontrast) */
+  --accent: #16a085;
+  --accent-strong: #0e7a65;
+  --accent-text: #0e7a65;
+  --glow-strength: 25%;
+  --kanji-shadow: none;
+  --kanji-accent: #2c3e50;
+  --box-bg: #e8f8f5;
+  --shade: 0 0 0;
+  --shade-k: 0.25;
+  --logo-filter: none;
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --success: #0e7a65;
+  --success-bg: #e8f8f5;
+  --info: #1f6fb0;
+  --danger: #e74c3c;
+  --danger-bg: #fdf2f2;
+  --danger-text: #a93226;
+  --warn: #f0ad00;
+  --warn-bg: #fff8e1;
+  --warn-text: #6b4a00;
+  /* Funktionale Zuordnung laut Style-Dokumentation: Petrol, Schiefergrau, Signalrot */
+  --v-ethik: #e74c3c;
+  --v-principle: #2c3e50;
+  --v-biomechanics: #16a085;
+  --v-bunkai: #16a085;
+  --v-raum: #16a085;
+  --v-fussarbeit: #2c3e50;
+}
+
+/* ---------- Design 3: Hell & Blau (schlicht) ---------- */
+[data-theme='blue'] {
+  color-scheme: light;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --bg: #f3f6fb;
+  --bg-elevated: #fff;
+  --bg-gradient: linear-gradient(180deg, #e9f0fb 0%, #f3f6fb 35%);
+  --surface: #fff;
+  --border: #dbe3ee;
+  --text: #1e293b;
+  --text-strong: #0f2a5c;
+  --text-muted: #5b6b80;
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-text: #1d4ed8;
+  --glow-strength: 20%;
+  --kanji-shadow: none;
+  --kanji-accent: #1e40af;
+  --box-bg: #eef4ff;
+  --shade: 15 23 42;
+  --shade-k: 0.3;
+  --logo-filter: none;
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --success: #047857;
+  --success-bg: #ecfdf5;
+  --info: #2563eb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-text: #991b1b;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --warn-text: #92400e;
+  --v-ethik: #ea580c;
+  --v-principle: #7c3aed;
+  --v-biomechanics: #059669;
+  --v-bunkai: #0891b2;
+  --v-raum: #0d9488;
+  --v-fussarbeit: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* 100dvh statt 100vh: korrekt auch bei ein-/ausblendender Browserleiste auf dem Handy */
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-main);
+  color: var(--text);
+  background: var(--bg-gradient) fixed;
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.btn-sm {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-xs {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+a.btn,
+label.btn {
+  text-decoration: none;
+}
+
+.page-title {
+  color: var(--accent-text);
+  font-size: 1.35rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- Auswahlfeld ---------- */
+
+.select {
+  width: 100%;
+  max-width: 260px;
+  padding: 0.75rem 2.5rem 0.75rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgb(var(--shade) / calc(0.2 * var(--shade-k)));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
+
+  option {
+    background: var(--bg);
+    color: var(--text);
+  }
+}
+
+/* Host-Element gerouteter Seiten: füllt den Inhaltsbereich, Seite scrollt innen */
+.route-host {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- Glas-Panel (Seiten wie "Über", "Kata des Monats") ---------- */
+
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  animation: fade-in 0.4s ease;
+}
+
+.panel {
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 25px 50px -12px rgb(var(--shade) / calc(0.5 * var(--shade-k)));
+
+  h2 {
+    margin-bottom: 1rem;
+    color: var(--accent-text);
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  p,
+  li {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
+
+  ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.divider {
+  height: 1px;
+  margin: 1.5rem 0;
+  background: var(--border);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Auf größeren Bildschirmen (Tablet) mehr Platz nutzen */
+@media (min-width: 768px) {
+  :root {
+    --content-max: 640px;
+  }
+}
+
+/* Druck (z. B. Trainingspläne): ganze Seite statt nur des sichtbaren Ausschnitts, ohne App-Rahmen */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .app-header,
+  .nav-overlay,
+  .update-banner {
+    display: none !important;
+  }
+
+  .app,
+  .app-main,
+  .route-host,
+  .page {
+    display: block !important;
+    height: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,244 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 20px rgb(var(--shade) / calc(0.35 * var(--shade-k)));
+
+  h2 {
+    font-size: 1.05rem;
+  }
+}
+
+.bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.banner {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--info) 10%, transparent);
+  font-size: 0.88rem;
+
+  &.warn {
+    border-color: var(--warn);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+}
+
+.problems {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 0.85rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+  }
+}
+
+.ok {
+  margin-bottom: 0.75rem;
+  color: var(--success);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card {
+  margin-bottom: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  &.goal {
+    border-left: 4px solid var(--success);
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+label {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &.narrow {
+    flex: 0 1 90px;
+  }
+
+  &.mid {
+    flex: 0 1 150px;
+  }
+
+  &.check {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-end;
+    padding-bottom: 0.5rem;
+
+    input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent);
+    }
+  }
+}
+
+input:not([type='checkbox']),
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--shade) / calc(0.25 * var(--shade-k)));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+
+  &:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+details {
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+details.block {
+  border-left: 4px solid var(--accent);
+}
+
+details.step {
+  margin: 0.5rem 0 0;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--shade) / calc(0.2 * var(--shade-k)));
+}
+
+summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  list-style-position: inside;
+
+  small {
+    color: var(--text-muted);
+  }
+
+  span[lang='ja'] {
+    color: var(--accent-text);
+    font-family: var(--font-kanji);
+  }
+}
+
+.inner {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+}
+
+.danger {
+  color: var(--danger-text);
+}
+
+.ex {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.hint {
+  margin: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+
+  a {
+    color: var(--accent-text);
+  }
+}
+
+.add-step {
+  margin-top: 0.6rem;
+}
+
+.footer-hint {
+  margin-top: 1rem;
+}

@@ -1,0 +1,98 @@
+@if (entry(); as e) {
+  @let plan = e.plan;
+  <div class="page plan-page">
+    <header class="plan-header">
+      <span class="plan-icon" aria-hidden="true">{{ plan.meta.icon }}</span>
+      <h2 class="plan-title">{{ plan.meta.title }}</h2>
+    </header>
+
+    <section class="goal">
+      <h3>{{ plan.goal.heading }}</h3>
+      @if (plan.goal.points.length) {
+        <ul>
+          @for (p of plan.goal.points; track $index) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+      }
+    </section>
+
+    <div class="toolbar">
+      <button type="button" class="tool" (click)="setAll(true)">Alle ausklappen</button>
+      <button type="button" class="tool" (click)="setAll(false)">Alle einklappen</button>
+      <span class="spacer"></span>
+      <a class="tool" [routerLink]="['/plaene', e.key, 'bearbeiten']" title="Plan bearbeiten">✏️<span class="label"> Bearbeiten</span></a>
+      <button type="button" class="tool" (click)="export()" title="Als JSON exportieren">⬇<span class="label"> Export</span></button>
+      <button type="button" class="tool" (click)="print()" title="Drucken">🖨<span class="label"> Drucken</span></button>
+      <button type="button" class="tool" (click)="help.open()" title="Hilfe">❓</button>
+    </div>
+
+    <div class="blocks">
+      @for (block of plan.blocks; track block.id; let bIdx = $index) {
+        @let open = isOpen(block);
+        <section class="block" [class.expanded]="open">
+          <h3 class="block-heading">
+            <button type="button" class="block-header" [attr.aria-expanded]="open" [attr.aria-controls]="'panel-' + bIdx"
+              (click)="toggleBlock(block)">
+              <span class="block-title-group">
+                <span class="block-title">{{ block.title }}</span>
+                @if (block.kanji) {
+                  <span class="block-kanji" lang="ja">{{ block.kanji }}</span>
+                }
+              </span>
+              <span class="collapse" aria-hidden="true">{{ open ? '▲ Einklappen' : '▼ Ausklappen' }}</span>
+            </button>
+          </h3>
+
+          <div class="steps" [id]="'panel-' + bIdx">
+            @for (step of block.steps; track step.id; let sIdx = $index) {
+              @let ex = explanationsOf(step);
+              @let exOpen = ex.length > 0 && isStepOpen(step.id);
+              <div class="step" [class.info-open]="exOpen">
+                <span class="num" aria-hidden="true">{{ step.number }}</span>
+                <div class="step-body">
+                  <div class="step-title">{{ step.title }}</div>
+                  <div class="step-desc">{{ step.desc }}</div>
+                  @if (step.tag) {
+                    <span class="step-tag">{{ step.tag }}</span>
+                  }
+                  @if (ex.length) {
+                    <button #openBtn type="button" class="info-btn" [attr.aria-expanded]="exOpen"
+                      [attr.aria-controls]="'expl-' + bIdx + '-' + sIdx" (click)="setStepOpen(step.id, true, closeBtn)">
+                      ℹ️ Anwendung
+                    </button>
+                    <div class="explanation" [id]="'expl-' + bIdx + '-' + sIdx">
+                      @for (x of ex; track $index; let k = $index) {
+                        <div class="expl-item">
+                          @if (ex.length > 1) {
+                            <span class="expl-letter">{{ letter(k) }})</span>
+                          }
+                          <div class="expl-body">
+                            <div><strong>Erklärung:</strong> {{ x.general }}</div>
+                            <div><strong>Tori:</strong> {{ x.tori }}</div>
+                            <div><strong>Uke:</strong> {{ x.uke }}</div>
+                          </div>
+                        </div>
+                      }
+                      <button #closeBtn type="button" class="close-btn" aria-label="Anwendung schließen"
+                        (click)="setStepOpen(step.id, false, openBtn)">✖ Schließen</button>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+  <app-plan-help-dialog #help />
+} @else {
+  <div class="page">
+    <section class="panel">
+      <h2>Plan nicht gefunden</h2>
+      <p>Dieser Trainingsplan ist in der App nicht (mehr) gespeichert.</p>
+      <a class="btn btn-primary btn-block back" routerLink="/plaene">Zur Übersicht</a>
+    </section>
+  </div>
+}

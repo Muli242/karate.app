@@ -1,0 +1,85 @@
+<div class="page">
+  @if (fibel.data(); as d) {
+    <header class="cover">
+      @if (d.cover && !coverFailed()) {
+        <img class="cover-img" [src]="'img/fibel/' + d.cover" alt="Karate-Fibel Deckblatt" (error)="coverFailed.set(true)">
+      } @else {
+        <div class="cover-text">
+          <span class="cover-kanji" lang="ja">{{ d.kanji }}</span>
+          <h2>{{ d.title }}</h2>
+        </div>
+      }
+      <p class="cover-sub">{{ d.subtitle }}</p>
+    </header>
+
+    <div class="search">
+      <label class="visually-hidden" for="fibel-search">In der Fibel suchen</label>
+      <input #q id="fibel-search" type="search" placeholder="🔍 Suchen, z. B. Kiba, Hikite, 分解 …" autocomplete="off"
+        [value]="query()" (input)="onQuery($event)">
+      @if (query()) {
+        <button type="button" class="clear" aria-label="Suche löschen" (click)="clear(q)">✕</button>
+      }
+    </div>
+
+    @if (searching()) {
+      <section class="results" aria-live="polite">
+        <p class="muted count">{{ hits().length }} Treffer{{ hits().length >= 40 ? ' (die ersten 40)' : '' }}</p>
+        @for (h of hits(); track h.chapterId + h.entryId) {
+          <a class="hit" [routerLink]="['/fibel', h.chapterId]" [queryParams]="{ eintrag: h.entryId }">
+            <span class="hit-head">
+              <span class="hit-title">{{ h.title }}</span>
+              @if (h.kanji) {
+                <span class="hit-kanji" lang="ja">{{ h.kanji }}</span>
+              }
+              <span class="hit-chapter">Kap. {{ h.chapterNumber }}</span>
+            </span>
+            <span class="hit-snippet">{{ h.snippet }}</span>
+          </a>
+        } @empty {
+          <p class="muted">Nichts gefunden. Tipp: Teilwörter genügen, Groß-/Kleinschreibung und Makrons (ō) sind egal.</p>
+        }
+      </section>
+    } @else {
+      <nav class="toc" aria-label="Inhaltsverzeichnis">
+        @for (c of d.chapters; track c.id) {
+          @let open = expanded().has(c.id);
+          <div class="chapter" [class.open]="open">
+            <div class="chapter-row">
+              <a class="chapter-link" [routerLink]="['/fibel', c.id]">
+                <span class="chapter-num">{{ c.number }}</span>
+                <span class="chapter-title">{{ c.title }}</span>
+                <span class="chapter-kanji" lang="ja">{{ c.kanji }}</span>
+              </a>
+              <button type="button" class="expand" [attr.aria-expanded]="open"
+                [attr.aria-label]="(open ? 'Einträge ausblenden: ' : 'Einträge anzeigen: ') + c.title" (click)="toggle(c.id)">
+                {{ open ? '▲' : '▼' }}
+              </button>
+            </div>
+            @if (open) {
+              <ul class="entries">
+                @if (c.kata) {
+                  <li><a [routerLink]="['/fibel', c.id]" [queryParams]="{ eintrag: KATA_OVERVIEW_ID }">Übersicht aller Kata</a></li>
+                  @for (k of katas.katas(); track k.id; let i = $index) {
+                    <li><a [routerLink]="['/fibel', c.id]" [queryParams]="{ eintrag: kataEntryId(k.id) }">{{ i + 1 }}. {{ k.name }}</a></li>
+                  }
+                } @else {
+                  @for (e of c.entries; track e.id) {
+                    <li><a [routerLink]="['/fibel', c.id]" [queryParams]="{ eintrag: e.id }">{{ e.icon ? e.icon + ' ' : '' }}{{ e.title }}</a></li>
+                  }
+                }
+              </ul>
+            }
+          </div>
+        }
+      </nav>
+    }
+  } @else if (fibel.error()) {
+    <section class="panel">
+      <h2>Fibel nicht verfügbar</h2>
+      <p>{{ fibel.error() }}</p>
+      <button type="button" class="btn btn-primary btn-block retry" (click)="reload()">Erneut versuchen</button>
+    </section>
+  } @else {
+    <p class="muted loading">Fibel wird geladen …</p>
+  }
+</div>

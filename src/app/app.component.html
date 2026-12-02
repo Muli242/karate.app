@@ -1,0 +1,52 @@
+<div class="app">
+  <header class="app-header">
+    <a class="brand" routerLink="/" aria-label="Zur Startseite">
+      <img src="img/shotokan_tiger.svg" alt="" class="brand-logo" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-title">Karate-Do</span>
+        <span class="brand-subtitle">Shotokan Karate</span>
+      </span>
+    </a>
+    <button type="button" class="icon-btn menu-btn" aria-label="Menü öffnen" aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(true)">
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <nav id="main-nav" class="nav-overlay" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''">
+    <button type="button" class="nav-close" aria-label="Menü schließen" (click)="closeMenu()">&times;</button>
+    <ul class="nav-links">
+      @for (item of nav; track item.path) {
+        <li>
+          <a class="nav-link" [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.path === '/' }" ariaCurrentWhenActive="page"
+            (click)="closeMenu()">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+    <div class="nav-theme">
+      <p class="nav-theme-label">Design</p>
+      <app-theme-picker [compact]="true" />
+    </div>
+    <p class="nav-footer">Shotokan Karate-Do</p>
+  </nav>
+
+  @if (updates.updateReady()) {
+    <div class="update-banner" role="status">
+      <span>Neue Version verfügbar.</span>
+      <button type="button" class="btn btn-primary btn-sm" (click)="updates.activate()">Aktualisieren</button>
+    </div>
+  }
+
+  <main class="app-main">
+    @if (data.error(); as error) {
+      <section class="panel error-panel" role="alert">
+        <h2>Fehler beim Laden</h2>
+        <p>{{ error }}</p>
+        <button type="button" class="btn btn-primary" (click)="reload()">Neu laden</button>
+      </section>
+    } @else {
+      <router-outlet />
+    }
+  </main>
+</div>

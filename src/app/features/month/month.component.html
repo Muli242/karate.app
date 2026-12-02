@@ -1,0 +1,41 @@
+<div class="page">
+  <section class="panel">
+    <h2>Kata des Monats</h2>
+    <p class="month">{{ monthLabel }}</p>
+
+    <div class="selector">
+      <label class="visually-hidden" for="month-select">Kata des Monats wählen</label>
+      <select id="month-select" class="select" (change)="onSelect($event)">
+        <option value="" [selected]="!selected()">Kata wählen …</option>
+        @for (k of data.sortedByName(); track k.id) {
+          <option [value]="k.id" [selected]="k.id === selected()?.id">{{ k.name }}</option>
+        }
+      </select>
+    </div>
+
+    @if (selected(); as k) {
+      <div class="current">
+        <span class="label">Aktuelle Auswahl</span>
+        <span class="kanji" lang="ja">{{ k.kanji }}</span>
+        <h3 class="name">{{ k.name }}</h3>
+        <p class="muted">{{ k.meaning }} · {{ k.movements }} Moves</p>
+        <button type="button" class="btn btn-primary btn-block" (click)="practice()">Im Trainer üben</button>
+      </div>
+    }
+
+    <div class="divider"></div>
+    <p class="muted note">
+      Die Kata des Monats hilft dir, dich einen ganzen Monat lang intensiv auf eine Form zu konzentrieren.
+      Im Trainer ist sie mit einem Abzeichen markiert.
+    </p>
+
+    @if (history().length) {
+      <h3>Bisherige Katas des Monats</h3>
+      <ul class="history">
+        @for (h of history(); track h.month) {
+          <li><span class="muted">{{ h.month }}</span><span>{{ h.name }}</span></li>
+        }
+      </ul>
+    }
+  </section>
+</div>

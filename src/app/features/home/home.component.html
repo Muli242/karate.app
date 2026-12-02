@@ -1,0 +1,35 @@
+<div class="page home">
+  <section class="hero">
+    <img src="img/shotokan_tiger.svg" alt="" class="hero-logo" width="96" height="96">
+    <p class="hero-kanji" lang="ja">空手道</p>
+    <h2 class="hero-title">{{ greeting }}! Was trainierst du heute?</h2>
+  </section>
+
+  <nav class="tiles" aria-label="Funktionen">
+    @for (t of tiles(); track t.path; let i = $index) {
+      <a class="tile" [routerLink]="t.path" [style.animation-delay.ms]="80 * i">
+        <span class="tile-kanji" lang="ja" aria-hidden="true">{{ t.kanji }}</span>
+        <span class="tile-body">
+          <span class="tile-title">{{ t.title }}</span>
+          <span class="tile-text">{{ t.text }}</span>
+          <span class="tile-meta">{{ t.meta }}</span>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">›</span>
+      </a>
+    }
+  </nav>
+
+  <section class="month">
+    @if (monthKata(); as k) {
+      <a class="month-link" [routerLink]="['/kata']" [queryParams]="{ kata: k.id }">
+        <span class="month-label">Kata des Monats · {{ monthName }}</span>
+        <span class="month-name">{{ k.name }} <span lang="ja">{{ k.kanji }}</span></span>
+      </a>
+    } @else {
+      <a class="month-link empty" routerLink="/kata-des-monats">
+        <span class="month-label">Kata des Monats · {{ monthName }}</span>
+        <span class="month-name">Noch nicht festgelegt – jetzt auswählen</span>
+      </a>
+    }
+  </section>
+</div>

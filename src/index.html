@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Karate-Do Trainer</title>
+  <base href="/">
+  <!-- Zoom bleibt erlaubt (Barrierefreiheit); viewport-fit für Geräte mit Notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Shotokan-Kata üben: Zufalls-Trainer, Kata des Monats, Videos und Ablauf-PDFs.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Karate-Do">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    /* Gespeichertes Design sofort setzen, bevor die App lädt (vermeidet Aufflackern). Schlüssel: kdt.theme */
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('kdt.theme'));
+        if (t === 'training' || t === 'blue') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+  <noscript>Bitte JavaScript aktivieren, um den Karate-Do Trainer zu nutzen.</noscript>
+</body>
+</html>

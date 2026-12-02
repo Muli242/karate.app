@@ -1,0 +1,159 @@
+<div class="page fibel-chapter" #scroller>
+  @if (chapter(); as c) {
+    <nav class="fc-crumbs">
+      <a routerLink="/fibel">📖 Inhalt</a>
+      <span class="muted">Kapitel {{ c.number }} von {{ fibel.chapters().length }}</span>
+    </nav>
+
+    <h2 class="fc-title">
+      <span>{{ c.number }}. {{ c.title }}</span>
+      <span class="fc-title-kanji" lang="ja">{{ c.kanji }}</span>
+    </h2>
+
+    <!-- Sprungmarken innerhalb des Kapitels -->
+    <div class="fc-chips">
+      @if (c.kata) {
+        <button type="button" class="fc-chip" (click)="jump(KATA_OVERVIEW_ID)">Übersicht</button>
+        @for (k of katas.katas(); track k.id) {
+          <button type="button" class="fc-chip" (click)="jump(kataEntryId(k.id))">{{ k.name }}</button>
+        }
+      } @else {
+        @for (e of c.entries; track e.id) {
+          <button type="button" class="fc-chip" (click)="jump(e.id)">{{ e.title }}</button>
+        }
+      }
+    </div>
+
+    <!-- Normale Kapitel -->
+    @for (e of c.entries; track e.id) {
+      @if (e.kind === 'box') {
+        <aside class="fc-box {{ e.variant }}" [id]="anchor(e.id)">
+          <h3 class="fc-box-title">{{ e.icon }} {{ e.title }}</h3>
+          <div class="fc-html" [innerHTML]="e.html"></div>
+          @if (showImage(e.image)) {
+            <img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)">
+          }
+        </aside>
+      } @else {
+        <article class="fc-card {{ e.variant }}" [id]="anchor(e.id)">
+          <header class="fc-card-head">
+            <div>
+              <h3>{{ e.title }}</h3>
+              @if (e.subtitle) {
+                <div class="fc-sub">{{ e.subtitle }}</div>
+              }
+            </div>
+            @if (e.kanji) {
+              <span class="fc-kanji" lang="ja">{{ e.kanji }}</span>
+            }
+          </header>
+          <div class="fc-body">
+            <div class="fc-html" [innerHTML]="e.html"></div>
+            @if (showImage(e.image)) {
+              <img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)">
+            }
+          </div>
+        </article>
+      }
+    }
+
+    <!-- Kata-Kapitel: Stammdaten aus der App (katas.json), Texte aus der Fibel -->
+    @if (c.kata) {
+      <article class="fc-card" [id]="anchor(KATA_OVERVIEW_ID)">
+        <header class="fc-card-head">
+          <div>
+            <h3>Übersicht der {{ katas.katas().length }} Formen</h3>
+            <div class="fc-sub">Shotokan-Kata plus Einstiegsform Taikyoku Shodan</div>
+          </div>
+          <span class="fc-kanji" lang="ja">一覧</span>
+        </header>
+        <div class="fc-body">
+          <p class="muted fc-note">Namen antippen, um zur Kata zu springen. Die Daten stammen aus dem Kata-Trainer.</p>
+          <div class="fc-table-wrap">
+            <table class="fc-table">
+              <thead>
+                <tr><th>Name</th><th>Kanji</th><th class="hide-xs">Bedeutung</th><th>Dauer</th><th>Moves</th><th>Embusen</th></tr>
+              </thead>
+              <tbody>
+                @for (k of katas.katas(); track k.id) {
+                  <tr>
+                    <td><button type="button" class="fc-link" (click)="jump(kataEntryId(k.id))">{{ k.name }}</button></td>
+                    <td lang="ja" class="kanji-cell">{{ k.kanji }}</td>
+                    <td class="hide-xs">{{ k.meaning }}</td>
+                    <td class="num">{{ k.durationLabel }}</td>
+                    <td class="num">{{ k.movements }}</td>
+                    <td class="center"><app-embusen-icon [type]="k.embusen" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      @for (k of katas.katas(); track k.id; let i = $index) {
+        @let t = kataText(k.id);
+        <article class="fc-card kata" [id]="anchor(kataEntryId(k.id))">
+          <header class="fc-card-head">
+            <div>
+              <h3>{{ i + 1 }}. {{ k.name }}</h3>
+              <div class="fc-sub">{{ t?.subtitle || k.meaning }}</div>
+            </div>
+            <span class="fc-kanji" lang="ja">{{ k.kanji }}</span>
+          </header>
+          <div class="fc-body">
+            <div class="fc-stats">
+              <span><small>Dauer</small>{{ k.durationLabel }}</span>
+              <span><small>Moves</small>{{ k.movements }}</span>
+              <span><small>Embusen</small><app-embusen-icon [type]="k.embusen" /></span>
+              @if (k.id === monthKataId()) {
+                <span class="fc-badge">Kata des Monats</span>
+              }
+            </div>
+            @if (t?.description) {
+              <div class="fc-section">Beschreibung</div>
+              <p>{{ t?.description }}</p>
+            }
+            @if (k.info) {
+              <div class="fc-section">Im Training</div>
+              <p>{{ k.info }}</p>
+            }
+            @if (showImage(k.id + '.png')) {
+              <img class="fc-img" [src]="'img/fibel/' + k.id + '.png'" [alt]="k.name + ' – Ablauf der Kata'" loading="lazy"
+                (error)="imageFailed(k.id + '.png')">
+            }
+            <div class="fc-links">
+              @for (link of k.links; track link.label) {
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.kind === 'pdf' ? '📄' : '▶' }} {{ link.label }}</a>
+              }
+              <a [routerLink]="['/kata']" [queryParams]="{ kata: k.id }" class="fc-train">🥋 Im Trainer üben</a>
+            </div>
+          </div>
+        </article>
+      }
+    }
+
+    <nav class="fc-pager">
+      @if (prev(); as p) {
+        <a [routerLink]="['/fibel', p.id]">← {{ p.number }}. {{ p.title }}</a>
+      } @else {
+        <span></span>
+      }
+      @if (next(); as n) {
+        <a [routerLink]="['/fibel', n.id]" class="right">{{ n.number }}. {{ n.title }} →</a>
+      }
+    </nav>
+  } @else if (fibel.data()) {
+    <section class="panel">
+      <h2>Kapitel nicht gefunden</h2>
+      <a class="btn btn-primary btn-block" routerLink="/fibel">Zum Inhaltsverzeichnis</a>
+    </section>
+  } @else if (fibel.error()) {
+    <section class="panel">
+      <h2>Fibel nicht verfügbar</h2>
+      <p>{{ fibel.error() }}</p>
+    </section>
+  } @else {
+    <p class="muted fc-loading">Fibel wird geladen …</p>
+  }
+</div>
