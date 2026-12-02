@@ -19,11 +19,13 @@
         <!-- Vorderseite -->
         <div class="face front" [attr.aria-hidden]="flipped()">
           <div class="kanji" lang="ja">{{ k?.kanji ?? '空手' }}</div>
-          <div class="name">{{ k?.name ?? 'Bereit' }}</div>
-          <div class="meaning">{{ k?.meaning ?? 'Tippe den Button oder wische' }}</div>
-          @if (isMonthKata()) {
-            <span class="badge">Kata des Monats</span>
-          }
+          <div class="title-group">
+            <div class="name">{{ k?.name ?? 'Bereit' }}</div>
+            <div class="meaning">{{ k?.meaning ?? 'Tippe den Button oder wische' }}</div>
+            @if (isMonthKata()) {
+              <span class="badge">Kata des Monats</span>
+            }
+          </div>
 
           <dl class="stats">
             <div class="stat">

@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.3.0 (Angular 18)
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.3.1 (Angular 18)
 
 ## Ausgangslage
 
@@ -99,6 +99,13 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
 - Kontrast geprüft (≥ 4,5 : 1). Dabei im dunklen Design Rot für kleine Schrift leicht aufgehellt (`#f87171`) und
   Buttons leicht abgedunkelt (`#dc2626`) – vorher 3,8–3,9 : 1.
 - Einstellungen: Seite scrollt als Ganzes, „Speichern“ bleibt unten sichtbar. Menü scrollt auf kleinen Handys.
+
+## v2.3.1 – Korrekturen
+
+- **Menü verschoben nach Wischen im Kata-Trainer:** Die herausfliegende Karte (translateX 150 %) machte die Seite breiter
+  als den Bildschirm; mobile Browser vergrößerten daraufhin den Anzeigebereich und das Menü erschien verschoben bzw.
+  abgeschnitten. Behoben mit `overflow-x: clip` im Trainer und im Inhaltsbereich (in Handy-Emulation geprüft: 806 → 412 px).
+- **Kartenvorderseite:** Name, Bedeutung und Abzeichen „Kata des Monats“ stehen wieder mittig zwischen Kanji und Kennzahlen.
 
 ## Offene Punkte / nächste Schritte
 

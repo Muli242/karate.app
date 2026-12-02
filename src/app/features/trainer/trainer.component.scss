@@ -11,6 +11,9 @@
   align-items: center;
   width: 100%;
   min-height: 0;
+  /* Weggewischte Karten (translateX 150 %) dürfen die Seite nicht verbreitern – sonst vergrößern
+     mobile Browser den Anzeigebereich und das fest positionierte Menü erscheint verschoben */
+  overflow-x: clip;
   animation: fade-in 0.4s ease;
 }
 
@@ -117,8 +120,16 @@
   text-shadow: var(--kanji-shadow);
 }
 
+/* Name, Bedeutung und Abzeichen stehen mittig zwischen Kanji und Kennzahlen */
+.title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  padding: 0.75rem 0;
+}
+
 .name {
-  margin-top: auto;
   margin-bottom: 0.4rem;
   font-size: clamp(1.6rem, 8vw, 2.25rem);
   font-weight: 700;
@@ -126,13 +137,12 @@
 }
 
 .meaning {
-  min-height: 2.5rem;
   color: var(--text-muted);
   font-style: italic;
 }
 
 .badge {
-  margin: 0.25rem 0 0.5rem;
+  margin-top: 0.6rem;
   padding: 0.2rem 0.75rem;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -146,7 +156,7 @@
 .stats {
   display: flex;
   width: 100%;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0.9rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
   border-radius: 16px;
@@ -350,6 +360,5 @@
 /* Kleine Handys (z. B. iPhone SE) */
 @media (max-height: 640px) {
   .face { padding: 1.25rem 1rem 1rem; }
-  .meaning { min-height: 0; }
   .hint { display: none; }
 }
