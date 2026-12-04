@@ -21,6 +21,38 @@
       }
     </div>
 
+    <!-- Import / Export -->
+    @if (!searching()) {
+      @if (selecting()) {
+        <div class="io-bar selecting" role="toolbar" aria-label="Kapitel exportieren">
+          <span class="io-count">{{ selected().size }} ausgewählt</span>
+          <button type="button" class="btn btn-ghost btn-xs" (click)="selectAll()">
+            {{ selected().size === fibel.chapters().length ? 'Keine' : 'Alle' }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-xs io-cancel" (click)="cancelExport()" title="Abbrechen"
+            aria-label="Export abbrechen">✕</button>
+          <button type="button" class="btn btn-primary btn-xs" [disabled]="!selected().size" (click)="doExport()">
+            <app-icon name="download" /> Exportieren
+          </button>
+        </div>
+      } @else {
+        <div class="io-bar">
+          <label class="btn btn-ghost btn-xs" title="Kapitel aus JSON-Datei anhängen">
+            <app-icon name="upload" /> Importieren
+            <input type="file" accept=".json,application/json" multiple hidden (change)="onImport($event)">
+          </label>
+          <button type="button" class="btn btn-ghost btn-xs" (click)="startExport()" title="Kapitel als JSON-Datei exportieren">
+            <app-icon name="download" /> Exportieren
+          </button>
+        </div>
+      }
+      <app-plan-notices [errors]="errors()" [warnings]="warnings()" errorTitle="Nicht importiert:"
+        warnTitle="Hinweise zum Import:" />
+      @if (info(); as msg) {
+        <p class="io-info" role="status">✔ {{ msg }}</p>
+      }
+    }
+
     @if (searching()) {
       <section class="results" aria-live="polite">
         <p class="muted count">{{ hits().length }} Treffer{{ hits().length >= 40 ? ' (die ersten 40)' : '' }}</p>
@@ -41,15 +73,31 @@
       </section>
     } @else {
       <nav class="toc" aria-label="Inhaltsverzeichnis">
-        @for (c of d.chapters; track c.id) {
+        @for (c of fibel.chapters(); track c.id) {
           @let open = expanded().has(c.id);
-          <div class="chapter" [class.open]="open">
+          <div class="chapter" [class.open]="open" [class.custom]="c.custom">
             <div class="chapter-row">
+              @if (selecting()) {
+                <label class="select-box" [attr.aria-label]="'Kapitel ' + c.number + ' auswählen'">
+                  <input type="checkbox" [checked]="selected().has(c.id)" (change)="toggleSelect(c.id)">
+                </label>
+              }
               <a class="chapter-link" [routerLink]="['/fibel', c.id]">
                 <span class="chapter-num">{{ c.number }}</span>
-                <span class="chapter-title">{{ c.title }}</span>
+                <span class="chapter-title">
+                  {{ c.title }}
+                  @if (c.custom) {
+                    <span class="own-badge">eigenes</span>
+                  }
+                </span>
                 <span class="chapter-kanji" lang="ja">{{ c.kanji }}</span>
               </a>
+              @if (c.custom && !selecting()) {
+                <button type="button" class="expand delete" title="Eigenes Kapitel löschen"
+                  [attr.aria-label]="'Kapitel ' + c.number + ' löschen'" (click)="remove(c)">
+                  <app-icon name="trash" />
+                </button>
+              }
               <button type="button" class="expand" [attr.aria-expanded]="open"
                 [attr.aria-label]="(open ? 'Einträge ausblenden: ' : 'Einträge anzeigen: ') + c.title" (click)="toggle(c.id)">
                 {{ open ? '▲' : '▼' }}

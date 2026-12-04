@@ -4,12 +4,29 @@ import { firstValueFrom } from 'rxjs';
 import {
   FibelChapter,
   FibelData,
+  FibelExportFile,
   FibelSearchHit,
   KATA_OVERVIEW_ID,
+  StoredFibelChapter,
   kataEntryId,
 } from '../models/fibel.model';
+import { downloadJson } from '../utils/file.utils';
+import { buildFibelExport, exportFileName, parseFibelImport, withSearchText } from '../utils/fibel-io.utils';
 import { matchesAll, normalize, snippet, tokenize } from '../utils/search.utils';
 import { KataDataService } from './kata-data.service';
+import { StorageService } from './storage.service';
+
+const KEY_CUSTOM = 'kdt.fibelChapters';
+
+const isStoredList = (v: unknown): v is StoredFibelChapter[] =>
+  Array.isArray(v) &&
+  v.every((c) => !!c && typeof c === 'object' && typeof c.id === 'string' && typeof c.title === 'string' && Array.isArray(c.entries));
+
+export interface FibelImportSummary {
+  added: { id: string; number: number; title: string }[];
+  errors: string[];
+  warnings: string[];
+}
 
 interface IndexItem extends Omit<FibelSearchHit, 'snippet'> {
   haystack: string;
@@ -24,12 +41,29 @@ const isFibel = (v: unknown): v is FibelData =>
 export class FibelService {
   private readonly http = inject(HttpClient);
   private readonly katas = inject(KataDataService);
+  private readonly storage = inject(StorageService);
 
   readonly data = signal<FibelData | null>(null);
+  /** Selbst importierte Kapitel (Reihenfolge = Reihenfolge des Imports) */
+  private readonly custom = signal<StoredFibelChapter[]>(this.storage.read(KEY_CUSTOM, isStoredList) ?? []);
   readonly error = signal<string | null>(null);
   private loading: Promise<void> | null = null;
 
-  readonly chapters = computed(() => this.data()?.chapters ?? []);
+  /** Grundbestand + eigene Kapitel; eigene werden hinten angehängt und fortlaufend nummeriert */
+  readonly chapters = computed<FibelChapter[]>(() => {
+    const base = (this.data()?.chapters ?? []).map((c) => ({ ...c, entries: c.entries.map(withSearchText) }));
+    let next = base.reduce((max, c) => Math.max(max, c.number), 0);
+    const own = this.custom().map((c): FibelChapter => ({
+      id: c.id,
+      number: ++next,
+      title: c.title,
+      kanji: c.kanji,
+      entries: c.entries.map(withSearchText),
+      custom: true,
+    }));
+    return [...base, ...own];
+  });
+  readonly customCount = computed(() => this.custom().length);
   /** Letzter Suchbegriff – bleibt beim Wechsel zwischen Inhaltsverzeichnis und Kapitel erhalten */
   readonly query = signal('');
 
@@ -52,12 +86,59 @@ export class FibelService {
     return this.chapters().find((c) => c.id === id);
   }
 
+  // ---------- Import / Export ----------
+
+  /** JSON-Datei importieren: gültige Kapitel werden hinten angehängt (Nummer aus der Datei wird ignoriert). */
+  importText(text: string, source?: string): FibelImportSummary {
+    const chapters = this.chapters();
+    const entryIds = new Set<string>([KATA_OVERVIEW_ID, ...this.katas.katas().map((k) => kataEntryId(k.id))]);
+    chapters.forEach((c) => c.entries.forEach((e) => entryIds.add(e.id)));
+    const result = parseFibelImport(text, { chapterIds: new Set(chapters.map((c) => c.id)), entryIds }, source);
+    if (result.chapters.length) {
+      this.custom.set([...this.custom(), ...result.chapters]);
+      this.persist(result.warnings);
+    }
+    const added = result.chapters.map((c) => {
+      const shown = this.chapter(c.id);
+      return { id: c.id, number: shown?.number ?? 0, title: c.title };
+    });
+    return { added, errors: result.errors, warnings: result.warnings };
+  }
+
+  /** Export-Datei für die gewählten Kapitel (Reihenfolge wie in der Fibel, Nummern bleiben erhalten) */
+  buildExport(ids: Iterable<string>): FibelExportFile {
+    const wanted = new Set(ids);
+    return buildFibelExport(this.chapters().filter((c) => wanted.has(c.id)), this.data()?.kata);
+  }
+
+  /** Gewählte Kapitel als JSON-Datei herunterladen */
+  download(ids: Iterable<string>): void {
+    const file = this.buildExport(ids);
+    if (file.chapters.length) downloadJson(exportFileName(file.chapters), file);
+  }
+
+  /** Eigenes Kapitel löschen – nachfolgende eigene Kapitel rücken in der Nummerierung auf */
+  removeChapter(id: string): void {
+    this.custom.set(this.custom().filter((c) => c.id !== id));
+    this.persist();
+  }
+
+  isCustom(id: string): boolean {
+    return this.custom().some((c) => c.id === id);
+  }
+
+  private persist(warnings?: string[]): void {
+    if (!this.storage.write(KEY_CUSTOM, this.custom())) {
+      warnings?.push('Der Browser-Speicher ist voll oder nicht verfügbar – die Kapitel gelten nur bis zum Schließen der App.');
+    }
+  }
+
   /** Suchindex über alle Einträge – Kata-Einträge mit den Stammdaten aus der App */
   private readonly index = computed<IndexItem[]>(() => {
     const d = this.data();
     if (!d) return [];
     const items: IndexItem[] = [];
-    for (const c of d.chapters) {
+    for (const c of this.chapters()) {
       for (const e of c.entries) {
         items.push({
           chapterId: c.id,

@@ -18,6 +18,7 @@ import { FibelService } from '../../../core/services/fibel.service';
 import { KataDataService } from '../../../core/services/kata-data.service';
 import { KataTrainerService } from '../../../core/services/kata-trainer.service';
 import { EmbusenIconComponent } from '../../../shared/embusen-icon/embusen-icon.component';
+import { IconComponent } from '../../../shared/icon/icon.component';
 
 /**
  * Kapitelseite der Fibel. ViewEncapsulation.None, weil die Eintragsinhalte per [innerHTML]
@@ -26,7 +27,7 @@ import { EmbusenIconComponent } from '../../../shared/embusen-icon/embusen-icon.
 @Component({
   selector: 'app-fibel-chapter',
   standalone: true,
-  imports: [RouterLink, EmbusenIconComponent],
+  imports: [RouterLink, EmbusenIconComponent, IconComponent],
   templateUrl: './fibel-chapter.component.html',
   styleUrl: './fibel-chapter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,6 +76,10 @@ export class FibelChapterComponent implements OnInit {
 
   ngOnInit(): void {
     void this.fibel.load();
+  }
+
+  protected exportChapter(id: string): void {
+    this.fibel.download([id]);
   }
 
   protected jump(entryId: string): void {

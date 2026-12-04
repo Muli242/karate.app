@@ -17,6 +17,8 @@ Hervorgegangen aus der „Karate Kata App“ (Vanilla-JS, v1.1.0).
 - **Karate-Fibel**: Nachschlagewerk (10 Kapitel) mit Volltextsuche (auch Kanji, ohne Makrons), Inhaltsverzeichnis,
   Sprungmarken und Druckansicht. Das Kata-Kapitel nutzt die Kata-Daten der App (Kanji, Dauer, Moves, Embusen, Videos,
   PDF, „Im Trainer üben“); im Trainer führt „📖 In der Fibel“ zum passenden Eintrag. Bilder optional in `public/img/fibel/`.
+  Kapitel lassen sich als JSON importieren (werden angehängt und weiternummeriert) und einzeln oder als Auswahl
+  exportieren – siehe `docs/FIBEL_IMPORT_EXPORT.md`.
 - **Designs**: Dojo Dunkel, Trainingsplan (Light Green) und Hell & Blau – umschaltbar im Menü und in den Einstellungen
   (siehe `docs/DESIGNS.md`).
 - **Einstellungen**: Design, Katas für den Zufallsgenerator auswählen (Übernahme erst mit „Speichern“).

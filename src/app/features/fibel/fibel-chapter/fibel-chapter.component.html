@@ -2,7 +2,16 @@
   @if (chapter(); as c) {
     <nav class="fc-crumbs">
       <a routerLink="/fibel">📖 Inhalt</a>
-      <span class="muted">Kapitel {{ c.number }} von {{ fibel.chapters().length }}</span>
+      <span class="fc-crumbs-right">
+        @if (c.custom) {
+          <span class="fc-own">eigenes Kapitel</span>
+        }
+        <span class="muted">Kapitel {{ c.number }} von {{ fibel.chapters().length }}</span>
+        <button type="button" class="fc-icon-btn" title="Kapitel als JSON-Datei exportieren"
+          aria-label="Kapitel als JSON-Datei exportieren" (click)="exportChapter(c.id)">
+          <app-icon name="download" />
+        </button>
+      </span>
     </nav>
 
     <h2 class="fc-title">

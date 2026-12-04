@@ -26,6 +26,27 @@ export interface FibelChapter {
   entries: FibelEntry[];
   /** true: Kata-Kapitel – Inhalte kommen aus den Kata-Daten der App */
   kata?: boolean;
+  /** true: selbst importiertes Kapitel (in der App gespeichert, löschbar) */
+  custom?: boolean;
+}
+
+/** In der App gespeichertes, importiertes Kapitel – die Nummer wird beim Anzeigen fortlaufend vergeben */
+export interface StoredFibelChapter {
+  id: string;
+  title: string;
+  kanji: string;
+  entries: FibelEntry[];
+  importedAt: string;
+}
+
+/** Format der Export-Dateien */
+export interface FibelExportFile {
+  format: 'karate-fibel-kapitel';
+  version: 1;
+  exportedAt: string;
+  chapters: FibelChapter[];
+  /** Nur beim Export des Kata-Kapitels: Fibel-Texte je Kata */
+  kata?: Record<string, FibelKataText>;
 }
 
 export interface FibelKataText {

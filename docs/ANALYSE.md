@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.4.1 (Angular 18)
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.0 (Angular 18)
 
 ## Ausgangslage
 
@@ -116,12 +116,23 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
   (Pfeil in Ablage) auch in Übersicht und Editor; Bearbeiten/Drucken/Hilfe ebenfalls als Linien-Icons.
   v2.4.1: alle Schaltflächen der Leiste nur noch als Icons (Name als Tooltip und für Screenreader).
 
+## v2.5.0 – Fibel: Kapitel importieren und exportieren
+
+- **Import** (Inhaltsverzeichnis, auch mehrere Dateien): einzelnes Kapitel, Liste, Export-Datei oder komplette `fibel.json`.
+  Neue Kapitel werden immer hinten angehängt und weiternummeriert – die Nummer in der Datei wird ignoriert.
+  Gespeichert in der App (`kdt.fibelChapters`), Kennzeichnung „eigenes“, löschbar (Nummern rücken nach).
+- **Export**: Auswahlmodus im Inhaltsverzeichnis oder Download-Symbol auf der Kapitelseite; Kapitel behalten ihre Nummer.
+  Kata-Kapitel exportierbar (mit Fibel-Texten), wird beim Import übersprungen.
+- Prüfung mit Fundstelle; fehlerhafte Kapitel werden nicht halb übernommen; doppelte Eintrags-IDs werden angepasst.
+- **Suchtext** wird automatisch aus dem HTML erzeugt, wenn `text` fehlt (auch für den Grundbestand).
+- Neue Icons: Hochladen, Papierkorb. Neue Tests: 9 (Import/Export). Format-Doku: `docs/FIBEL_IMPORT_EXPORT.md`.
+
 ## Offene Punkte / nächste Schritte
 
 1. Projekt lokal bauen (`npm install`, `npm start`) und auf dem Handy testen
 2. Repository anlegen, Pages-Quelle auf „GitHub Actions“ stellen
 3. Plan-Datei `kihon_bunkai_7_9_12.json` importieren (oder als mitgelieferten Plan in `public/data/plans/` aufnehmen)
-4. Bilder der Fibel nach `public/img/fibel/` kopieren
+4. Bilder der Fibel nach `public/img/fibel/` kopieren; neue Fibel-Kapitel per Import ergänzen
 5. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
 6. Zusammenführung mit dem Fitness-Trainer (Workouts/Trainings) als weiterer Menüpunkt
 7. Optional: Kanji-Schrift auf die verwendeten Zeichen reduzieren, damit sie auch beim allerersten Start offline da ist
