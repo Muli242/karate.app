@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.3.1 (Angular 18)
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.4.1 (Angular 18)
 
 ## Ausgangslage
 
@@ -106,6 +106,15 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
   als den Bildschirm; mobile Browser vergrößerten daraufhin den Anzeigebereich und das Menü erschien verschoben bzw.
   abgeschnitten. Behoben mit `overflow-x: clip` im Trainer und im Inhaltsbereich (in Handy-Emulation geprüft: 806 → 412 px).
 - **Kartenvorderseite:** Name, Bedeutung und Abzeichen „Kata des Monats“ stehen wieder mittig zwischen Kanji und Kennzahlen.
+
+## v2.4.0 – Wald Dunkel und Icons
+
+- Viertes Design **Wald Dunkel** (`forest`) nach `design/Designs im Karate-Do Trainer.md`; fehlende Werte (Kanji, Status,
+  Fibel-Varianten) aus Dojo Dunkel abgeleitet und auf ≥ 4,5 : 1 geprüft. Design-Auswahl im Menü jetzt 2 × 2.
+- Neue Icon-Komponente (`shared/icon`, Linien-Icons in Textfarbe statt Emojis).
+- Trainingsplan-Ansicht: „Alle ausklappen/einklappen“ als reine Icons (Pfeile auseinander/zueinander), Download-Icon
+  (Pfeil in Ablage) auch in Übersicht und Editor; Bearbeiten/Drucken/Hilfe ebenfalls als Linien-Icons.
+  v2.4.1: alle Schaltflächen der Leiste nur noch als Icons (Name als Tooltip und für Screenreader).
 
 ## Offene Punkte / nächste Schritte
 

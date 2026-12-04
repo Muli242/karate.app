@@ -6,6 +6,7 @@ import { StoredPlan } from '../../../core/models/training-plan.model';
 import { PlanStoreService } from '../../../core/services/plan-store.service';
 import { downloadJson, readTextFile, safeFileName } from '../../../core/utils/file.utils';
 import { countSteps, exportPlan } from '../../../core/utils/plan.utils';
+import { IconComponent } from '../../../shared/icon/icon.component';
 import { PlanHelpDialogComponent } from '../shared/plan-help-dialog.component';
 import { PlanNoticesComponent } from '../shared/plan-notices.component';
 
@@ -22,7 +23,7 @@ const isBundledList = (v: unknown): v is BundledPlan[] =>
 @Component({
   selector: 'app-plan-list',
   standalone: true,
-  imports: [RouterLink, PlanNoticesComponent, PlanHelpDialogComponent],
+  imports: [RouterLink, PlanNoticesComponent, PlanHelpDialogComponent, IconComponent],
   templateUrl: './plan-list.component.html',
   styleUrl: './plan-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -5,7 +5,7 @@
     <div class="bar-actions">
       <button type="button" class="btn btn-primary btn-sm" [disabled]="errors().length > 0" (click)="save()">💾 Speichern</button>
       <button type="button" class="btn btn-ghost btn-sm" [disabled]="errors().length > 0" (click)="download()"
-        title="Als JSON-Datei herunterladen">⬇ JSON</button>
+        title="Als JSON-Datei herunterladen"><app-icon name="download" /> JSON</button>
       <label class="btn btn-ghost btn-sm" title="JSON-Datei in den Editor laden">
         📂 Öffnen
         <input type="file" accept=".json,application/json" hidden (change)="openFile($event)">

@@ -27,7 +27,7 @@ import { ThemeService } from '../../core/services/theme.service';
   `,
   styles: `
     .picker { display: grid; gap: 0.5rem; }
-    .picker.compact { grid-template-columns: repeat(3, 1fr); }
+    .picker.compact { grid-template-columns: repeat(2, 1fr); }
     .option {
       display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.7rem;
       border: 1px solid var(--border); border-radius: var(--radius-md);

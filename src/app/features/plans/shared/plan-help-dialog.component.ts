@@ -14,8 +14,8 @@ import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angu
         <ul>
           <li>Auf einen <strong>Block</strong> (z. B. „sieben“) tippen: ein- oder ausklappen. Der Zustand wird gemerkt.</li>
           <li><strong>ℹ️ Anwendung</strong> unter einer Technik zeigt Erklärung, Tori und Uke. <strong>✖ Schließen</strong> unten rechts blendet sie wieder aus. Mehrere Erklärungen sind mit a), b), c) … nummeriert und werden gemeinsam geschlossen.</li>
-          <li><strong>Alle aus-/einklappen</strong> setzt alle Blöcke auf einmal.</li>
-          <li><strong>✏️ Bearbeiten</strong> öffnet den Plan im Editor, <strong>⬇ Export</strong> lädt ihn als JSON-Datei herunter.</li>
+          <li>Die Symbole <strong>Pfeile auseinander / zueinander</strong> klappen alle Blöcke auf einmal aus bzw. ein.</li>
+          <li><strong>Bearbeiten</strong> (Stift) öffnet den Plan im Editor, <strong>Export</strong> (Pfeil in Ablage) lädt ihn als JSON-Datei herunter.</li>
           <li>Pläne werden in der App gespeichert und funktionieren auch offline. Beim Drucken werden alle Blöcke und Erklärungen geöffnet ausgegeben.</li>
         </ul>
 

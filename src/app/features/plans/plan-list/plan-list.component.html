@@ -25,7 +25,7 @@
           </a>
           <div class="plan-actions">
             <a class="btn btn-ghost btn-sm" [routerLink]="['/plaene', p.key, 'bearbeiten']" aria-label="Bearbeiten">✏️</a>
-            <button type="button" class="btn btn-ghost btn-sm" (click)="export(p)" aria-label="Als JSON exportieren">⬇</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="export(p)" aria-label="Als JSON-Datei herunterladen" title="Als JSON-Datei herunterladen"><app-icon name="download" /></button>
             <button type="button" class="btn btn-ghost btn-sm danger" (click)="remove(p)" aria-label="Löschen">🗑</button>
           </div>
         </li>

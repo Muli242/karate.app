@@ -152,6 +152,46 @@
   --v-fussarbeit: #64748b;
 }
 
+/* ---------- Design 4: Wald Dunkel (aus dem Fitness Trainer, ID forest) ---------- */
+[data-theme='forest'] {
+  color-scheme: dark;
+
+  --bg: #0b1a14;
+  --bg-elevated: #14291f;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #14291f 0%, #0b1a14 100%);
+  --surface: rgb(20 41 31 / 0.7);
+  --border: rgb(255 255 255 / 0.1);
+  --text: #ecfdf5;
+  --text-strong: #ecfdf5;
+  --text-muted: #a3c2b2;
+  --accent: #4ade80;
+  --accent-strong: #15803d;
+  --accent-text: #4ade80;
+  --glow-strength: 35%;
+  --kanji-accent: #e6d98a;
+  --kanji-shadow: 0 4px 20px rgb(0 0 0 / 0.8), 0 0 40px rgb(74 222 128 / 0.2);
+  --box-bg: rgb(16 36 28 / 0.85);
+  --shade: 0 0 0;
+  --shade-k: 1;
+  --logo-filter: invert(1) brightness(1.5) drop-shadow(0 0 8px rgb(255 255 255 / 0.3));
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecfdf5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --success: #86efac;
+  --success-bg: rgb(134 239 172 / 0.1);
+  --info: #7dd3fc;
+  --danger: #f87171;
+  --danger-bg: #3a1d1d;
+  --danger-text: #fca5a5;
+  --warn: #e0b33a;
+  --warn-bg: #33290d;
+  --warn-text: #f0d98a;
+  --v-ethik: #fb923c;
+  --v-principle: #c4b5fd;
+  --v-biomechanics: #4ade80;
+  --v-bunkai: #22d3ee;
+  --v-raum: #2dd4bf;
+  --v-fussarbeit: #bcaaa4;
+}
+
 *,
 *::before,
 *::after {

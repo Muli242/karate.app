@@ -5,13 +5,14 @@ import { PlanBlock } from '../../../core/models/training-plan.model';
 import { PlanStoreService } from '../../../core/services/plan-store.service';
 import { downloadJson, safeFileName } from '../../../core/utils/file.utils';
 import { explanationsOf, exportPlan, letter } from '../../../core/utils/plan.utils';
+import { IconComponent } from '../../../shared/icon/icon.component';
 import { PlanHelpDialogComponent } from '../shared/plan-help-dialog.component';
 
 /** Anzeige eines Trainingsplans – Nachfolger von TrainingsplanLoader.html */
 @Component({
   selector: 'app-plan-viewer',
   standalone: true,
-  imports: [RouterLink, PlanHelpDialogComponent],
+  imports: [RouterLink, PlanHelpDialogComponent, IconComponent],
   templateUrl: './plan-viewer.component.html',
   styleUrl: './plan-viewer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -5,6 +5,7 @@ import { PlanStoreService } from '../../../core/services/plan-store.service';
 import { StorageService } from '../../../core/services/storage.service';
 import { downloadJson, readTextFile, safeFileName } from '../../../core/utils/file.utils';
 import { exportPlan, letter, planKeyOf, validatePlan } from '../../../core/utils/plan.utils';
+import { IconComponent } from '../../../shared/icon/icon.component';
 import { PlanNoticesComponent } from '../shared/plan-notices.component';
 import {
   EdExplanation,
@@ -46,7 +47,7 @@ type StepField = 'id' | 'title' | 'desc' | 'tag';
 @Component({
   selector: 'app-plan-editor',
   standalone: true,
-  imports: [RouterLink, PlanNoticesComponent],
+  imports: [RouterLink, PlanNoticesComponent, IconComponent],
   templateUrl: './plan-editor.component.html',
   styleUrl: './plan-editor.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -59,6 +59,11 @@
 }
 
 .tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -75,9 +80,13 @@
   }
 }
 
-@media (max-width: 420px) {
-  .tool .label {
-    display: none;
+/* Reine Icon-Schaltflächen: quadratisch, gut zu treffen */
+.icon-only {
+  min-width: 2.4rem;
+  padding: 0.45rem;
+
+  app-icon {
+    font-size: 1.3rem;
   }
 }
 

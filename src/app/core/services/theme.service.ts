@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { StorageService } from './storage.service';
 
-export type ThemeId = 'dark' | 'training' | 'blue';
+export type ThemeId = 'dark' | 'forest' | 'training' | 'blue';
 
 export interface ThemeOption {
   id: ThemeId;
@@ -20,6 +20,13 @@ export const THEMES: readonly ThemeOption[] = [
     description: 'Dunkles Schiefergrau mit rotem Akzent',
     swatch: ['#0f172a', '#1e293b', '#ef4444'],
     themeColor: '#0f172a',
+  },
+  {
+    id: 'forest',
+    label: 'Wald Dunkel',
+    description: 'Dunkles Grün mit grünem Akzent',
+    swatch: ['#0b1a14', '#14291f', '#4ade80'],
+    themeColor: '#0b1a14',
   },
   {
     id: 'training',
@@ -64,6 +71,7 @@ export class ThemeService {
     const theme = THEMES.find((t) => t.id === id) ?? THEMES[0];
     document.documentElement.dataset['theme'] = theme.id;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.themeColor);
-    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme.id === 'dark' ? 'dark' : 'light');
+    const dark = theme.id === 'dark' || theme.id === 'forest';
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'light');
   }
 }

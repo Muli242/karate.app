@@ -18,13 +18,25 @@
     </section>
 
     <div class="toolbar">
-      <button type="button" class="tool" (click)="setAll(true)">Alle ausklappen</button>
-      <button type="button" class="tool" (click)="setAll(false)">Alle einklappen</button>
+      <button type="button" class="tool icon-only" (click)="setAll(true)" title="Alle ausklappen" aria-label="Alle Blöcke ausklappen">
+        <app-icon name="expand-all" />
+      </button>
+      <button type="button" class="tool icon-only" (click)="setAll(false)" title="Alle einklappen" aria-label="Alle Blöcke einklappen">
+        <app-icon name="collapse-all" />
+      </button>
       <span class="spacer"></span>
-      <a class="tool" [routerLink]="['/plaene', e.key, 'bearbeiten']" title="Plan bearbeiten">✏️<span class="label"> Bearbeiten</span></a>
-      <button type="button" class="tool" (click)="export()" title="Als JSON exportieren">⬇<span class="label"> Export</span></button>
-      <button type="button" class="tool" (click)="print()" title="Drucken">🖨<span class="label"> Drucken</span></button>
-      <button type="button" class="tool" (click)="help.open()" title="Hilfe">❓</button>
+      <a class="tool icon-only" [routerLink]="['/plaene', e.key, 'bearbeiten']" title="Plan bearbeiten" aria-label="Plan bearbeiten">
+        <app-icon name="edit" />
+      </a>
+      <button type="button" class="tool icon-only" (click)="export()" title="Als JSON-Datei herunterladen" aria-label="Als JSON-Datei herunterladen">
+        <app-icon name="download" />
+      </button>
+      <button type="button" class="tool icon-only" (click)="print()" title="Drucken" aria-label="Drucken">
+        <app-icon name="print" />
+      </button>
+      <button type="button" class="tool icon-only" (click)="help.open()" title="Hilfe" aria-label="Hilfe und Legende">
+        <app-icon name="help" />
+      </button>
     </div>
 
     <div class="blocks">
