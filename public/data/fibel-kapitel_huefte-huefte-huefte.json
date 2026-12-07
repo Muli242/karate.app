@@ -1,0 +1,137 @@
+{
+  "title": "Hüfte, Hüfte, Hüfte",
+  "kanji": "腰",
+  "entries": [
+    {
+      "kind": "box",
+      "variant": "teal",
+      "icon": "🥋",
+      "title": "Teil 1 · Hüfteinsatz am Beispiel Shuto-Uke",
+      "html": "<p>Die vier Shuto-Uke im Kokutsu-Dachi am Ende der <strong>Heian Shodan</strong> (Bew. 18–21): wie die Hüfte bei Schritten und großen Drehungen arbeitet.</p>"
+    },
+    {
+      "title": "Grundmechanik im Kokutsu-Dachi",
+      "subtitle": "Hanmi, Gewichtsverteilung, zwei Phasen",
+      "kanji": "手刀受け",
+      "variant": "biomechanics",
+      "html": "<div class=\"entry-section-title\">Stand</div><p>Im <strong>Kokutsu-Dachi</strong> ruhen rund 70 % des Gewichts auf dem hinteren Bein (je nach Verband auch 60/40). Der Schwerpunkt bleibt tief über dem hinteren Fuß; die Hüfte arbeitet horizontal, ohne Höhenverlust.</p><div class=\"entry-section-title\">Hanmi</div><p>Der Shuto-Uke bezieht seine Kraft aus der Drehung ins <strong>Hanmi</strong> (ca. 45°): Die vordere Körperseite zeigt zum Gegner, die <strong>hintere</strong> Hüfte ist zurückgezogen, die Brust weist schräg zur Seite des hinteren Fußes.</p><div class=\"entry-section-title\">Zwei Phasen</div><ul><li><strong>Vorbereitung &amp; Durchgang:</strong> Das Becken passiert die frontale Stellung (<em>Shomen</em>), die Arme kreuzen (Blockhand am gegenüberliegenden Ohr, Gegenhand nach vorn-unten).</li><li><strong>Kime:</strong> Das Becken dreht ohne Richtungswechsel weiter ins Hanmi, die hintere Hüfte zieht explosiv zurück. Fußaufsatz, Hüftstopp, Gegenhand (offen, Handfläche oben) vor dem Solarplexus und Schnitt der Blockhand enden gleichzeitig.</li></ul>"
+    },
+    {
+      "title": "Jun-Kaiten und Gyaku-Kaiten",
+      "subtitle": "Drehrichtung der Hüfte",
+      "kanji": "逆回転",
+      "variant": "principle",
+      "html": "<p>Beide Begriffe beschreiben die Drehrichtung der Hüfte im Verhältnis zur <strong>Armtechnik</strong> – nicht zur Schrittrichtung.</p><ul><li><strong>Jun-Kaiten (順回転):</strong> Hüfte dreht in dieselbe Richtung wie die Technik, z. B. Gyaku-Zuki – die hintere Hüfte treibt nach vorn.</li><li><strong>Gyaku-Kaiten (逆回転):</strong> Hüfte dreht gegen die Technik. Beim Shuto-Uke schneidet der Arm nach außen, während die hintere Hüfte zurückzieht. Typisch auch für Uchi-Uke und Gedan-Barai.</li></ul><p>Der frontale Durchgang beim Schritt ist nur eine Zwischenstellung, keine eigene Gegenbewegung: Das Becken wechselt <strong>nie</strong> die Drehrichtung. Bei großen Drehungen dreht es mit und wird im Hanmi abgebremst – Bremsen heißt verzögern, nicht zurückdrehen.</p>"
+    },
+    {
+      "title": "Laufweg in der Heian Shodan",
+      "subtitle": "Bewegungen 18–21, Draufsicht",
+      "kanji": "演武線",
+      "variant": "raum",
+      "image": "huefte-shuto-embusen.png",
+      "html": "<p>Blickrichtung nach dem letzten Oi-Zuki: 180° (nach hinten). 0° = Startrichtung der Kata, 90° = rechts, 270° = links.</p><ol><li><strong>Shuto-Uke links vorn</strong> – 270°-Drehung nach links, Blick genau zur linken Seite (270°). Drehpunkt rechter Fuß; Standbein bremst, Hüfte stoppt im Hanmi.</li><li><strong>Shuto-Uke rechts vorn</strong> – Schritt mit rechts 45° schräg nach vorn auf die Diagonale 315°. Becken über Shomen ins Hanmi, linke (hintere) Hüfte zieht zurück.</li><li><strong>Shuto-Uke rechts vorn</strong> – 135°-Drehung nach rechts, Blick genau zur rechten Seite (90°). Drehpunkt linker Fuß (bleibt Standbein), der vordere rechte Fuß schwingt herum.</li><li><strong>Shuto-Uke links vorn</strong> – Schritt mit links 45° schräg nach vorn auf die Diagonale 45°. Rechte (hintere) Hüfte zieht zurück.</li></ol><p><strong>Kontrollrechnung:</strong> 180° → 270° links → 270°; +45° → 315°; +135° → 90°; −45° → 45°. Technik 1 und 3 zeigen also in entgegengesetzte Richtungen.</p>"
+    },
+    {
+      "title": "Schritt oder Drehung – zwei Aufgaben",
+      "subtitle": "Hüftwinkel bei 45°, 135° und 270°",
+      "variant": "biomechanics",
+      "image": "huefte-shuto-hueftwinkel.png",
+      "html": "<div class=\"entry-section-title\">45°-Schritt (Technik 2 und 4)</div><ul><li>Aufgabe: <strong>beschleunigen</strong> – Becken aus dem frontalen Durchgang ins Hanmi.</li><li>Typischer Fehler: zu wenig Hüfte, der Block kommt nur aus dem Arm.</li></ul><div class=\"entry-section-title\">135°- und 270°-Drehung (Technik 3 und 1)</div><ul><li>Aufgabe: <strong>kontrollieren und bremsen</strong> – das Becken dreht eng um die Standbeinachse mit und muss rechtzeitig im Hanmi stoppen.</li><li>Überdrehen durch zu viel Schwung: Hüfte landet zu frontal (Shomen), hinteres Knie knickt nach innen.</li><li>Zu frühes Stoppen: Hüfte steht zu weit seitlich (90°).</li></ul>"
+    },
+    {
+      "title": "Das Standbein als Bremspedal",
+      "subtitle": "Anker bei 270° und 135°",
+      "variant": "fussarbeit",
+      "html": "<p>Bei den großen Drehungen ist das Standbein Drehpunkt und Anker: bei 270° der rechte, bei 135° der linke Fuß. Ohne diesen Widerstand dreht die Hüfte über das Hanmi hinaus und das Kime verpufft.</p><ul><li><strong>Erst ankern, dann gleiten:</strong> Das Standbein beugt sich tief und trägt das Gewicht, bevor der vordere Fuß aufsetzt.</li><li><strong>Knie-Schraube:</strong> Hinteres Knie aktiv nach außen über den kleinen Zeh drücken – die Spannung im Hüftgelenk stoppt das Becken im Hanmi.</li><li><strong>Fußsohle als Kralle:</strong> Ferse und Außenkante fest in den Boden, ohne dass der große Zeh abhebt.</li></ul><div class=\"entry-section-title\">2-Zentimeter-Test</div><p>Drehung ausführen und stoppen, wenn der vordere Fuß noch 2 cm über dem Boden schwebt. Drei Sekunden ruhig stehen = Standbein arbeitet als Anker.</p>"
+    },
+    {
+      "title": "Shuto-Uke-Reihen in anderen Kata",
+      "subtitle": "Heian Nidan, Bassai Dai, Kanku Dai",
+      "kanji": "形",
+      "variant": "principle",
+      "html": "<ul><li><strong>Heian Shodan:</strong> Querachse + 45°-Schritte (Bew. 18–21). Bei 1 und 3 sauber im Hanmi stoppen, bei 2 und 4 erst frontal durchgehen.</li><li><strong>Heian Nidan:</strong> drei Shuto-Uke auf gerader Linie + Nukite, danach dieselbe Viererfolge wie in Heian Shodan. In der Dreierreihe von Hanmi über Shomen ins Hanmi durchgehen, Hüfthöhe halten.</li><li><strong>Bassai Dai:</strong> drei Shuto-Uke vorwärts, der vierte im Rückwärtsschritt – beim vierten das Gewicht schlagartig nach hinten ins Standbein verlagern.</li><li><strong>Kanku Dai:</strong> drei Shuto-Uke auf gerader Linie (Bew. 12–14), danach Osae-Uke + Nukite. Große Schritte, konstante Hüfthöhe.</li></ul><p><em>Zählung nach JKA-Standard; Details können je nach Verband abweichen.</em></p>"
+    },
+    {
+      "title": "Bunkai: Wirkung am Partner",
+      "subtitle": "Anwendung und Partnertest",
+      "kanji": "分解",
+      "variant": "bunkai",
+      "html": "<p><em>Deutungen, keine verbindliche Auslegung.</em></p><ul><li><strong>Angriff von vorn (45°-Schritt):</strong> Im frontalen Durchgang in die Linie gehen und Kontakt am Unterarm aufnehmen; mit dem Gyaku-Kaiten schmal machen, aus der Angriffslinie drehen, den Arm lang ziehen und das Gleichgewicht nach vorn brechen.</li><li><strong>Griff oder Stoß von hinten (135°/270°):</strong> Das verankerte Standbein verhindert das Umstoßen; die enge Drehung mit Stopp im Hanmi überträgt den Körperschwerpunkt als Hebel in den Arm des Angreifers.</li></ul><div class=\"entry-section-title\">Partnertest</div><p>Partner drückt den Blockarm im Endpunkt kräftig. Steht das Standbein (Knie nach außen) und die Hüfte im Hanmi, bleibt der Arm stabil – der Druck läuft über die Hüfte in den Boden.</p>"
+    },
+    {
+      "title": "Bilder und Solo-Drills",
+      "subtitle": "Für sofortiges Feedback",
+      "variant": "principle",
+      "html": "<div class=\"entry-section-title\">Mentale Bilder</div><ul><li><strong>Tür zuknallen:</strong> Standbein = Scharnier, hintere Hüfte = Klinke. Beim Schritt schwingt die Tür auf, im letzten Zentimeter zieht die hintere Hüfte sie ins Schloss.</li><li><strong>Gürtel-Scheinwerfer:</strong> Der Knoten leuchtet beim Schritt kurz frontal und schwenkt beim Block 45° zur Seite des hinteren Fußes – nicht weiter.</li><li><strong>Handtuch auswringen:</strong> Blockhand nach vorn-außen, hintere Hüfte nach hinten – diagonale Spannung durch den Rumpf.</li></ul><div class=\"entry-section-title\">Drills</div><ul><li><strong>Tote Arme:</strong> Im Kokutsu-Dachi Arme hängen lassen, Hüfte frontal eindrehen, dann die hintere Hüfte explosiv ins Hanmi zurückziehen – die Arme werden mitgeschleudert.</li><li><strong>Knie-Fixierer:</strong> 10 × Eindrehen und Aufdrehen, ohne dass sich der Winkel des hinteren Knies ändert.</li><li><strong>Einbein-Anker:</strong> (1) 15–20 s Einbeinstand tief im Standbein; (2) 270°-Drehung auf dem rechten Fußballen, 3 s Stopp 2 cm vor dem Aufsetzen; (3) 135°-Drehung auf dem linken Standbein, 3 s Stopp.</li></ul>"
+    },
+    {
+      "kind": "box",
+      "variant": "orange",
+      "icon": "✅",
+      "title": "Selbstkontrolle Shuto-Uke",
+      "html": "<ul><li>Konstante Hüfthöhe in allen vier Techniken, kein Hüpfen.</li><li>Bei den 45°-Schritten frontaler Durchgang, Arme kreuzen.</li><li>Beim Fußaufsatz zieht die <strong>hintere</strong> Hüfte ins 45°-Hanmi.</li><li>Bei den großen Drehungen: weder zu frontal (überdreht) noch ganz seitlich (90°).</li><li>Standbein trägt das Gewicht, bevor der vordere Fuß aufsetzt (2-cm-Test).</li><li>Fußaufsatz, Hüftstopp, Gegenhand und Schnitt enden gleichzeitig.</li></ul>"
+    },
+    {
+      "kind": "box",
+      "variant": "teal",
+      "icon": "🥋",
+      "title": "Teil 2 · Gamaku",
+      "html": "<p>Rumpf- und Beckenmechanik als Zentrum der Kraftübertragung – ein Begriff aus dem okinawanischen Karate.</p>"
+    },
+    {
+      "title": "Gamaku – der Begriff",
+      "subtitle": "Taille und Flanken als Bindeglied",
+      "kanji": "ガマク",
+      "variant": "principle",
+      "html": "<p><strong>Gamaku</strong> stammt aus der okinawanischen Sprache (Uchinaaguchi) und bezeichnet den weichen Bereich zwischen Becken und unteren Rippen – Taille und Flanken – sowie dessen gezielten Einsatz als Bindeglied zwischen Becken und Oberkörper.</p><ul><li>Muskulär: schräge und quere Bauchmuskulatur, Lendenmuskulatur rund um die Lendenwirbelsäule.</li><li>Auch im ryukyuanischen Tanz (Ryūkyū-buyō) ein Kernbegriff.</li><li>Im Shotokan unüblich – dort spricht man von <em>Koshi</em> und <em>Tanden</em>.</li></ul><p>Gamaku ist ein traditioneller Lehrbegriff, kein anatomisch definierter Fachausdruck. Die genaue Bedeutung schwankt je nach Lehrer und Schule.</p>"
+    },
+    {
+      "title": "Koshi, Tanden und Gamaku",
+      "subtitle": "Abgrenzung der Begriffe",
+      "kanji": "腰",
+      "variant": "principle",
+      "html": "<ul><li><strong>Koshi (腰 – Hüfte/Lende):</strong> steuert Ausrichtung, Rotation (<em>Koshi no kaiten</em>) und Schub der Hüfte. Ohne stabiles Gamaku verpufft die Drehung, weil der Oberkörper nachgibt.</li><li><strong>Tanden (丹田):</strong> traditionelles Zentrum unterhalb des Bauchnabels – etwa dort, wo im aufrechten Stand der Körperschwerpunkt liegt.</li><li><strong>Gamaku:</strong> die muskuläre Verbindung oberhalb dieses Zentrums, die Becken und Brustkorb koppelt.</li></ul>"
+    },
+    {
+      "title": "Kraftkette vom Boden zur Faust",
+      "subtitle": "Kinematische Kette",
+      "variant": "biomechanics",
+      "html": "<ol><li><strong>Beine und Stand:</strong> Der aktive Fußabdruck erzeugt eine Gegenkraft vom Boden, die über Sprung-, Knie- und Hüftgelenk nach oben läuft.</li><li><strong>Becken und Gamaku:</strong> Tiefe und schräge Bauchmuskeln und die Lendenregion verbinden Becken und Brustkorb und leiten den Druck mit möglichst geringem Verlust in die Rumpfrotation.</li><li><strong>Wirbelsäule:</strong> Die Lendenwirbelsäule ist wenig drehfähig und bleibt stabil (kein Hohlkreuz); Brustwirbelsäule und Hüftgelenke übernehmen die Rotation.</li><li><strong>Schultergürtel und Technik:</strong> Zusammen mit Hiki-te wird die Rumpfbewegung in Arm oder Bein abgegeben und im Treffmoment stabilisiert.</li></ol><div class=\"entry-section-title\">Spannung und Lösen</div><p>Dauerhafte Anspannung bremst, weil die Gegenspieler-Muskeln mitarbeiten (Ko-Kontraktion). Völlig schlaff verpufft der Impuls. Explosiv wird es erst durch schnelles Umschalten von Lockerheit zu Spannung.</p><p><em>Bild für den Unterricht:</em> Ein leerer Gartenschlauch knickt beim Stoßen ab, ein gefüllter überträgt den Stoß bis zur Spitze.</p>"
+    },
+    {
+      "title": "Verwandte Prinzipien",
+      "subtitle": "Muchimi, Chinkuchi, Kime, Hiki-te",
+      "kanji": "餅身",
+      "variant": "principle",
+      "html": "<ul><li><strong>Muchimi (餅身, meist もちみ):</strong> schwere, „klebrige“ Kraft – benannt nach Mochi (Reiskuchen). Die Technik bleibt am Gegner kleben; der Kraftfluss läuft ohne Stocken durch die Segmente.</li><li><strong>Chinkuchi (筋骨):</strong> okinawanische Aussprache von <em>kinkotsu</em> („Sehnen und Knochen“). Schlagartige Bündelung der Spannung im Kontakt – der Körper wirkt als feste Einheit, die Gegenkraft wird über die Struktur aufgenommen.</li><li><strong>Kime (極め):</strong> Bündelung im Endpunkt. Wirksam erst, wenn die Spannung über die Körpermitte bis in den Stand reicht – nicht nur Schultern und Fäuste.</li><li><strong>Hiki-te (引手):</strong> Die Gegenhand unterstützt die Rumpfdrehung; der breite Rückenmuskel (vom Becken bis zum Oberarm) hält die Schulter tief. Wie viel Hiki-te zur Schlagkraft beiträgt, ist umstritten.</li></ul><p>Muchimi, Chinkuchi und Gamaku sind okinawanische Begriffe und im Shotokan kaum gebräuchlich; sie beschreiben dieselbe Körperarbeit aus anderem Blickwinkel.</p>"
+    },
+    {
+      "title": "Gamaku im Gyaku-Zuki",
+      "subtitle": "Diagonale Rumpfverschraubung",
+      "kanji": "逆突き",
+      "variant": "biomechanics",
+      "html": "<ul><li><strong>Einleitung:</strong> Der Ballen des hinteren Fußes drückt gegen den Boden, das Becken beginnt die Rotation nach vorn; Gamaku verhindert, dass das Becken wegkippt. Die Faust ruht noch an der Hüfte.</li><li><strong>Weiterleitung:</strong> Die Rumpfdrehung beschleunigt den Oberkörper; die vordere Hand zieht als Hiki-te zurück. Der Schlagarm wird von der Rotation mitgenommen, der Ellbogen streift eng am Rumpf.</li><li><strong>Treffmoment:</strong> Ausatmung, Beckenstopp und Rumpfspannung synchron. Eine geschlossene Achse vom Boden bis zur Faust leitet die Gegenkraft in den Boden, statt den Oberkörper zurückzudrücken. Danach sofort lösen.</li></ul>"
+    },
+    {
+      "title": "Gamaku im Age-Uke",
+      "subtitle": "Aufsteigende Kraftlinie",
+      "kanji": "上げ受け",
+      "variant": "biomechanics",
+      "html": "<ul><li><strong>Einleitung:</strong> Beim Schritt läuft das Becken durch die frontale Stellung; zum Block dreht die Hüfte ins Hanmi, die hintere Hüfte zieht zurück. Schulter nicht hochziehen, Schwerpunkt tief verankern.</li><li><strong>Weiterleitung:</strong> Die Gegenhand zieht als Hiki-te zurück, der Blockarm steigt kreuzend vor der Körpermitte auf; der Ellbogen bleibt nah an der Rumpflinie.</li><li><strong>Endpunkt:</strong> Unterarm schräg, etwa eine Faust vor der Stirn. Hüfte, Hiki-te und Rumpfspannung rasten gemeinsam ein; Gamaku verhindert, dass ein Schlag den Oberkörper nach hinten drückt.</li></ul>"
+    },
+    {
+      "title": "Übungen und Fehlerbilder",
+      "subtitle": "Umsetzung im Dojo",
+      "kanji": "稽古",
+      "variant": "fussarbeit",
+      "html": "<div class=\"entry-section-title\">Übungen</div><ul><li><strong>Isolation:</strong> Choku-Zuki oder Age-Uke im Fersensitz (Seiza) oder auf einer Bank – ohne Beinabdruck muss der Impuls aus Becken, Rumpfspannung und Atmung kommen.</li><li><strong>Kontrolle:</strong> Stellungswechsel in Zenkutsu- oder Kiba-Dachi in Zeitlupe (5 s pro Schritt), Becken waagerecht, kein Abknicken in der Lende.</li><li><strong>Widerstand:</strong> Partner drückt im Endpunkt des Gyaku-Zuki leicht gegen die Faust. Weicht Oberkörper oder Hüfte aus, fehlt die Verbindung zum Boden.</li></ul><div class=\"entry-section-title\">Fehlerbilder</div><ul><li><strong>Armlastig:</strong> Schulter eilt voraus → mit Beckenimpuls starten; der Arm wird von der Rumpfdrehung mitgenommen.</li><li><strong>Hohlkreuz / Vorneigen:</strong> Kraftfluss bricht an der Lende ab → Becken leicht aufrichten, untere Bauchmuskeln aktivieren.</li><li><strong>Dauerverkrampfung:</strong> stockend und schnell müde → locker ausholen, Spannung nur im Treffmoment.</li></ul>"
+    },
+    {
+      "kind": "box",
+      "variant": "orange",
+      "icon": "💡",
+      "title": "Merksätze: Hüfte, Hüfte, Hüfte",
+      "html": "<ul><li>Die Kraft kommt nicht aus dem Arm, sondern aus Boden, Becken und Rumpf.</li><li>Im Hanmi zieht die <strong>hintere</strong> Hüfte zurück.</li><li>Das Becken wechselt nicht die Drehrichtung – es dreht durch und wird gebremst.</li><li>Gamaku ist das Bindeglied zwischen Becken und Brustkorb – ein traditioneller Lehrbegriff, kein anatomischer Nachweis.</li></ul>"
+    }
+  ]
+}
