@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.0 (Angular 18)
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.1 (Angular 18)
 
 ## Ausgangslage
 
@@ -126,6 +126,13 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
 - Prüfung mit Fundstelle; fehlerhafte Kapitel werden nicht halb übernommen; doppelte Eintrags-IDs werden angepasst.
 - **Suchtext** wird automatisch aus dem HTML erzeugt, wenn `text` fehlt (auch für den Grundbestand).
 - Neue Icons: Hochladen, Papierkorb. Neue Tests: 9 (Import/Export). Format-Doku: `docs/FIBEL_IMPORT_EXPORT.md`.
+
+## v2.5.1 – Sprungmarken in direkt eingefügten Kapiteln
+
+- Kapitel 11 „Hüfte, Hüfte, Hüfte“ wurde direkt in `fibel.json` eingefügt – ohne Eintrags-IDs. Beim Import werden IDs
+  vergeben, beim Laden von `fibel.json` bisher nicht → alle Sprungmarken zeigten auf dasselbe Ziel („undefined“).
+- Behoben: `normalizeFibelData` vervollständigt `fibel.json` beim Laden (Kapitel-ID/-Nummer, eindeutige Eintrags-IDs
+  aus dem Titel, Standardfelder, Suchtext); vorhandene IDs bleiben, Kata-Sprungziele sind reserviert. 3 neue Tests.
 
 ## Offene Punkte / nächste Schritte
 

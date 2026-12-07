@@ -1,5 +1,5 @@
 import { FibelChapter } from '../models/fibel.model';
-import { buildFibelExport, exportFileName, htmlToText, parseFibelImport } from './fibel-io.utils';
+import { buildFibelExport, exportFileName, htmlToText, normalizeFibelData, parseFibelImport } from './fibel-io.utils';
 
 const ctx = () => ({
   chapterIds: new Set(['kapitel-1', 'kapitel-10']),
@@ -77,5 +77,42 @@ describe('fibel-io.utils', () => {
     expect(JSON.stringify(exp)).not.toContain('custom');
     expect(exportFileName([c])).toBe('fibel-kapitel-11_kumite.json');
     expect(exportFileName([c, { ...c, number: 3 }])).toBe('fibel-kapitel-11-3.json');
+  });
+});
+
+describe('normalizeFibelData', () => {
+  const data = {
+    title: 'Fibel',
+    kanji: '',
+    subtitle: '',
+    kata: {},
+    chapters: [
+      { id: 'kapitel-1', number: 1, title: 'Eins', kanji: '', entries: [{ id: 'kiba-dachi', kind: 'entry', title: 'Kiba', html: '<p>a</p>' }] },
+      // von Hand eingefügt: ohne Kapitel-ID, ohne Nummer, Einträge ohne ID
+      { title: 'Hüfte, Hüfte, Hüfte', kanji: '腰', entries: [
+        { kind: 'box', title: 'Teil 1 · Hüfteinsatz', html: '<p>x</p>' },
+        { title: 'Teil 2 · Gamaku', html: '<p>Gamaku <strong>Rumpf</strong></p>' },
+        { title: 'Kiba-Dachi', html: '<p>doppelt</p>' },
+      ] },
+    ],
+  } as unknown as import('../models/fibel.model').FibelData;
+
+  it('ergänzt Kapitel-ID und fortlaufende Nummer', () => {
+    const c = normalizeFibelData(data).chapters[1];
+    expect(c.number).toBe(2);
+    expect(c.id).toBe('kapitel-2');
+  });
+
+  it('vergibt eindeutige Eintrags-IDs (Sprungmarken) und Suchtext', () => {
+    const e = normalizeFibelData(data).chapters[1].entries;
+    expect(e.map((x) => x.id)).toEqual(['teil-1-hufteinsatz', 'teil-2-gamaku', 'kapitel-2-kiba-dachi']);
+    expect(e[1].text).toBe('Gamaku Rumpf');
+    expect(e[1].kind).toBe('entry');
+  });
+
+  it('lässt vorhandene IDs unverändert und respektiert reservierte IDs', () => {
+    const n = normalizeFibelData(data, ['teil-2-gamaku']);
+    expect(n.chapters[0].entries[0].id).toBe('kiba-dachi');
+    expect(n.chapters[1].entries[1].id).toBe('kapitel-2-teil-2-gamaku');
   });
 });

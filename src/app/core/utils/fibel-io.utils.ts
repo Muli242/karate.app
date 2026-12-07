@@ -1,5 +1,6 @@
 import {
   FibelChapter,
+  FibelData,
   FibelEntry,
   FibelExportFile,
   FibelKataText,
@@ -42,6 +43,49 @@ export function withSearchText(e: FibelEntry): FibelEntry {
   return e.text ? e : { ...e, text: htmlToText(e.html) };
 }
 
+/**
+ * Mitgelieferte fibel.json vervollständigen – damit von Hand eingefügte Kapitel genauso funktionieren wie importierte:
+ * fehlende Kapitel-ID/-Nummer, fehlende oder doppelte Eintrags-IDs (Sprungmarken!), fehlende Standardfelder und Suchtext.
+ * Vorhandene, eindeutige IDs bleiben unverändert.
+ * @param reservedEntryIds IDs, die schon anderweitig belegt sind (z. B. Kata-Sprungziele)
+ */
+export function normalizeFibelData(data: FibelData, reservedEntryIds: Iterable<string> = []): FibelData {
+  const chapterIds = new Set<string>();
+  const entryIds = new Set<string>(reservedEntryIds);
+  let lastNumber = 0;
+  const chapters = data.chapters.map((raw): FibelChapter => {
+    const c = (raw ?? {}) as Partial<FibelChapter>;
+    const number = typeof c.number === 'number' && c.number > 0 ? c.number : lastNumber + 1;
+    lastNumber = number;
+    const title = str(c.title).trim() || `Kapitel ${number}`;
+    const id = uniqueId(str(c.id).trim() || `kapitel-${number}`, chapterIds);
+    chapterIds.add(id);
+    const entries = (Array.isArray(c.entries) ? c.entries : []).map((rawE, j): FibelEntry => {
+      const e = (rawE ?? {}) as Partial<FibelEntry>;
+      const eTitle = str(e.title).trim() || `Eintrag ${j + 1}`;
+      let eid = str(e.id).trim() || slugify(eTitle) || `eintrag-${j + 1}`;
+      if (entryIds.has(eid)) eid = uniqueId(`${id}-${eid}`, entryIds);
+      entryIds.add(eid);
+      const entry: FibelEntry = {
+        id: eid,
+        kind: e.kind === 'box' ? 'box' : 'entry',
+        variant: str(e.variant),
+        title: eTitle,
+        subtitle: str(e.subtitle),
+        kanji: str(e.kanji),
+        html: str(e.html),
+        text: str(e.text),
+      };
+      if (e.icon) entry.icon = str(e.icon);
+      if (e.image) entry.image = str(e.image);
+      return withSearchText(entry);
+    });
+    const chapter: FibelChapter = { id, number, title, kanji: str(c.kanji), entries };
+    if (c.kata) chapter.kata = true;
+    return chapter;
+  });
+  return { ...data, chapters };
+}
 export interface ImportContext {
   /** Bereits vergebene Kapitel-IDs (Grundbestand + eigene) */
   chapterIds: ReadonlySet<string>;

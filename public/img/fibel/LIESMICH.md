@@ -1,14 +1,8 @@
 # Bilder der Karate-Fibel
 
-Hier die Bilder aus dem alten Ordner `img/` der Fibel ablegen (Dateinamen unverändert).
-Fehlende Bilder werden in der App einfach ausgeblendet.
+Hier liegen die Bilder der Fibel. Vollständige Liste mit Dateinamen und Regeln: `docs/FIBEL_BILDER.md`.
 
-- `deckblatt.png` – Deckblatt im Inhaltsverzeichnis
-- `happo.png` – Infografik in Kapitel 9
-- Kata-Abläufe, Dateiname = Kata-ID aus `data/katas.json`:
-  taikyoku-shodan, heian-shodan, heian-nidan, heian-sandan, heian-yondan, heian-godan,
-  tekki-shodan, tekki-nidan, tekki-sandan, bassai-dai, bassai-sho, kanku-dai, kanku-sho,
-  empi, jion, hangetsu, jitte, gankaku, nijushiho, chinte, sochin, meikyo, unsu, wankan,
-  jiin, gojushiho-dai, gojushiho-sho (jeweils `.png`)
-
-Tipp: Bilder vorher verkleinern (max. ca. 1200 px Breite), sie werden offline erst beim ersten Ansehen gespeichert.
+- Dateinamen exakt übernehmen (Kleinbuchstaben, Bindestriche, `.png` bei Deckblatt, Happo und Kata).
+- Max. ca. 1200 px breit, möglichst unter 300 KB.
+- Fehlende Bilder werden in der App ausgeblendet.
+- Nach dem Pushen lädt die App neue Bilder beim ersten Ansehen und speichert sie offline.

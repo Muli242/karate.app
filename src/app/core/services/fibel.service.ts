@@ -11,7 +11,7 @@ import {
   kataEntryId,
 } from '../models/fibel.model';
 import { downloadJson } from '../utils/file.utils';
-import { buildFibelExport, exportFileName, parseFibelImport, withSearchText } from '../utils/fibel-io.utils';
+import { buildFibelExport, exportFileName, normalizeFibelData, parseFibelImport, withSearchText } from '../utils/fibel-io.utils';
 import { matchesAll, normalize, snippet, tokenize } from '../utils/search.utils';
 import { KataDataService } from './kata-data.service';
 import { StorageService } from './storage.service';
@@ -71,7 +71,9 @@ export class FibelService {
     this.loading ??= firstValueFrom(this.http.get<unknown>('data/fibel.json'))
       .then((d) => {
         if (!isFibel(d)) throw new Error('fibel.json hat ein unerwartetes Format');
-        this.data.set(d);
+        // Fehlende IDs/Nummern ergänzen (z. B. bei von Hand eingefügten Kapiteln) – Kata-Sprungziele sind reserviert
+        const reserved = [KATA_OVERVIEW_ID, ...this.katas.katas().map((k) => kataEntryId(k.id))];
+        this.data.set(normalizeFibelData(d, reserved));
         this.error.set(null);
       })
       .catch((e) => {
