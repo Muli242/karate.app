@@ -26,9 +26,10 @@ import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angu
           <dt>▲ / ▼</dt><dd>Block ist offen (▲) oder geschlossen (▼).</dd>
           <dt class="blue">Blauer Text</dt><dd>Hinweis zur Ausführung der Technik.</dd>
           <dt>✅</dt><dd>Merkpunkt, z. B. Hüfte oder Beinstellung.</dd>
+          <dt>⬆</dt><dd>Ausrichtung, hier z. B. Richtung Shomen.</dd>
           <dt>↺</dt><dd>Drehung: Hüft- oder Körperrotation gehört zur Technik.</dd>
           <dt>ℹ️ / ✖</dt><dd>Anwendung anzeigen / schließen.</dd>
-          <dt>→</dt><dd>Abfolge: erst die Stellung oder Technik davor, dann die danach.</dd>
+          <dt>→ =></dt><dd>Abfolge: erst die Stellung oder Technik davor, dann die danach.</dd>
         </dl>
 
         <h3>Begriffe</h3>
