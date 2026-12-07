@@ -550,18 +550,10 @@
 					"text": "Visuelle Kompass-Darstellung der 8 Richtungen und ihrer taktischen Anwendungen:"
 				}
 			]
-		},
+		},		
 		{
 			"id": "kapitel-10",
 			"number": 10,
-			"title": "Die Shotokan Kata – Die Seele des Karate",
-			"kanji": "形",
-			"entries": [],
-			"kata": true
-		},		
-		{
-			"id": "kapitel-11",
-			"number": 11,
 			"title": "Hüfte, Hüfte, Hüfte",
 			"kanji": "腰",
 			"entries": [
@@ -697,7 +689,15 @@
 					"html": "<ul><li>Die Kraft kommt nicht aus dem Arm, sondern aus Boden, Becken und Rumpf.</li><li>Im Hanmi zieht die <strong>hintere</strong> Hüfte zurück.</li><li>Das Becken wechselt nicht die Drehrichtung – es dreht durch und wird gebremst.</li><li>Gamaku ist das Bindeglied zwischen Becken und Brustkorb – ein traditioneller Lehrbegriff, kein anatomischer Nachweis.</li></ul>"
 				}
 			]
-		}
+		},
+		{
+			"id": "kapitel-10",
+			"number": 10,
+			"title": "Die Shotokan Kata – Die Seele des Karate",
+			"kanji": "形",
+			"entries": [],
+			"kata": true
+		}    
 	],
 	"kata": {
 		"taikyoku-shodan": {
