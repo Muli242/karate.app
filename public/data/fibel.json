@@ -1,673 +1,812 @@
 {
- "title": "Karate-Fibel",
- "kanji": "空手道",
- "subtitle": "Ein umfassendes Handbuch für Begriffe, Bewegungsmechanik & Bunkai",
- "cover": "deckblatt.png",
- "chapters": [
-  {
-   "id": "kapitel-1",
-   "number": 1,
-   "title": "Das Fundament – Etikette, 3 Säulen & Dojo-Philosophie",
-   "kanji": "道",
-   "entries": [
-    {
-     "id": "reishiki",
-     "kind": "entry",
-     "variant": "ethik",
-     "title": "Reishiki & An-/Abgrüßritual",
-     "subtitle": "Dojo-Etikette, Sitzordnung & Zeremonie",
-     "kanji": "礼式",
-     "html": "<div class=\"entry-section-title\">Die Bedeutung von Reishiki</div>\n<p><strong>Rei (礼):</strong> Respekt, Höflichkeit, Verbeugung • <strong>Shiki (式):</strong> Zeremonie, Form.<br/>\n            Das Reishiki regelt das Verhalten im Dojo. Das gemeinsame An- und Abgrüßen zu Beginn und Ende jeder Trainingseinheit dient dazu, den Alltagsstress hinter sich zu lassen, Geist und Körper auf das Training einzustimmen und Respekt gegenüber dem Meister, den Ahnen der Kunst und den Trainingspartnern zu bekunden.</p>\n<div class=\"entry-section-title\">Die Aufstellung &amp; Sitzordnung (Kamiza vs. Shimoza)</div>\n<p>Die Schüler stellen sich in einer Reihe nach Gürtelgraduierung (Sempai/Kohai) auf, mit Blick zur Ehrenseite (<strong>Kamiza / Shinzen</strong>). Der Trainer (Sensei) steht gegenüber.</p>\n<div class=\"entry-section-title\">Ablauf des An- und Abgrüßens (Kommandos)</div>\n<ol class=\"detail-list\">\n<li><strong>Seiza! (正座):</strong> \"Kniensitz!\" – Alle knien gleichzeitig ab (zuerst das linke Knie, dann das rechte Knie auf den Boden setzen). Die Fersen berühren den Hintern, der Rücken ist kerzengerade.</li>\n<li><strong>Mokuso! (黙想):</strong> \"Meditation / Stille Betrachtung!\" – Die Augen werden leicht geschlossen, die Hände liegen vor dem Unterbauch (Tanden). Tiefes, ruhiges Atmen durch die Nase zur geistigen Sammlung.</li>\n<li><strong>Mokuso Yame! (黙想止め):</strong> \"Meditation beenden!\" – Die Augen werden wieder geöffnet.</li>\n<li><strong>Shomen ni Rei! (正面に礼):</strong> \"Verbeugung zur Ehrenseite (Kamiza/Foto des Begründers)!\" – Ausdrücken des Respekts vor der Tradition und Kunst des Karate.</li>\n<li><strong>Sensei ni Rei! (先生に礼):</strong> \"Verbeugung zum Lehrer!\" – Die Schüler verbeugen sich tief und sagen respektvoll: <em>„Onegaishimasu!“</em> beim Angrüßen bzw. <em>„Arigatō gozaimashita!“</em> beim Abgrüßen.</li>\n<li><strong>Otagai ni Rei! (互いに礼):</strong> \"Verbeugung zueinander!\" – Gegenseitiger Respekt unter den Trainierenden.</li>\n<li><strong>Kiritsu! (起立):</strong> \"Aufstehen!\" – Zuerst das rechte Bein, dann das linke Bein aufstellen und in <em>Musubi-Dachi</em> für die abschließende Verbeugung im Stehen verharren.</li>\n</ol>\n<div class=\"entry-section-title\">Wichtige Grundbegriffe im Dojo</div>\n<ul class=\"detail-list\">\n<li><strong>Sensei (先生):</strong> Lehrer / Meister (wörtlich: \"früher Geborener\").</li>\n<li><strong>Sempai (先輩):</strong> Älterer / Erfahrenerer Schüler (Höhergraduierter).</li>\n<li><strong>Kohai (後輩):</strong> Jüngerer / Neuerer Schüler.</li>\n<li><strong>Oss / Ossu (押忍):</strong> Multifunktionaler Gruß und Bestätigungsausruf (Kurzform für <em>Oshi Shinobu</em> = \"Duldung und Ausdauer\"). Bedeutet Respekt, Verständnis und Bereitschaft.</li>\n</ul>",
-     "text": "Die Bedeutung von Reishiki Rei (礼): Respekt, Höflichkeit, Verbeugung • Shiki (式): Zeremonie, Form. Das Reishiki regelt das Verhalten im Dojo. Das gemeinsame An- und Abgrüßen zu Beginn und Ende jeder Trainingseinheit dient dazu, den Alltagsstress hinter sich zu lassen, Geist und Körper auf das Training einzustimmen und Respekt gegenüber dem Meister, den Ahnen der Kunst und den Trainingspartnern zu bekunden. Die Aufstellung & Sitzordnung (Kamiza vs. Shimoza) Die Schüler stellen sich in einer Reihe nach Gürtelgraduierung (Sempai/Kohai) auf, mit Blick zur Ehrenseite ( Kamiza / Shinzen ). Der Trainer (Sensei) steht gegenüber. Ablauf des An- und Abgrüßens (Kommandos) Seiza! (正座): \"Kniensitz!\" – Alle knien gleichzeitig ab (zuerst das linke Knie, dann das rechte Knie auf den Boden setzen). Die Fersen berühren den Hintern, der Rücken ist kerzengerade. Mokuso! (黙想): \"Meditation / Stille Betrachtung!\" – Die Augen werden leicht geschlossen, die Hände liegen vor dem Unterbauch (Tanden). Tiefes, ruhiges Atmen durch die Nase zur geistigen Sammlung. Mokuso Yame! (黙想止め): \"Meditation beenden!\" – Die Augen werden wieder geöffnet. Shomen ni Rei! (正面に礼): \"Verbeugung zur Ehrenseite (Kamiza/Foto des Begründers)!\" – Ausdrücken des Respekts vor der Tradition und Kunst des Karate. Sensei ni Rei! (先生に礼): \"Verbeugung zum Lehrer!\" – Die Schüler verbeugen sich tief und sagen respektvoll: „Onegaishimasu!“ beim Angrüßen bzw. „Arigatō gozaimashita!“ beim Abgrüßen. Otagai ni Rei! (互いに礼): \"Verbeugung zueinander!\" – Gegenseitiger Respekt unter den Trainierenden. Kiritsu! (起立): \"Aufstehen!\" – Zuerst das rechte Bein, dann das linke Bein aufstellen und in Musubi-Dachi für die abschließende Verbeugung im Stehen verharren. Wichtige Grundbegriffe im Dojo Sensei (先生): Lehrer / Meister (wörtlich: \"früher Geborener\"). Sempai (先輩): Älterer / Erfahrenerer Schüler (Höhergraduierter). Kohai (後輩): Jüngerer / Neuerer Schüler. Oss / Ossu (押忍): Multifunktionaler Gruß und Bestätigungsausruf (Kurzform für Oshi Shinobu = \"Duldung und Ausdauer\"). Bedeutet Respekt, Verständnis und Bereitschaft."
-    },
-    {
-     "id": "san-bon-ba",
-     "kind": "entry",
-     "variant": "ethik",
-     "title": "Die 3 Säulen des Trainings",
-     "subtitle": "Kihon, Kata & Kumite (San-Bon-Ba)",
-     "kanji": "基本・形・組手",
-     "html": "<div class=\"entry-section-title\">Die Methodische Dreieinigkeit</div>\n<p>Das Training im Shotokan Karate stützt sich auf drei gleichwertige Säulen, die als geschlossener Kreislauf fungieren:</p>\n<ul class=\"detail-list\">\n<li><strong>Kihon (基本 - Grundschule):</strong> Das Erlernen und ständige Verfeinern einzelner Techniken, Stände und Bewegungsabläufe in der Reinform. Schult Körperbeherrschung, Präzision und Kime.</li>\n<li><strong>Kata (形 - Form):</strong> Überlieferte Choreografien gegen imaginäre Gegner. Sie bewahren die Historie und Techniken der alten Meister und schulen den Fluss, Rhythmus, Atmung und Konzentration.</li>\n<li><strong>Kumite (組手 - Partnertraining):</strong> Die praktische Anwendung. Reicht von Partnerübungen mit festgelegten Angriffsformen (Gohan-/Ippon-Kumite) bis hin zum freien Wettkampf oder der Selbstverteidigung (Jiyu-Kumite).</li>\n</ul>",
-     "text": "Die Methodische Dreieinigkeit Das Training im Shotokan Karate stützt sich auf drei gleichwertige Säulen, die als geschlossener Kreislauf fungieren: Kihon (基本 - Grundschule): Das Erlernen und ständige Verfeinern einzelner Techniken, Stände und Bewegungsabläufe in der Reinform. Schult Körperbeherrschung, Präzision und Kime. Kata (形 - Form): Überlieferte Choreografien gegen imaginäre Gegner. Sie bewahren die Historie und Techniken der alten Meister und schulen den Fluss, Rhythmus, Atmung und Konzentration. Kumite (組手 - Partnertraining): Die praktische Anwendung. Reicht von Partnerübungen mit festgelegten Angriffsformen (Gohan-/Ippon-Kumite) bis hin zum freien Wettkampf oder der Selbstverteidigung (Jiyu-Kumite)."
-    },
-    {
-     "id": "dojo-kun",
-     "kind": "box",
-     "variant": "orange",
-     "icon": "📜",
-     "title": "Dojo Kun (道場訓) – Die 5 Verhaltensregeln im Dojo",
-     "subtitle": "",
-     "kanji": "",
-     "html": "<p><em>Traditionell am Ende jedes Trainings gemeinsam rezitiert. Jede Regel beginnt mit \"Hitotsu\" (Eins/Erstens), um die Gleichwertigkeit aller Regeln zu betonen:</em></p>\n<div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 人格完成に努めること！ (Hitotsu! Jinkaku Kansei ni Tsutomeru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Suche nach der Vervollkommnung des Charakters!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 誠の道を守ること！ (Hitotsu! Makoto no Michi wo Mamoru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Sei treu, ehrlich und verlässlich!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 努力の精神を養うこと！ (Hitotsu! Doryoku no Seishin wo Yashinau Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Kultiviere den Geist des Fleißes und der Unermüdlichkeit!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 礼儀を重んずること！ (Hitotsu! Reigi wo Omonzuru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Achte die Regeln der Etikette, den Respekt und die Höflichkeit!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 血気の勇を戒めること！ (Hitotsu! Kekki no Yu wo Imashimeru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Zügle leidenschaftlichen Übermut und enthalte dich roher Gewalt!</div>\n</div>\n</div>",
-     "text": "Traditionell am Ende jedes Trainings gemeinsam rezitiert. Jede Regel beginnt mit \"Hitotsu\" (Eins/Erstens), um die Gleichwertigkeit aller Regeln zu betonen: 一、 人格完成に努めること！ (Hitotsu! Jinkaku Kansei ni Tsutomeru Koto!) Erstens: Suche nach der Vervollkommnung des Charakters! 一、 誠の道を守ること！ (Hitotsu! Makoto no Michi wo Mamoru Koto!) Erstens: Sei treu, ehrlich und verlässlich! 一、 努力の精神を養うこと！ (Hitotsu! Doryoku no Seishin wo Yashinau Koto!) Erstens: Kultiviere den Geist des Fleißes und der Unermüdlichkeit! 一、 礼儀を重んずること！ (Hitotsu! Reigi wo Omonzuru Koto!) Erstens: Achte die Regeln der Etikette, den Respekt und die Höflichkeit! 一、 血気の勇を戒めること！ (Hitotsu! Kekki no Yu wo Imashimeru Koto!) Erstens: Zügle leidenschaftlichen Übermut und enthalte dich roher Gewalt!"
-    },
-    {
-     "id": "shoto-niju-kun",
-     "kind": "box",
-     "variant": "orange",
-     "icon": "🥋",
-     "title": "Shoto Niju Kun (松濤二十訓) – Die 20 Lebensregeln von Gichin Funakoshi",
-     "subtitle": "",
-     "kanji": "",
-     "html": "<p><em>Verfasst von Meister Gichin Funakoshi als philosophisches Fundament für das gesamte Leben eines Karateka:</em></p>\n<div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">1. 空手道は礼に始まり礼に終わることを忘るな (Karate-do wa rei ni hajimari, rei ni owaru koto wo wasuruna)</div>\n<div class=\"rule-de\">Karate beginnt mit Respekt und endet mit Respekt.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">2. 空手に先手なし (Karate ni sente nashi)</div>\n<div class=\"rule-de\">Im Karate gibt es keinen ersten Angriff.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">3. 空手は義の補い (Karate wa gi no tasuke)</div>\n<div class=\"rule-de\">Karate ist ein Helfer der Gerechtigkeit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">4. 先ず自己を知れ、しかして他を知れ (Mazu jiko wo shire, shikashite ta wo shire)</div>\n<div class=\"rule-de\">Lerne zuerst dich selbst kennen, bevor du andere erforschst.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">5. 技術より心術 (Gijutsu yori kokoro jutsu)</div>\n<div class=\"rule-de\">Die Geisteshaltung (das Herz) steht über der reinen Technik.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">6. 心は放たん事を要す (Kokoro wa hanatan koto wo yosu)</div>\n<div class=\"rule-de\">Es ist notwendig, den Geist frei zu lassen (MUSHIN - Nicht-Anhaften).</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">7. 災いは怠惰に生ず (Wazawai wa taida ni shozu)</div>\n<div class=\"rule-de\">Unglück und Fehler entstehen stets aus Unachtsamkeit und Trägheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">8. 道場のみの空手と思うな (Dojo nomi no Karate to omouna)</div>\n<div class=\"rule-de\">Glaube nicht, dass Karate nur im Dojo stattfindet.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">9. 空手の修業は一生のものである (Karate no shugyo wa issho no mono de aru)</div>\n<div class=\"rule-de\">Karate-Training dauert ein ganzes Leben lang.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">10. あらゆるものを空手化せよ、そこに妙味あり (Arayuru mono wo Karate-ka seyo, sore ni myomi ari)</div>\n<div class=\"rule-de\">Verbinde dein alltägliches Leben mit Karate, darin liegt die wahre Schönheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">11. 空手は湯のごとし絶えず熱度を与えざれば元の水に返る (Karate wa yu no gotoshi taezu netsudo wo ataezareba moto no mizu ni kaeru)</div>\n<div class=\"rule-de\">Karate ist wie heißes Wasser: Wenn du es nicht ständig erwärmst, kühlt es ab.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">12. 勝つ考えは持つな負けぬ考えは必要 (Katsu kangae wa motsuna makenu kangae wa hitsuyo)</div>\n<div class=\"rule-de\">Denke nicht an das Gewinnen, doch denke darüber nach, wie du nicht verlierst.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">13. 敵に因って転化せよ (Teki ni yotte tenka seyo)</div>\n<div class=\"rule-de\">Passe deine Haltung und Bewegung flexibel an den Gegner an.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">14. 戦いは虚実の操縦如何にあり (Tatakai wa kyojitsu no soju ikani ari)</div>\n<div class=\"rule-de\">Der Kampf wird durch das richtige Ausnutzen von Leere (Kyo) und Fülle (Jitsu) entschieden.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">15. 人の手足を剣と思え (Hito no teashi wo ken to omoe)</div>\n<div class=\"rule-de\">Betrachte die Hände und Füße des Menschen wie scharfe Schwerter.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">16. 男子門を出づれば百万の敵あり (Danshi mon wo idureba hyakuman no teki ari)</div>\n<div class=\"rule-de\">Wenn du das Haus verlässt, treten dir eine Million potenzieller Gefahren entgegen.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">17. 構えは初心者にあとは自然体 (Kamae wa shoshinsha ni ato wa shizentai)</div>\n<div class=\"rule-de\">Feste Haltungen sind für Anfänger; spätere Bewegung entsteht natürlich (Shizentai).</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">18. 形は正確に実戦は別物 (Kata wa seikaku ni jissen wa betsumono)</div>\n<div class=\"rule-de\">Übe die Kata präzise; der reale Kampf ist eine andere Angelegenheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">19. 力の強弱、体の伸縮、技の緩急を忘るな (Chikara no kyōjaku, karada no shinshuku, waza no kankyū wo wasuruna)</div>\n<div class=\"rule-de\">Vergiss nie die Stärke und Schwäche der Kraft, das Strecken und Zusammenziehen des Körpers sowie die Langsamkeit und Schnelligkeit der Technik.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">20. 常に念思工夫せよ (Tsune ni nenshi kufu seyo)</div>\n<div class=\"rule-de\">Sei stets bedacht, unermüdlich zu reflektieren und Neues zu erforschen.</div>\n</div>\n</div>",
-     "text": "Verfasst von Meister Gichin Funakoshi als philosophisches Fundament für das gesamte Leben eines Karateka: 1. 空手道は礼に始まり礼に終わることを忘るな (Karate-do wa rei ni hajimari, rei ni owaru koto wo wasuruna) Karate beginnt mit Respekt und endet mit Respekt. 2. 空手に先手なし (Karate ni sente nashi) Im Karate gibt es keinen ersten Angriff. 3. 空手は義の補い (Karate wa gi no tasuke) Karate ist ein Helfer der Gerechtigkeit. 4. 先ず自己を知れ、しかして他を知れ (Mazu jiko wo shire, shikashite ta wo shire) Lerne zuerst dich selbst kennen, bevor du andere erforschst. 5. 技術より心術 (Gijutsu yori kokoro jutsu) Die Geisteshaltung (das Herz) steht über der reinen Technik. 6. 心は放たん事を要す (Kokoro wa hanatan koto wo yosu) Es ist notwendig, den Geist frei zu lassen (MUSHIN - Nicht-Anhaften). 7. 災いは怠惰に生ず (Wazawai wa taida ni shozu) Unglück und Fehler entstehen stets aus Unachtsamkeit und Trägheit. 8. 道場のみの空手と思うな (Dojo nomi no Karate to omouna) Glaube nicht, dass Karate nur im Dojo stattfindet. 9. 空手の修業は一生のものである (Karate no shugyo wa issho no mono de aru) Karate-Training dauert ein ganzes Leben lang. 10. あらゆるものを空手化せよ、そこに妙味あり (Arayuru mono wo Karate-ka seyo, sore ni myomi ari) Verbinde dein alltägliches Leben mit Karate, darin liegt die wahre Schönheit. 11. 空手は湯のごとし絶えず熱度を与えざれば元の水に返る (Karate wa yu no gotoshi taezu netsudo wo ataezareba moto no mizu ni kaeru) Karate ist wie heißes Wasser: Wenn du es nicht ständig erwärmst, kühlt es ab. 12. 勝つ考えは持つな負けぬ考えは必要 (Katsu kangae wa motsuna makenu kangae wa hitsuyo) Denke nicht an das Gewinnen, doch denke darüber nach, wie du nicht verlierst. 13. 敵に因って転化せよ (Teki ni yotte tenka seyo) Passe deine Haltung und Bewegung flexibel an den Gegner an. 14. 戦いは虚実の操縦如何にあり (Tatakai wa kyojitsu no soju ikani ari) Der Kampf wird durch das richtige Ausnutzen von Leere (Kyo) und Fülle (Jitsu) entschieden. 15. 人の手足を剣と思え (Hito no teashi wo ken to omoe) Betrachte die Hände und Füße des Menschen wie scharfe Schwerter. 16. 男子門を出づれば百万の敵あり (Danshi mon wo idureba hyakuman no teki ari) Wenn du das Haus verlässt, treten dir eine Million potenzieller Gefahren entgegen. 17. 構えは初心者にあとは自然体 (Kamae wa shoshinsha ni ato wa shizentai) Feste Haltungen sind für Anfänger; spätere Bewegung entsteht natürlich (Shizentai). 18. 形は正確に実戦は別物 (Kata wa seikaku ni jissen wa betsumono) Übe die Kata präzise; der reale Kampf ist eine andere Angelegenheit. 19. 力の強弱、体の伸縮、技の緩急を忘るな (Chikara no kyōjaku, karada no shinshuku, waza no kankyū wo wasuruna) Vergiss nie die Stärke und Schwäche der Kraft, das Strecken und Zusammenziehen des Körpers sowie die Langsamkeit und Schnelligkeit der Technik. 20. 常に念思工夫せよ (Tsune ni nenshi kufu seyo) Sei stets bedacht, unermüdlich zu reflektieren und Neues zu erforschen."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-2",
-   "number": 2,
-   "title": "Handhaltungen (Handzustände)",
-   "kanji": "手",
-   "entries": [
-    {
-     "id": "kaishu",
-     "kind": "entry",
-     "variant": "",
-     "title": "Kaishu",
-     "subtitle": "Die offene Hand",
-     "kanji": "開手",
-     "html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Kai (開):</strong> Öffnen, freilegen • <strong>Shu / Te (手):</strong> Hand.</p>\n<div class=\"entry-section-title\">Ausführliche Beschreibung &amp; Mechanik</div>\n<p>Unter Kaishu versteht man sämtliche Handhaltungen, bei denen die Hand geöffnet bleibt. Die Finger sind fest zusammengedrückt und gestreckt, während der Daumen an der Seite angelegt ist, um Verletzungen zu vermeiden. Die Hand ist dabei nicht passiv oder schlaff, sondern baut eine spürbare Grundspannung (Kime) auf, die sich je nach Ziel auf unterschiedliche Kanten oder Flächen verteilt.</p>\n<div class=\"entry-section-title\">Einsatz &amp; Taktischer Vorteil</div>\n<ul class=\"detail-list\">\n<li><strong>Vielseitigkeit:</strong> Ermöglicht nahtlose Übergänge zwischen Abwehr (Blocken/Umlenken), Hebeln, Greifen (Tsukami) und Schlagen.</li>\n<li><strong>Reichweite &amp; Präzision:</strong> Offene Hände erreichen oft eine leicht höhere Reichweite als geschlossene Fäuste und können kleine, empfindliche Ziele präziser treffen.</li>\n</ul>\n<div class=\"entry-section-title\">Typische Techniken</div>\n<p>Shuto-Uchi (Handkante), Teisho-Uchi (Handballen), Haito-Uchi (Innenhandkante), Haishu-Uchi (Handrücken), Nukite (Fingerspeer).</p>",
-     "text": "Etymologie Kai (開): Öffnen, freilegen • Shu / Te (手): Hand. Ausführliche Beschreibung & Mechanik Unter Kaishu versteht man sämtliche Handhaltungen, bei denen die Hand geöffnet bleibt. Die Finger sind fest zusammengedrückt und gestreckt, während der Daumen an der Seite angelegt ist, um Verletzungen zu vermeiden. Die Hand ist dabei nicht passiv oder schlaff, sondern baut eine spürbare Grundspannung (Kime) auf, die sich je nach Ziel auf unterschiedliche Kanten oder Flächen verteilt. Einsatz & Taktischer Vorteil Vielseitigkeit: Ermöglicht nahtlose Übergänge zwischen Abwehr (Blocken/Umlenken), Hebeln, Greifen (Tsukami) und Schlagen. Reichweite & Präzision: Offene Hände erreichen oft eine leicht höhere Reichweite als geschlossene Fäuste und können kleine, empfindliche Ziele präziser treffen. Typische Techniken Shuto-Uchi (Handkante), Teisho-Uchi (Handballen), Haito-Uchi (Innenhandkante), Haishu-Uchi (Handrücken), Nukite (Fingerspeer)."
-    },
-    {
-     "id": "kenshu",
-     "kind": "entry",
-     "variant": "",
-     "title": "Kenshu",
-     "subtitle": "Die geschlossene Faust",
-     "kanji": "拳手",
-     "html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Ken (拳):</strong> Faust • <strong>Shu / Te (手):</strong> Hand.</p>\n<div class=\"entry-section-title\">Ausführliche Beschreibung &amp; Mechanik</div>\n<p>Kenshu bezeichnet die klassische Ballung der Hand zur Faust. Die Finger werden vom Kleinfinger an fest in die Handinnenfläche gerollt, und der Daumen drückt von außen fest auf die mittleren Glieder von Zeige- und Mittelfinger. Dies bildet ein kompaktes, stabiles \"Geschoss\". Die Haupttrefferfläche bildet das Seiken (die zwei großen Knöchel von Zeige- und Mittelfinger).</p>\n<div class=\"entry-section-title\">Einsatz &amp; Taktischer Vorteil</div>\n<ul class=\"detail-list\">\n<li><strong>Maximale Energieübertragung:</strong> Durch die Reduzierung der Trefferfläche auf die zwei Hauptknöchel wird der Druck pro Quadratzentimeter maximiert.</li>\n<li><strong>Strukturierte Stabilität:</strong> Bietet den besten Schutz für die eigenen Handknochen bei harten, linearen Stößen.</li>\n</ul>\n<div class=\"entry-section-title\">Typische Techniken</div>\n<p>Seiken-Tsuki (Fauststoß), Uraken-Uchi (Faustrückenschlag), Tettsui-Uchi (Hammerfaust).</p>",
-     "text": "Etymologie Ken (拳): Faust • Shu / Te (手): Hand. Ausführliche Beschreibung & Mechanik Kenshu bezeichnet die klassische Ballung der Hand zur Faust. Die Finger werden vom Kleinfinger an fest in die Handinnenfläche gerollt, und der Daumen drückt von außen fest auf die mittleren Glieder von Zeige- und Mittelfinger. Dies bildet ein kompaktes, stabiles \"Geschoss\". Die Haupttrefferfläche bildet das Seiken (die zwei großen Knöchel von Zeige- und Mittelfinger). Einsatz & Taktischer Vorteil Maximale Energieübertragung: Durch die Reduzierung der Trefferfläche auf die zwei Hauptknöchel wird der Druck pro Quadratzentimeter maximiert. Strukturierte Stabilität: Bietet den besten Schutz für die eigenen Handknochen bei harten, linearen Stößen. Typische Techniken Seiken-Tsuki (Fauststoß), Uraken-Uchi (Faustrückenschlag), Tettsui-Uchi (Hammerfaust)."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-3",
-   "number": 3,
-   "title": "Handkanten- & Handrückentechniken",
-   "kanji": "手刀",
-   "entries": [
-    {
-     "id": "shuto-uchi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Shuto-Uchi",
-     "subtitle": "Klassischer Handkantenschlag von außen nach innen",
-     "kanji": "手刀打ち",
-     "html": "<div class=\"entry-section-title\">Etymologie &amp; Begriffe</div>\n<p><strong>Shuto (手刀):</strong> Handschwert / Handkante • <strong>Uchi (打ち):</strong> Schlag.</p>\n<div class=\"entry-section-title\">Ausholbewegung &amp; Verlauf</div>\n<p>Die Schlaghand holt nahe dem gegenüberliegenden Ohr oder der Halsschlagader aus, wobei die Handfläche zum Kopf zeigt. Die Bewegung verläuft kreisförmig von außen nach innen. Kurz vor dem Treffermoment peitscht das Handgelenk ein.</p>\n<div class=\"entry-section-title\">Trefferfläche &amp; Ziele</div>\n<p><strong>Trefferfläche:</strong> Die kleinfingernseitige Handkante.<br/><strong>Hauptziele:</strong> Seitlicher Halsbereich (Carotis-Sinus), Halsschlagader, Schläfe oder Rippenbereich.</p>",
-     "text": "Etymologie & Begriffe Shuto (手刀): Handschwert / Handkante • Uchi (打ち): Schlag. Ausholbewegung & Verlauf Die Schlaghand holt nahe dem gegenüberliegenden Ohr oder der Halsschlagader aus, wobei die Handfläche zum Kopf zeigt. Die Bewegung verläuft kreisförmig von außen nach innen. Kurz vor dem Treffermoment peitscht das Handgelenk ein. Trefferfläche & Ziele Trefferfläche: Die kleinfingernseitige Handkante. Hauptziele: Seitlicher Halsbereich (Carotis-Sinus), Halsschlagader, Schläfe oder Rippenbereich."
-    },
-    {
-     "id": "ura-shuto-uchi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Ura Shuto-Uchi",
-     "subtitle": "Umgekehrter Handkantenschlag (von innen nach außen)",
-     "kanji": "裏手刀打ち",
-     "html": "<div class=\"entry-section-title\">Etymologie &amp; Namenshintergrund</div>\n<p><strong>Ura (裏):</strong> Rückseite, verkehrt, umgekehrt. Spiegelt die Schlagrichtung zum Standard-Shuto-Uchi wider.</p>\n<div class=\"entry-section-title\">Ausholbewegung &amp; Verlauf</div>\n<p>Die Hand holt auf der gleichen Körperseite nahe der Hüfte oder Brust aus und schnellt von innen nach außen.</p>\n<div class=\"entry-section-title\">Anwendungsbereich</div>\n<p>Sehr effektiv gegen seitlich stehende Gegner oder als überraschender Konter aus einer engen Deckung heraus.</p>",
-     "text": "Etymologie & Namenshintergrund Ura (裏): Rückseite, verkehrt, umgekehrt. Spiegelt die Schlagrichtung zum Standard-Shuto-Uchi wider. Ausholbewegung & Verlauf Die Hand holt auf der gleichen Körperseite nahe der Hüfte oder Brust aus und schnellt von innen nach außen. Anwendungsbereich Sehr effektiv gegen seitlich stehende Gegner oder als überraschender Konter aus einer engen Deckung heraus."
-    },
-    {
-     "id": "haito-uchi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Haito-Uchi",
-     "subtitle": "Innenhandkantenschlag",
-     "kanji": "背刀打ち",
-     "html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Haito (背刀):</strong> Rücken-Schwert / Innenkante der Hand.</p>\n<div class=\"entry-section-title\">Mechanik &amp; Trefferfläche</div>\n<p>Im Gegensatz zum Shuto trifft hier die <strong>Daumenseite</strong> der Hand. Der Daumen muss extrem fest eingeknickt werden, um Kapselverletzungen zu vermeiden.</p>",
-     "text": "Etymologie Haito (背刀): Rücken-Schwert / Innenkante der Hand. Mechanik & Trefferfläche Im Gegensatz zum Shuto trifft hier die Daumenseite der Hand. Der Daumen muss extrem fest eingeknickt werden, um Kapselverletzungen zu vermeiden."
-    },
-    {
-     "id": "haishu-uchi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Haishu-Uchi",
-     "subtitle": "Handrücken-Schlag",
-     "kanji": "背手打ち",
-     "html": "<div class=\"entry-section-title\">Etymologie &amp; Mechanik</div>\n<p><strong>Haishu (背手):</strong> Handrücken. Der gesamte Handrücken dient als Trefferfläche, ausgeführt als Peitschenschlag aus dem Ellbogengelenk.</p>",
-     "text": "Etymologie & Mechanik Haishu (背手): Handrücken. Der gesamte Handrücken dient als Trefferfläche, ausgeführt als Peitschenschlag aus dem Ellbogengelenk."
-    },
-    {
-     "id": "shuto-uke",
-     "kind": "entry",
-     "variant": "",
-     "title": "Shuto-Uke",
-     "subtitle": "Handkanten-Abwehr (Block)",
-     "kanji": "手刀受け",
-     "html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Uke (受け):</strong> Empfangen / Abwehr.</p>\n<div class=\"entry-section-title\">Ausführung im Shotokan</div>\n<p>Die abwehrende Hand schneidet von der gegenseitigen Schulter diagonal nach vorne-unten, während die zweite Hand schützend auf Höhe des Solarplexus platziert wird. Meist in Kokutsu-Dachi.</p>",
-     "text": "Etymologie Uke (受け): Empfangen / Abwehr. Ausführung im Shotokan Die abwehrende Hand schneidet von der gegenseitigen Schulter diagonal nach vorne-unten, während die zweite Hand schützend auf Höhe des Solarplexus platziert wird. Meist in Kokutsu-Dachi."
-    },
-    {
-     "id": "exkurs-uchi-uke",
-     "kind": "box",
-     "variant": "",
-     "icon": "💡",
-     "title": "Fibel-Exkurs: Die Nomenklatur von Uchi vs. Uke & Das Rätsel um \"Ura Shuto-Uke\"",
-     "subtitle": "",
-     "kanji": "",
-     "html": "<p><strong>1. Uchi (打ち) vs. Uke (受け):</strong><br/><em>Uchi</em> bezeichnet finale Angriffe (Schläge), während <em>Uke</em> ein Schutz- oder Umlenkprinzip (Block) darstellt.</p>\n<p><strong>2. Warum gibt es kein \"Ura Shuto-Uke\"?</strong><br/><em>Ura</em> beschreibt veränderte Schlagrichtungen bei Atemi-Waza. Blöcke nutzen stattdessen Begriffe wie <em>Soto</em> und <em>Uchi</em>, weshalb die Bezeichnung <em>Ura Shuto-Uke</em> im klassischen Kanon nicht existiert.</p>",
-     "text": "1. Uchi (打ち) vs. Uke (受け): Uchi bezeichnet finale Angriffe (Schläge), während Uke ein Schutz- oder Umlenkprinzip (Block) darstellt. 2. Warum gibt es kein \"Ura Shuto-Uke\"? Ura beschreibt veränderte Schlagrichtungen bei Atemi-Waza. Blöcke nutzen stattdessen Begriffe wie Soto und Uchi , weshalb die Bezeichnung Ura Shuto-Uke im klassischen Kanon nicht existiert."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-4",
-   "number": 4,
-   "title": "Shotokan-Stände (Dachi-Waza)",
-   "kanji": "立ち",
-   "entries": [
-    {
-     "id": "zenkutsu-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Zenkutsu-Dachi",
-     "subtitle": "Vorwärtsstellung",
-     "kanji": "前屈立ち",
-     "html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> ca. 60% vorne / 40% hinten.<br/>Hüftbreiter Stand auf zwei Schienen. Das vordere Knie ist über den Zehenspitzen gebeugt, das hintere Bein durchgestreckt.</p>",
-     "text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: ca. 60% vorne / 40% hinten. Hüftbreiter Stand auf zwei Schienen. Das vordere Knie ist über den Zehenspitzen gebeugt, das hintere Bein durchgestreckt."
-    },
-    {
-     "id": "kokutsu-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Kokutsu-Dachi",
-     "subtitle": "Rückwärtsstellung",
-     "kanji": "後屈立ち",
-     "html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> ca. 70% hinten / 30% vorne.<br/>Fersen auf einer Linie, hinterer Fuß im 90°-Winkel nach außen gedreht.</p>",
-     "text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: ca. 70% hinten / 30% vorne. Fersen auf einer Linie, hinterer Fuß im 90°-Winkel nach außen gedreht."
-    },
-    {
-     "id": "kiba-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Kiba-Dachi",
-     "subtitle": "Reiterstellung / Breitstand",
-     "kanji": "騎馬立ち",
-     "html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> Exakt 50% / 50%.<br/>Doppelte Schulterbreite, parallele Füße, Knie drücken aktiv nach außen.</p>",
-     "text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: Exakt 50% / 50%. Doppelte Schulterbreite, parallele Füße, Knie drücken aktiv nach außen."
-    },
-    {
-     "id": "nekoashi-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Nekoashi-Dachi",
-     "subtitle": "Katzenfußstellung",
-     "kanji": "猫足立ち",
-     "html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> 90-95% hinten / 5-10% vorne.<br/>Ganzes Gewicht ruht auf dem hinteren Bein, der vordere Fuß berührt den Boden nur mit dem Ballen.</p>",
-     "text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: 90-95% hinten / 5-10% vorne. Ganzes Gewicht ruht auf dem hinteren Bein, der vordere Fuß berührt den Boden nur mit dem Ballen."
-    },
-    {
-     "id": "hangetsu-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Hangetsu-Dachi",
-     "subtitle": "Halbmondstellung",
-     "kanji": "半月立ち",
-     "html": "<div class=\"entry-section-title\">Mechanik</div>\n<p>Kürzerer Zenkutsu-Dachi mit nach innen gedrehten Fußspitzen und Knien (Sanchin-Spannung) zur Rumpf- und Unterleibssicherung.</p>",
-     "text": "Mechanik Kürzerer Zenkutsu-Dachi mit nach innen gedrehten Fußspitzen und Knien (Sanchin-Spannung) zur Rumpf- und Unterleibssicherung."
-    },
-    {
-     "id": "formal-dachi",
-     "kind": "entry",
-     "variant": "",
-     "title": "Formal- & Grußstellungen",
-     "subtitle": "Heisoku-Dachi & Musubi-Dachi",
-     "kanji": "閉足立ち / 結び立ち",
-     "html": "<p><strong>Heisoku-Dachi:</strong> Geschlossene Fußstellung (Füße aneinander).<br/><strong>Musubi-Dachi:</strong> Fersen berühren sich, Fußspitzen zeigen 45° nach außen (Verbeugungsstellung).</p>",
-     "text": "Heisoku-Dachi: Geschlossene Fußstellung (Füße aneinander). Musubi-Dachi: Fersen berühren sich, Fußspitzen zeigen 45° nach außen (Verbeugungsstellung)."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-5",
-   "number": 5,
-   "title": "Fußarbeit (Unsoku) & das Suri-Ashi-Prinzip",
-   "kanji": "運足",
-   "entries": [
-    {
-     "id": "suri-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Suri-Ashi",
-     "subtitle": "Das Grundprinzip des Gleitfußes",
-     "kanji": "滑り足",
-     "html": "<div class=\"entry-section-title\">Definition</div>\n<p>Übergeordnetes Grundprinzip der Fußarbeit im Karate. Der Fuß gleitet sanft und dicht über den Boden, ohne nennenswert abgehoben zu werden. Sichert eine waagerechte Kopfachse und permanente Bodenreaktionskraft.</p>",
-     "text": "Definition Übergeordnetes Grundprinzip der Fußarbeit im Karate. Der Fuß gleitet sanft und dicht über den Boden, ohne nennenswert abgehoben zu werden. Sichert eine waagerechte Kopfachse und permanente Bodenreaktionskraft."
-    },
-    {
-     "id": "yori-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Yori-Ashi",
-     "subtitle": "Der Gleit- & Vorschritt",
-     "kanji": "寄り足",
-     "html": "<p>Schiebender Vorschritt zur Raumüberbrückung. Der vordere Fuß gleitet vor, der hintere zieht sofort im gleichen Abstand nach.</p>",
-     "text": "Schiebender Vorschritt zur Raumüberbrückung. Der vordere Fuß gleitet vor, der hintere zieht sofort im gleichen Abstand nach."
-    },
-    {
-     "id": "tsugi-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Tsugi-Ashi",
-     "subtitle": "Der Nachsetz- & Wechselschritt",
-     "kanji": "継ぎ足",
-     "html": "<p>Der hintere Fuß zieht an den vorderen heran und dient als Sprungfeder für weite Distanzangriffe.</p>",
-     "text": "Der hintere Fuß zieht an den vorderen heran und dient als Sprungfeder für weite Distanzangriffe."
-    },
-    {
-     "id": "okuri-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Okuri-Ashi",
-     "subtitle": "Der Begleit- & Nachziehschritt",
-     "kanji": "送り足",
-     "html": "<p>Die Füße begleiten sich gegenseitig (ohne zu kreuzen), ideal für sichere Seitwärts- und Kreisbewegungen.</p>",
-     "text": "Die Füße begleiten sich gegenseitig (ohne zu kreuzen), ideal für sichere Seitwärts- und Kreisbewegungen."
-    },
-    {
-     "id": "ayumi-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Ayumi-Ashi",
-     "subtitle": "Der Wechselschritt / Natürlicher Schritt",
-     "kanji": "歩み足",
-     "html": "<p>Der klassische Gehschritt (ein Fuß überholt den anderen). Fundament im Kihon.</p>",
-     "text": "Der klassische Gehschritt (ein Fuß überholt den anderen). Fundament im Kihon."
-    },
-    {
-     "id": "hiraki-yoko-ashi",
-     "kind": "entry",
-     "variant": "fussarbeit",
-     "title": "Hiraki-Ashi & Yoko-Ashi",
-     "subtitle": "Diagonale & seitliche Schritte",
-     "kanji": "開き足 / 横足",
-     "html": "<p>Spezialschritte zum Verlassen der direkten Angriffslinie (Hiraki) oder für seitliche Verschiebungen (Yoko).</p>",
-     "text": "Spezialschritte zum Verlassen der direkten Angriffslinie (Hiraki) oder für seitliche Verschiebungen (Yoko)."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-6",
-   "number": 6,
-   "title": "Taktische Prinzipien & Bewegungskonzepte",
-   "kanji": "理",
-   "entries": [
-    {
-     "id": "hente",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Hente / Hente-Waza",
-     "subtitle": "Das Prinzip der sich verändernden Hand",
-     "kanji": "変手 / 変手技",
-     "html": "<p>Mehrere aufeinanderfolgende Techniken (Abwehr und Konter) werden direkt nacheinander mit <strong>derselben Hand</strong> ausgeführt, was den Konterweg drastisch verkürzt und den Gegner überrascht.</p>",
-     "text": "Mehrere aufeinanderfolgende Techniken (Abwehr und Konter) werden direkt nacheinander mit derselben Hand ausgeführt, was den Konterweg drastisch verkürzt und den Gegner überrascht."
-    },
-    {
-     "id": "go-no-sen",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Go no Sen",
-     "subtitle": "Späte Initiative / Konter-Taktik",
-     "kanji": "後の先",
-     "html": "<p>Den Gegner angreifen lassen, den Angriff parieren oder ausweichen und im Anschluss direkt kontern.</p>",
-     "text": "Den Gegner angreifen lassen, den Angriff parieren oder ausweichen und im Anschluss direkt kontern."
-    },
-    {
-     "id": "sen-no-sen",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Sen no Sen",
-     "subtitle": "Gleichzeitige Initiative",
-     "kanji": "先の先",
-     "html": "<p>In exakt dem Moment angreifen, in dem der Gegner seinen Angriff plant oder einleitet.</p>",
-     "text": "In exakt dem Moment angreifen, in dem der Gegner seinen Angriff plant oder einleitet."
-    },
-    {
-     "id": "sen-sen-no-sen",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Sen Sen no Sen",
-     "subtitle": "Antizipierende Initiative",
-     "kanji": "先々の先",
-     "html": "<p>Höchste Stufe: Den Gegner mental so steuern und antizipieren, dass er genau die Aktion ausführt, auf die man vorbereitet ist.</p>",
-     "text": "Höchste Stufe: Den Gegner mental so steuern und antizipieren, dass er genau die Aktion ausführt, auf die man vorbereitet ist."
-    },
-    {
-     "id": "deai",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "De-Ai",
-     "subtitle": "Das zeitgleiche Abfangen",
-     "kanji": "出合い",
-     "html": "<p>Den vordringenden Gegner mit einer Stopp-Technik im Ansatz abfangen, wodurch sich die Aufprallwucht verdoppelt.</p>",
-     "text": "Den vordringenden Gegner mit einer Stopp-Technik im Ansatz abfangen, wodurch sich die Aufprallwucht verdoppelt."
-    },
-    {
-     "id": "tai-sabaki",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Tai Sabaki",
-     "subtitle": "Körperausweichbewegung",
-     "kanji": "体さばき",
-     "html": "<p>Die Angriffslinie durch eine geschickte Körperdrehung oder Schrittarbeit (Tenshin) verlassen, statt hart gegenzuhalten.</p>",
-     "text": "Die Angriffslinie durch eine geschickte Körperdrehung oder Schrittarbeit (Tenshin) verlassen, statt hart gegenzuhalten."
-    },
-    {
-     "id": "maai",
-     "kind": "entry",
-     "variant": "principle",
-     "title": "Ma-Ai",
-     "subtitle": "Das richtige Distanz- & Zeitgefühl",
-     "kanji": "間合い",
-     "html": "<p>Das perfekte Zusammenspiel aus räumlichem Abstand, Rhythmus und Timing.</p>",
-     "text": "Das perfekte Zusammenspiel aus räumlichem Abstand, Rhythmus und Timing."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-7",
-   "number": 7,
-   "title": "Biomechanik & Prinzipien der Kraftgenerierung",
-   "kanji": "力",
-   "entries": [
-    {
-     "id": "schliessen-oeffnen",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Schließen – Öffnen",
-     "subtitle": "Shuku – Kai / Squeeze & Expansion",
-     "kanji": "縮・開",
-     "html": "<p>Vorspannung durch minimales Zusammenziehen des Zentrums (Tanden) vor der explosiven Entladung im Treffermoment.</p>",
-     "text": "Vorspannung durch minimales Zusammenziehen des Zentrums (Tanden) vor der explosiven Entladung im Treffermoment."
-    },
-    {
-     "id": "klein-gross",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Klein – Groß",
-     "subtitle": "Chiisai - Dai",
-     "kanji": "小・大",
-     "html": "<p>Ausholbewegungen nah am Körper halten (hohe Rotationsgeschwindigkeit), um sie im Ziel lang zu entfalten (Pirouetten-Effekt).</p>",
-     "text": "Ausholbewegungen nah am Körper halten (hohe Rotationsgeschwindigkeit), um sie im Ziel lang zu entfalten (Pirouetten-Effekt)."
-    },
-    {
-     "id": "koshino-kaiten",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Koshino Kaiten & Tsukimi",
-     "subtitle": "Hüftrotation & Impuls",
-     "kanji": "腰の回転",
-     "html": "<p>Der Einsatz der Hüfte (Jun-Kaiten, Gyaku-Kaiten oder linearer Tsukimi-Stoß) als Hauptmotor für die Schlagkraft.</p>",
-     "text": "Der Einsatz der Hüfte (Jun-Kaiten, Gyaku-Kaiten oder linearer Tsukimi-Stoß) als Hauptmotor für die Schlagkraft."
-    },
-    {
-     "id": "hikite",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Hikite",
-     "subtitle": "Die zurückziehende Hand",
-     "kanji": "引き手",
-     "html": "<p>Gleichzeitiges Ziehen der Nicht-Schlaghand an die Hüfte zum Ausgleich von Drehimpulsen (Actio &amp; Reactio).</p>",
-     "text": "Gleichzeitiges Ziehen der Nicht-Schlaghand an die Hüfte zum Ausgleich von Drehimpulsen (Actio & Reactio)."
-    },
-    {
-     "id": "kime",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Kime",
-     "subtitle": "Punktuelle Endspannung",
-     "kanji": "決め",
-     "html": "<p>Blitzartiges Anspannen aller Muskelgruppen im Aufprallmoment zur maximalen Kraftübertragung.</p>",
-     "text": "Blitzartiges Anspannen aller Muskelgruppen im Aufprallmoment zur maximalen Kraftübertragung."
-    },
-    {
-     "id": "ground-force",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Bodenreaktionskraft",
-     "subtitle": "Ground Reaction Force",
-     "kanji": "床反力",
-     "html": "<p>Die aus dem Boden in die Technik übertragene Gegenkraft durch festen Stand und aktiven Fußdruck.</p>",
-     "text": "Die aus dem Boden in die Technik übertragene Gegenkraft durch festen Stand und aktiven Fußdruck."
-    },
-    {
-     "id": "muchi",
-     "kind": "entry",
-     "variant": "biomechanics",
-     "title": "Muchi",
-     "subtitle": "Das Peitschenprinzip / Kinetische Kette",
-     "kanji": "鞭",
-     "html": "<p>Stufenweise Impulsübertragung von großen Muskelgruppen auf die feinen Gelenke zur Vervielfachung der Endgeschwindigkeit.</p>",
-     "text": "Stufenweise Impulsübertragung von großen Muskelgruppen auf die feinen Gelenke zur Vervielfachung der Endgeschwindigkeit."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-8",
-   "number": 8,
-   "title": "Bunkai-Formen & Anwendungsstufen",
-   "kanji": "分解",
-   "entries": [
-    {
-     "id": "was-ist-bunkai",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Bunkai (分解)",
-     "subtitle": "Die methodische Analyse von Kata",
-     "kanji": "分解",
-     "html": "<p>Die praktische Zerlegung von Kata-Bewegungen, um die dahinterstehenden Selbstverteidigungsprinzipien verständlich zu machen.</p>",
-     "text": "Die praktische Zerlegung von Kata-Bewegungen, um die dahinterstehenden Selbstverteidigungsprinzipien verständlich zu machen."
-    },
-    {
-     "id": "bunkai-omote",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Bunkai Omote",
-     "subtitle": "Die sichtbare Standardform",
-     "kanji": "表分解",
-     "html": "<p>Die wörtliche, direkt sichtbare Interpretation einer Kata-Bewegung (Basis für Anfänger).</p>",
-     "text": "Die wörtliche, direkt sichtbare Interpretation einer Kata-Bewegung (Basis für Anfänger)."
-    },
-    {
-     "id": "bunkai-ura",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Bunkai Ura",
-     "subtitle": "Die verborgene Form",
-     "kanji": "裏分解",
-     "html": "<p>Versteckte Anwendungen wie Gelenkhebel, Würfe oder Vitalpunkt-Treffer hinter einer scheinbaren Blockbewegung.</p>",
-     "text": "Versteckte Anwendungen wie Gelenkhebel, Würfe oder Vitalpunkt-Treffer hinter einer scheinbaren Blockbewegung."
-    },
-    {
-     "id": "bunkai-honto",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Bunkai Honto",
-     "subtitle": "Die wahre Anwendung",
-     "kanji": "本分解",
-     "html": "<p>Die historisch und anatomisch ursprünglichste Rekonstruktion einer Bewegung ohne sportliche Kompromisse.</p>",
-     "text": "Die historisch und anatomisch ursprünglichste Rekonstruktion einer Bewegung ohne sportliche Kompromisse."
-    },
-    {
-     "id": "oyo-bunkai",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Ōyō Bunkai",
-     "subtitle": "Die freie praktische Anwendung",
-     "kanji": "応用分解",
-     "html": "<p>Die Übertragung der Prinzipien in realistische Selbstverteidigungssituationen fernab starrer Kata-Muster.</p>",
-     "text": "Die Übertragung der Prinzipien in realistische Selbstverteidigungssituationen fernab starrer Kata-Muster."
-    },
-    {
-     "id": "engi",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Engi Bunkai / Enbu",
-     "subtitle": "Die inszenierte Demonstration",
-     "kanji": "演技 / 演武",
-     "html": "<p>Choreografierte, ästhetische Show-Darbietungen für Wettkämpfe und Vorführungen.</p>",
-     "text": "Choreografierte, ästhetische Show-Darbietungen für Wettkämpfe und Vorführungen."
-    },
-    {
-     "id": "henka",
-     "kind": "entry",
-     "variant": "bunkai",
-     "title": "Henka",
-     "subtitle": "Die spontane Variation",
-     "kanji": "変化",
-     "html": "<p>Das spontane Anpassen der Technik im Notfall, wenn der Standardweg fehlschlägt.</p>",
-     "text": "Das spontane Anpassen der Technik im Notfall, wenn der Standardweg fehlschlägt."
-    }
-   ]
-  },
-  {
-   "id": "kapitel-9",
-   "number": 9,
-   "title": "Happo – Die 8 Richtungen & Raumkontrolle",
-   "kanji": "八方",
-   "entries": [
-    {
-     "id": "happo-konzept",
-     "kind": "entry",
-     "variant": "raum",
-     "title": "Happo (八方)",
-     "subtitle": "Das geometrische & taktische Prinzip der 8 Richtungen",
-     "kanji": "八方",
-     "html": "<div class=\"entry-section-title\">Konzept &amp; Raumaufteilung</div>\n<p>Das Modell der 8 Richtungen (4 Haupt- und 4 Diagonalrichtungen). Ermöglicht das Verlassen der Angriffslinie (Tenshin) und den Kampf gegen mehrere Gegner zeitgleich.</p>",
-     "text": "Konzept & Raumaufteilung Das Modell der 8 Richtungen (4 Haupt- und 4 Diagonalrichtungen). Ermöglicht das Verlassen der Angriffslinie (Tenshin) und den Kampf gegen mehrere Gegner zeitgleich."
-    },
-    {
-     "id": "happo-grafik",
-     "kind": "box",
-     "variant": "teal",
-     "icon": "📊",
-     "title": "Infografik: Das Modell der 8 Richtungen (Happo)",
-     "subtitle": "",
-     "kanji": "",
-     "html": "<p>Visuelle Kompass-Darstellung der 8 Richtungen und ihrer taktischen Anwendungen:</p>",
-     "image": "happo.png",
-     "text": "Visuelle Kompass-Darstellung der 8 Richtungen und ihrer taktischen Anwendungen:"
-    }
-   ]
-  },
-  {
-   "id": "kapitel-10",
-   "number": 10,
-   "title": "Die Shotokan Kata – Die Seele des Karate",
-   "kanji": "形",
-   "entries": [],
-   "kata": true
-  }
- ],
- "kata": {
-  "taikyoku-shodan": {
-   "subtitle": "Der erste Schritt / Universeller Anfang",
-   "description": "Absolute Einstiegskata nach Gichin Funakoshi. Beschränkt sich auf Grundstellungen (Zenkutsu-Dachi), Gedan-Barai und Oi-Zuki zur Schulung der Raumorientierung."
-  },
-  "heian-shodan": {
-   "subtitle": "Frieden und Ruhe (1. Stufe)",
-   "description": "Führt Age-Uke, Chudan-Zuki und den tiefen Kokutsu-Dachi mit Shuto-Uke ein."
-  },
-  "heian-nidan": {
-   "subtitle": "Frieden und Ruhe (2. Stufe)",
-   "description": "Integriert Handkantenschläge (Shuto-Uchi), Fußtritte (Yoko-Geri Keage) und das Hente-Prinzip."
-  },
-  "heian-sandan": {
-   "subtitle": "Frieden und Ruhe (3. Stufe)",
-   "description": "Nutzt den Kiba-Dachi (Reiterstellung) als zentrales Element sowie Tetsui-Uchi und Morote-Uke."
-  },
-  "heian-yondan": {
-   "subtitle": "Frieden und Ruhe (4. Stufe)",
-   "description": "Dynamische Kata mit offenen Handtechniken (Juji-Uke, Haishu-Uke) und Kniestoß-Kombinationen."
-  },
-  "heian-godan": {
-   "subtitle": "Frieden und Ruhe (5. Stufe)",
-   "description": "Bereitet auf die Meisterstufe vor, enthält den ersten Sprung (Tobi-Komi) und Manji-Uke."
-  },
-  "tekki-shodan": {
-   "subtitle": "Eiserner Reiter (1. Stufe)",
-   "description": "Komplett in Kiba-Dachi auf einer seitlichen Linie. Simuliert den Kampf in engen Gassen."
-  },
-  "tekki-nidan": {
-   "subtitle": "Eiserner Reiter (2. Stufe)",
-   "description": "Vertieft die Kiba-Dachi-Struktur mit Handkanteneinsätzen und tieferen Richtungswechseln."
-  },
-  "tekki-sandan": {
-   "subtitle": "Eiserner Reiter (3. Stufe)",
-   "description": "Fortgeschrittenste Tekki-Kata mit Handkanten und offenen Händen für den Nahkampf."
-  },
-  "bassai-dai": {
-   "subtitle": "Eine Festung stürmen (Groß)",
-   "description": "Kraftvolle Meisterkata mit Fächerblock (Sokumen-Ake-Uke) und dynamischen Hebeln."
-  },
-  "bassai-sho": {
-   "subtitle": "Eine Festung stürmen (Klein)",
-   "description": "Kompaktere Schwester der Bassai Dai mit vielen Shuto-Techniken und schneller Wendigkeit."
-  },
-  "kanku-dai": {
-   "subtitle": "In den Himmel blicken (Groß)",
-   "description": "Eine der längsten Shotokan-Kata (65 Moves) mit Sprüngen, Bodenkampf-Elementen und breiter Technikvielfalt."
-  },
-  "kanku-sho": {
-   "subtitle": "In den Himmel blicken (Klein)",
-   "description": "Verdichtete Version der Kanku Dai mit Fokus auf maximale Effizienz und Handkanten."
-  },
-  "jion": {
-   "subtitle": "Nach dem Tempel Jion benannt",
-   "description": "Kriegerischer, kraftvoller Rhythmus im starken Zenkutsu-Dachi und Manji-Uke."
-  },
-  "empi": {
-   "subtitle": "Fliegende Schwalbe",
-   "description": "Symbolisiert eine Schwalbe durch ständigen Höhenwechsel des Schwerpunkts und Schnelligkeit."
-  },
-  "hangetsu": {
-   "subtitle": "Halbmond",
-   "description": "Kata der inneren Kraft (Shorei-Stil) mit spezieller Ibuki-Atmung und Hangetsu-Dachi."
-  },
-  "jitte": {
-   "subtitle": "Zehn Hände",
-   "description": "Schult die Stockabwehr (Bo) und enthält Hebel sowie Wurfvorbereitungen."
-  },
-  "gankaku": {
-   "subtitle": "Kranich auf einem Felsen",
-   "description": "Berühmt für den einbeinigen Stand (Tsuru-Ashi-Dachi) und vertikale Fauststöße."
-  },
-  "jiin": {
-   "subtitle": "Liebe und Schatten",
-   "description": "Teilt Wurzeln mit Jion und Jitte; geerdete Ausstrahlung und präzise Fauststöße."
-  },
-  "chinte": {
-   "subtitle": "Seltsame Hand",
-   "description": "Nutzt offene Hände, Handgelenksdrehungen und Fingerstöße (Nukite) zur Überraschung."
-  },
-  "sochin": {
-   "subtitle": "Ruhe und Kraft",
-   "description": "Dominanter Einsatz des Fudo-Dachi für unerschütterliche Standfestigkeit und Beinkraft."
-  },
-  "nijushiho": {
-   "subtitle": "24 Schritte",
-   "description": "Fließende, wellenartige Bewegungen und flache Stände analog zu Meereswellen."
-  },
-  "gojushiho-dai": {
-   "subtitle": "54 Schritte (Groß)",
-   "description": "Höchststufen-Kata mit dem \"Specht-Stoß\" (Tate-Ken-Hikitsuki) und hohem Anspruch."
-  },
-  "gojushiho-sho": {
-   "subtitle": "54 Schritte (Klein)",
-   "description": "Etwas schärfere, pointiertere Variante der Gojushiho mit Fokus auf Fingerangriffe."
-  },
-  "meikyo": {
-   "subtitle": "Heller / Polierter Spiegel",
-   "description": "Schult geistige Klarheit, bei der der Geist jeden Angriff wie ein Spiegel reflektiert."
-  },
-  "wankan": {
-   "subtitle": "Königskrone",
-   "description": "Kürzeste Meisterkata; strahlt königliche Eleganz und kompromisslose Härte aus."
-  },
-  "unsu": {
-   "subtitle": "Wolkenhand",
-   "description": "Spektakuläre Meisterkata mit rasanten Handkantenwechseln, flachen Handtechniken und dem berühmten 360-Grad-Sprung (Tobi-Geri / Sprungtritt in der Luft)."
-  }
- }
+	"title": "Karate-Fibel",
+	"kanji": "空手道",
+	"subtitle": "Ein umfassendes Handbuch für Begriffe, Bewegungsmechanik & Bunkai",
+	"cover": "deckblatt.png",
+	"chapters": [
+		{
+			"id": "kapitel-1",
+			"number": 1,
+			"title": "Das Fundament – Etikette, 3 Säulen & Dojo-Philosophie",
+			"kanji": "道",
+			"entries": [
+				{
+					"id": "reishiki",
+					"kind": "entry",
+					"variant": "ethik",
+					"title": "Reishiki & An-/Abgrüßritual",
+					"subtitle": "Dojo-Etikette, Sitzordnung & Zeremonie",
+					"kanji": "礼式",
+					"html": "<div class=\"entry-section-title\">Die Bedeutung von Reishiki</div>\n<p><strong>Rei (礼):</strong> Respekt, Höflichkeit, Verbeugung • <strong>Shiki (式):</strong> Zeremonie, Form.<br/>\n            Das Reishiki regelt das Verhalten im Dojo. Das gemeinsame An- und Abgrüßen zu Beginn und Ende jeder Trainingseinheit dient dazu, den Alltagsstress hinter sich zu lassen, Geist und Körper auf das Training einzustimmen und Respekt gegenüber dem Meister, den Ahnen der Kunst und den Trainingspartnern zu bekunden.</p>\n<div class=\"entry-section-title\">Die Aufstellung &amp; Sitzordnung (Kamiza vs. Shimoza)</div>\n<p>Die Schüler stellen sich in einer Reihe nach Gürtelgraduierung (Sempai/Kohai) auf, mit Blick zur Ehrenseite (<strong>Kamiza / Shinzen</strong>). Der Trainer (Sensei) steht gegenüber.</p>\n<div class=\"entry-section-title\">Ablauf des An- und Abgrüßens (Kommandos)</div>\n<ol class=\"detail-list\">\n<li><strong>Seiza! (正座):</strong> \"Kniensitz!\" – Alle knien gleichzeitig ab (zuerst das linke Knie, dann das rechte Knie auf den Boden setzen). Die Fersen berühren den Hintern, der Rücken ist kerzengerade.</li>\n<li><strong>Mokuso! (黙想):</strong> \"Meditation / Stille Betrachtung!\" – Die Augen werden leicht geschlossen, die Hände liegen vor dem Unterbauch (Tanden). Tiefes, ruhiges Atmen durch die Nase zur geistigen Sammlung.</li>\n<li><strong>Mokuso Yame! (黙想止め):</strong> \"Meditation beenden!\" – Die Augen werden wieder geöffnet.</li>\n<li><strong>Shomen ni Rei! (正面に礼):</strong> \"Verbeugung zur Ehrenseite (Kamiza/Foto des Begründers)!\" – Ausdrücken des Respekts vor der Tradition und Kunst des Karate.</li>\n<li><strong>Sensei ni Rei! (先生に礼):</strong> \"Verbeugung zum Lehrer!\" – Die Schüler verbeugen sich tief und sagen respektvoll: <em>„Onegaishimasu!“</em> beim Angrüßen bzw. <em>„Arigatō gozaimashita!“</em> beim Abgrüßen.</li>\n<li><strong>Otagai ni Rei! (互いに礼):</strong> \"Verbeugung zueinander!\" – Gegenseitiger Respekt unter den Trainierenden.</li>\n<li><strong>Kiritsu! (起立):</strong> \"Aufstehen!\" – Zuerst das rechte Bein, dann das linke Bein aufstellen und in <em>Musubi-Dachi</em> für die abschließende Verbeugung im Stehen verharren.</li>\n</ol>\n<div class=\"entry-section-title\">Wichtige Grundbegriffe im Dojo</div>\n<ul class=\"detail-list\">\n<li><strong>Sensei (先生):</strong> Lehrer / Meister (wörtlich: \"früher Geborener\").</li>\n<li><strong>Sempai (先輩):</strong> Älterer / Erfahrenerer Schüler (Höhergraduierter).</li>\n<li><strong>Kohai (後輩):</strong> Jüngerer / Neuerer Schüler.</li>\n<li><strong>Oss / Ossu (押忍):</strong> Multifunktionaler Gruß und Bestätigungsausruf (Kurzform für <em>Oshi Shinobu</em> = \"Duldung und Ausdauer\"). Bedeutet Respekt, Verständnis und Bereitschaft.</li>\n</ul>",
+					"text": "Die Bedeutung von Reishiki Rei (礼): Respekt, Höflichkeit, Verbeugung • Shiki (式): Zeremonie, Form. Das Reishiki regelt das Verhalten im Dojo. Das gemeinsame An- und Abgrüßen zu Beginn und Ende jeder Trainingseinheit dient dazu, den Alltagsstress hinter sich zu lassen, Geist und Körper auf das Training einzustimmen und Respekt gegenüber dem Meister, den Ahnen der Kunst und den Trainingspartnern zu bekunden. Die Aufstellung & Sitzordnung (Kamiza vs. Shimoza) Die Schüler stellen sich in einer Reihe nach Gürtelgraduierung (Sempai/Kohai) auf, mit Blick zur Ehrenseite ( Kamiza / Shinzen ). Der Trainer (Sensei) steht gegenüber. Ablauf des An- und Abgrüßens (Kommandos) Seiza! (正座): \"Kniensitz!\" – Alle knien gleichzeitig ab (zuerst das linke Knie, dann das rechte Knie auf den Boden setzen). Die Fersen berühren den Hintern, der Rücken ist kerzengerade. Mokuso! (黙想): \"Meditation / Stille Betrachtung!\" – Die Augen werden leicht geschlossen, die Hände liegen vor dem Unterbauch (Tanden). Tiefes, ruhiges Atmen durch die Nase zur geistigen Sammlung. Mokuso Yame! (黙想止め): \"Meditation beenden!\" – Die Augen werden wieder geöffnet. Shomen ni Rei! (正面に礼): \"Verbeugung zur Ehrenseite (Kamiza/Foto des Begründers)!\" – Ausdrücken des Respekts vor der Tradition und Kunst des Karate. Sensei ni Rei! (先生に礼): \"Verbeugung zum Lehrer!\" – Die Schüler verbeugen sich tief und sagen respektvoll: „Onegaishimasu!“ beim Angrüßen bzw. „Arigatō gozaimashita!“ beim Abgrüßen. Otagai ni Rei! (互いに礼): \"Verbeugung zueinander!\" – Gegenseitiger Respekt unter den Trainierenden. Kiritsu! (起立): \"Aufstehen!\" – Zuerst das rechte Bein, dann das linke Bein aufstellen und in Musubi-Dachi für die abschließende Verbeugung im Stehen verharren. Wichtige Grundbegriffe im Dojo Sensei (先生): Lehrer / Meister (wörtlich: \"früher Geborener\"). Sempai (先輩): Älterer / Erfahrenerer Schüler (Höhergraduierter). Kohai (後輩): Jüngerer / Neuerer Schüler. Oss / Ossu (押忍): Multifunktionaler Gruß und Bestätigungsausruf (Kurzform für Oshi Shinobu = \"Duldung und Ausdauer\"). Bedeutet Respekt, Verständnis und Bereitschaft."
+				},
+				{
+					"id": "san-bon-ba",
+					"kind": "entry",
+					"variant": "ethik",
+					"title": "Die 3 Säulen des Trainings",
+					"subtitle": "Kihon, Kata & Kumite (San-Bon-Ba)",
+					"kanji": "基本・形・組手",
+					"html": "<div class=\"entry-section-title\">Die Methodische Dreieinigkeit</div>\n<p>Das Training im Shotokan Karate stützt sich auf drei gleichwertige Säulen, die als geschlossener Kreislauf fungieren:</p>\n<ul class=\"detail-list\">\n<li><strong>Kihon (基本 - Grundschule):</strong> Das Erlernen und ständige Verfeinern einzelner Techniken, Stände und Bewegungsabläufe in der Reinform. Schult Körperbeherrschung, Präzision und Kime.</li>\n<li><strong>Kata (形 - Form):</strong> Überlieferte Choreografien gegen imaginäre Gegner. Sie bewahren die Historie und Techniken der alten Meister und schulen den Fluss, Rhythmus, Atmung und Konzentration.</li>\n<li><strong>Kumite (組手 - Partnertraining):</strong> Die praktische Anwendung. Reicht von Partnerübungen mit festgelegten Angriffsformen (Gohan-/Ippon-Kumite) bis hin zum freien Wettkampf oder der Selbstverteidigung (Jiyu-Kumite).</li>\n</ul>",
+					"text": "Die Methodische Dreieinigkeit Das Training im Shotokan Karate stützt sich auf drei gleichwertige Säulen, die als geschlossener Kreislauf fungieren: Kihon (基本 - Grundschule): Das Erlernen und ständige Verfeinern einzelner Techniken, Stände und Bewegungsabläufe in der Reinform. Schult Körperbeherrschung, Präzision und Kime. Kata (形 - Form): Überlieferte Choreografien gegen imaginäre Gegner. Sie bewahren die Historie und Techniken der alten Meister und schulen den Fluss, Rhythmus, Atmung und Konzentration. Kumite (組手 - Partnertraining): Die praktische Anwendung. Reicht von Partnerübungen mit festgelegten Angriffsformen (Gohan-/Ippon-Kumite) bis hin zum freien Wettkampf oder der Selbstverteidigung (Jiyu-Kumite)."
+				},
+				{
+					"id": "dojo-kun",
+					"kind": "box",
+					"variant": "orange",
+					"icon": "📜",
+					"title": "Dojo Kun (道場訓) – Die 5 Verhaltensregeln im Dojo",
+					"subtitle": "",
+					"kanji": "",
+					"html": "<p><em>Traditionell am Ende jedes Trainings gemeinsam rezitiert. Jede Regel beginnt mit \"Hitotsu\" (Eins/Erstens), um die Gleichwertigkeit aller Regeln zu betonen:</em></p>\n<div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 人格完成に努めること！ (Hitotsu! Jinkaku Kansei ni Tsutomeru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Suche nach der Vervollkommnung des Charakters!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 誠の道を守ること！ (Hitotsu! Makoto no Michi wo Mamoru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Sei treu, ehrlich und verlässlich!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 努力の精神を養うこと！ (Hitotsu! Doryoku no Seishin wo Yashinau Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Kultiviere den Geist des Fleißes und der Unermüdlichkeit!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 礼儀を重んずること！ (Hitotsu! Reigi wo Omonzuru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Achte die Regeln der Etikette, den Respekt und die Höflichkeit!</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">一、 血気の勇を戒めること！ (Hitotsu! Kekki no Yu wo Imashimeru Koto!)</div>\n<div class=\"rule-de\"><strong>Erstens:</strong> Zügle leidenschaftlichen Übermut und enthalte dich roher Gewalt!</div>\n</div>\n</div>",
+					"text": "Traditionell am Ende jedes Trainings gemeinsam rezitiert. Jede Regel beginnt mit \"Hitotsu\" (Eins/Erstens), um die Gleichwertigkeit aller Regeln zu betonen: 一、 人格完成に努めること！ (Hitotsu! Jinkaku Kansei ni Tsutomeru Koto!) Erstens: Suche nach der Vervollkommnung des Charakters! 一、 誠の道を守ること！ (Hitotsu! Makoto no Michi wo Mamoru Koto!) Erstens: Sei treu, ehrlich und verlässlich! 一、 努力の精神を養うこと！ (Hitotsu! Doryoku no Seishin wo Yashinau Koto!) Erstens: Kultiviere den Geist des Fleißes und der Unermüdlichkeit! 一、 礼儀を重んずること！ (Hitotsu! Reigi wo Omonzuru Koto!) Erstens: Achte die Regeln der Etikette, den Respekt und die Höflichkeit! 一、 血気の勇を戒めること！ (Hitotsu! Kekki no Yu wo Imashimeru Koto!) Erstens: Zügle leidenschaftlichen Übermut und enthalte dich roher Gewalt!"
+				},
+				{
+					"id": "shoto-niju-kun",
+					"kind": "box",
+					"variant": "orange",
+					"icon": "🥋",
+					"title": "Shoto Niju Kun (松濤二十訓) – Die 20 Lebensregeln von Gichin Funakoshi",
+					"subtitle": "",
+					"kanji": "",
+					"html": "<p><em>Verfasst von Meister Gichin Funakoshi als philosophisches Fundament für das gesamte Leben eines Karateka:</em></p>\n<div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">1. 空手道は礼に始まり礼に終わることを忘るな (Karate-do wa rei ni hajimari, rei ni owaru koto wo wasuruna)</div>\n<div class=\"rule-de\">Karate beginnt mit Respekt und endet mit Respekt.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">2. 空手に先手なし (Karate ni sente nashi)</div>\n<div class=\"rule-de\">Im Karate gibt es keinen ersten Angriff.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">3. 空手は義の補い (Karate wa gi no tasuke)</div>\n<div class=\"rule-de\">Karate ist ein Helfer der Gerechtigkeit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">4. 先ず自己を知れ、しかして他を知れ (Mazu jiko wo shire, shikashite ta wo shire)</div>\n<div class=\"rule-de\">Lerne zuerst dich selbst kennen, bevor du andere erforschst.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">5. 技術より心術 (Gijutsu yori kokoro jutsu)</div>\n<div class=\"rule-de\">Die Geisteshaltung (das Herz) steht über der reinen Technik.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">6. 心は放たん事を要す (Kokoro wa hanatan koto wo yosu)</div>\n<div class=\"rule-de\">Es ist notwendig, den Geist frei zu lassen (MUSHIN - Nicht-Anhaften).</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">7. 災いは怠惰に生ず (Wazawai wa taida ni shozu)</div>\n<div class=\"rule-de\">Unglück und Fehler entstehen stets aus Unachtsamkeit und Trägheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">8. 道場のみの空手と思うな (Dojo nomi no Karate to omouna)</div>\n<div class=\"rule-de\">Glaube nicht, dass Karate nur im Dojo stattfindet.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">9. 空手の修業は一生のものである (Karate no shugyo wa issho no mono de aru)</div>\n<div class=\"rule-de\">Karate-Training dauert ein ganzes Leben lang.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">10. あらゆるものを空手化せよ、そこに妙味あり (Arayuru mono wo Karate-ka seyo, sore ni myomi ari)</div>\n<div class=\"rule-de\">Verbinde dein alltägliches Leben mit Karate, darin liegt die wahre Schönheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">11. 空手は湯のごとし絶えず熱度を与えざれば元の水に返る (Karate wa yu no gotoshi taezu netsudo wo ataezareba moto no mizu ni kaeru)</div>\n<div class=\"rule-de\">Karate ist wie heißes Wasser: Wenn du es nicht ständig erwärmst, kühlt es ab.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">12. 勝つ考えは持つな負けぬ考えは必要 (Katsu kangae wa motsuna makenu kangae wa hitsuyo)</div>\n<div class=\"rule-de\">Denke nicht an das Gewinnen, doch denke darüber nach, wie du nicht verlierst.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">13. 敵に因って転化せよ (Teki ni yotte tenka seyo)</div>\n<div class=\"rule-de\">Passe deine Haltung und Bewegung flexibel an den Gegner an.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">14. 戦いは虚実の操縦如何にあり (Tatakai wa kyojitsu no soju ikani ari)</div>\n<div class=\"rule-de\">Der Kampf wird durch das richtige Ausnutzen von Leere (Kyo) und Fülle (Jitsu) entschieden.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">15. 人の手足を剣と思え (Hito no teashi wo ken to omoe)</div>\n<div class=\"rule-de\">Betrachte die Hände und Füße des Menschen wie scharfe Schwerter.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">16. 男子門を出づれば百万の敵あり (Danshi mon wo idureba hyakuman no teki ari)</div>\n<div class=\"rule-de\">Wenn du das Haus verlässt, treten dir eine Million potenzieller Gefahren entgegen.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">17. 構えは初心者にあとは自然体 (Kamae wa shoshinsha ni ato wa shizentai)</div>\n<div class=\"rule-de\">Feste Haltungen sind für Anfänger; spätere Bewegung entsteht natürlich (Shizentai).</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">18. 形は正確に実戦は別物 (Kata wa seikaku ni jissen wa betsumono)</div>\n<div class=\"rule-de\">Übe die Kata präzise; der reale Kampf ist eine andere Angelegenheit.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">19. 力の強弱、体の伸縮、技の緩急を忘るな (Chikara no kyōjaku, karada no shinshuku, waza no kankyū wo wasuruna)</div>\n<div class=\"rule-de\">Vergiss nie die Stärke und Schwäche der Kraft, das Strecken und Zusammenziehen des Körpers sowie die Langsamkeit und Schnelligkeit der Technik.</div>\n</div>\n<div class=\"rule-item\">\n<div class=\"rule-jp\">20. 常に念思工夫せよ (Tsune ni nenshi kufu seyo)</div>\n<div class=\"rule-de\">Sei stets bedacht, unermüdlich zu reflektieren und Neues zu erforschen.</div>\n</div>\n</div>",
+					"text": "Verfasst von Meister Gichin Funakoshi als philosophisches Fundament für das gesamte Leben eines Karateka: 1. 空手道は礼に始まり礼に終わることを忘るな (Karate-do wa rei ni hajimari, rei ni owaru koto wo wasuruna) Karate beginnt mit Respekt und endet mit Respekt. 2. 空手に先手なし (Karate ni sente nashi) Im Karate gibt es keinen ersten Angriff. 3. 空手は義の補い (Karate wa gi no tasuke) Karate ist ein Helfer der Gerechtigkeit. 4. 先ず自己を知れ、しかして他を知れ (Mazu jiko wo shire, shikashite ta wo shire) Lerne zuerst dich selbst kennen, bevor du andere erforschst. 5. 技術より心術 (Gijutsu yori kokoro jutsu) Die Geisteshaltung (das Herz) steht über der reinen Technik. 6. 心は放たん事を要す (Kokoro wa hanatan koto wo yosu) Es ist notwendig, den Geist frei zu lassen (MUSHIN - Nicht-Anhaften). 7. 災いは怠惰に生ず (Wazawai wa taida ni shozu) Unglück und Fehler entstehen stets aus Unachtsamkeit und Trägheit. 8. 道場のみの空手と思うな (Dojo nomi no Karate to omouna) Glaube nicht, dass Karate nur im Dojo stattfindet. 9. 空手の修業は一生のものである (Karate no shugyo wa issho no mono de aru) Karate-Training dauert ein ganzes Leben lang. 10. あらゆるものを空手化せよ、そこに妙味あり (Arayuru mono wo Karate-ka seyo, sore ni myomi ari) Verbinde dein alltägliches Leben mit Karate, darin liegt die wahre Schönheit. 11. 空手は湯のごとし絶えず熱度を与えざれば元の水に返る (Karate wa yu no gotoshi taezu netsudo wo ataezareba moto no mizu ni kaeru) Karate ist wie heißes Wasser: Wenn du es nicht ständig erwärmst, kühlt es ab. 12. 勝つ考えは持つな負けぬ考えは必要 (Katsu kangae wa motsuna makenu kangae wa hitsuyo) Denke nicht an das Gewinnen, doch denke darüber nach, wie du nicht verlierst. 13. 敵に因って転化せよ (Teki ni yotte tenka seyo) Passe deine Haltung und Bewegung flexibel an den Gegner an. 14. 戦いは虚実の操縦如何にあり (Tatakai wa kyojitsu no soju ikani ari) Der Kampf wird durch das richtige Ausnutzen von Leere (Kyo) und Fülle (Jitsu) entschieden. 15. 人の手足を剣と思え (Hito no teashi wo ken to omoe) Betrachte die Hände und Füße des Menschen wie scharfe Schwerter. 16. 男子門を出づれば百万の敵あり (Danshi mon wo idureba hyakuman no teki ari) Wenn du das Haus verlässt, treten dir eine Million potenzieller Gefahren entgegen. 17. 構えは初心者にあとは自然体 (Kamae wa shoshinsha ni ato wa shizentai) Feste Haltungen sind für Anfänger; spätere Bewegung entsteht natürlich (Shizentai). 18. 形は正確に実戦は別物 (Kata wa seikaku ni jissen wa betsumono) Übe die Kata präzise; der reale Kampf ist eine andere Angelegenheit. 19. 力の強弱、体の伸縮、技の緩急を忘るな (Chikara no kyōjaku, karada no shinshuku, waza no kankyū wo wasuruna) Vergiss nie die Stärke und Schwäche der Kraft, das Strecken und Zusammenziehen des Körpers sowie die Langsamkeit und Schnelligkeit der Technik. 20. 常に念思工夫せよ (Tsune ni nenshi kufu seyo) Sei stets bedacht, unermüdlich zu reflektieren und Neues zu erforschen."
+				}
+			]
+		},
+		{
+			"id": "kapitel-2",
+			"number": 2,
+			"title": "Handhaltungen (Handzustände)",
+			"kanji": "手",
+			"entries": [
+				{
+					"id": "kaishu",
+					"kind": "entry",
+					"variant": "",
+					"title": "Kaishu",
+					"subtitle": "Die offene Hand",
+					"kanji": "開手",
+					"html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Kai (開):</strong> Öffnen, freilegen • <strong>Shu / Te (手):</strong> Hand.</p>\n<div class=\"entry-section-title\">Ausführliche Beschreibung &amp; Mechanik</div>\n<p>Unter Kaishu versteht man sämtliche Handhaltungen, bei denen die Hand geöffnet bleibt. Die Finger sind fest zusammengedrückt und gestreckt, während der Daumen an der Seite angelegt ist, um Verletzungen zu vermeiden. Die Hand ist dabei nicht passiv oder schlaff, sondern baut eine spürbare Grundspannung (Kime) auf, die sich je nach Ziel auf unterschiedliche Kanten oder Flächen verteilt.</p>\n<div class=\"entry-section-title\">Einsatz &amp; Taktischer Vorteil</div>\n<ul class=\"detail-list\">\n<li><strong>Vielseitigkeit:</strong> Ermöglicht nahtlose Übergänge zwischen Abwehr (Blocken/Umlenken), Hebeln, Greifen (Tsukami) und Schlagen.</li>\n<li><strong>Reichweite &amp; Präzision:</strong> Offene Hände erreichen oft eine leicht höhere Reichweite als geschlossene Fäuste und können kleine, empfindliche Ziele präziser treffen.</li>\n</ul>\n<div class=\"entry-section-title\">Typische Techniken</div>\n<p>Shuto-Uchi (Handkante), Teisho-Uchi (Handballen), Haito-Uchi (Innenhandkante), Haishu-Uchi (Handrücken), Nukite (Fingerspeer).</p>",
+					"text": "Etymologie Kai (開): Öffnen, freilegen • Shu / Te (手): Hand. Ausführliche Beschreibung & Mechanik Unter Kaishu versteht man sämtliche Handhaltungen, bei denen die Hand geöffnet bleibt. Die Finger sind fest zusammengedrückt und gestreckt, während der Daumen an der Seite angelegt ist, um Verletzungen zu vermeiden. Die Hand ist dabei nicht passiv oder schlaff, sondern baut eine spürbare Grundspannung (Kime) auf, die sich je nach Ziel auf unterschiedliche Kanten oder Flächen verteilt. Einsatz & Taktischer Vorteil Vielseitigkeit: Ermöglicht nahtlose Übergänge zwischen Abwehr (Blocken/Umlenken), Hebeln, Greifen (Tsukami) und Schlagen. Reichweite & Präzision: Offene Hände erreichen oft eine leicht höhere Reichweite als geschlossene Fäuste und können kleine, empfindliche Ziele präziser treffen. Typische Techniken Shuto-Uchi (Handkante), Teisho-Uchi (Handballen), Haito-Uchi (Innenhandkante), Haishu-Uchi (Handrücken), Nukite (Fingerspeer)."
+				},
+				{
+					"id": "kenshu",
+					"kind": "entry",
+					"variant": "",
+					"title": "Kenshu",
+					"subtitle": "Die geschlossene Faust",
+					"kanji": "拳手",
+					"html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Ken (拳):</strong> Faust • <strong>Shu / Te (手):</strong> Hand.</p>\n<div class=\"entry-section-title\">Ausführliche Beschreibung &amp; Mechanik</div>\n<p>Kenshu bezeichnet die klassische Ballung der Hand zur Faust. Die Finger werden vom Kleinfinger an fest in die Handinnenfläche gerollt, und der Daumen drückt von außen fest auf die mittleren Glieder von Zeige- und Mittelfinger. Dies bildet ein kompaktes, stabiles \"Geschoss\". Die Haupttrefferfläche bildet das Seiken (die zwei großen Knöchel von Zeige- und Mittelfinger).</p>\n<div class=\"entry-section-title\">Einsatz &amp; Taktischer Vorteil</div>\n<ul class=\"detail-list\">\n<li><strong>Maximale Energieübertragung:</strong> Durch die Reduzierung der Trefferfläche auf die zwei Hauptknöchel wird der Druck pro Quadratzentimeter maximiert.</li>\n<li><strong>Strukturierte Stabilität:</strong> Bietet den besten Schutz für die eigenen Handknochen bei harten, linearen Stößen.</li>\n</ul>\n<div class=\"entry-section-title\">Typische Techniken</div>\n<p>Seiken-Tsuki (Fauststoß), Uraken-Uchi (Faustrückenschlag), Tettsui-Uchi (Hammerfaust).</p>",
+					"text": "Etymologie Ken (拳): Faust • Shu / Te (手): Hand. Ausführliche Beschreibung & Mechanik Kenshu bezeichnet die klassische Ballung der Hand zur Faust. Die Finger werden vom Kleinfinger an fest in die Handinnenfläche gerollt, und der Daumen drückt von außen fest auf die mittleren Glieder von Zeige- und Mittelfinger. Dies bildet ein kompaktes, stabiles \"Geschoss\". Die Haupttrefferfläche bildet das Seiken (die zwei großen Knöchel von Zeige- und Mittelfinger). Einsatz & Taktischer Vorteil Maximale Energieübertragung: Durch die Reduzierung der Trefferfläche auf die zwei Hauptknöchel wird der Druck pro Quadratzentimeter maximiert. Strukturierte Stabilität: Bietet den besten Schutz für die eigenen Handknochen bei harten, linearen Stößen. Typische Techniken Seiken-Tsuki (Fauststoß), Uraken-Uchi (Faustrückenschlag), Tettsui-Uchi (Hammerfaust)."
+				}
+			]
+		},
+		{
+			"id": "kapitel-3",
+			"number": 3,
+			"title": "Handkanten- & Handrückentechniken",
+			"kanji": "手刀",
+			"entries": [
+				{
+					"id": "shuto-uchi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Shuto-Uchi",
+					"subtitle": "Klassischer Handkantenschlag von außen nach innen",
+					"kanji": "手刀打ち",
+					"html": "<div class=\"entry-section-title\">Etymologie &amp; Begriffe</div>\n<p><strong>Shuto (手刀):</strong> Handschwert / Handkante • <strong>Uchi (打ち):</strong> Schlag.</p>\n<div class=\"entry-section-title\">Ausholbewegung &amp; Verlauf</div>\n<p>Die Schlaghand holt nahe dem gegenüberliegenden Ohr oder der Halsschlagader aus, wobei die Handfläche zum Kopf zeigt. Die Bewegung verläuft kreisförmig von außen nach innen. Kurz vor dem Treffermoment peitscht das Handgelenk ein.</p>\n<div class=\"entry-section-title\">Trefferfläche &amp; Ziele</div>\n<p><strong>Trefferfläche:</strong> Die kleinfingernseitige Handkante.<br/><strong>Hauptziele:</strong> Seitlicher Halsbereich (Carotis-Sinus), Halsschlagader, Schläfe oder Rippenbereich.</p>",
+					"text": "Etymologie & Begriffe Shuto (手刀): Handschwert / Handkante • Uchi (打ち): Schlag. Ausholbewegung & Verlauf Die Schlaghand holt nahe dem gegenüberliegenden Ohr oder der Halsschlagader aus, wobei die Handfläche zum Kopf zeigt. Die Bewegung verläuft kreisförmig von außen nach innen. Kurz vor dem Treffermoment peitscht das Handgelenk ein. Trefferfläche & Ziele Trefferfläche: Die kleinfingernseitige Handkante. Hauptziele: Seitlicher Halsbereich (Carotis-Sinus), Halsschlagader, Schläfe oder Rippenbereich."
+				},
+				{
+					"id": "ura-shuto-uchi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Ura Shuto-Uchi",
+					"subtitle": "Umgekehrter Handkantenschlag (von innen nach außen)",
+					"kanji": "裏手刀打ち",
+					"html": "<div class=\"entry-section-title\">Etymologie &amp; Namenshintergrund</div>\n<p><strong>Ura (裏):</strong> Rückseite, verkehrt, umgekehrt. Spiegelt die Schlagrichtung zum Standard-Shuto-Uchi wider.</p>\n<div class=\"entry-section-title\">Ausholbewegung &amp; Verlauf</div>\n<p>Die Hand holt auf der gleichen Körperseite nahe der Hüfte oder Brust aus und schnellt von innen nach außen.</p>\n<div class=\"entry-section-title\">Anwendungsbereich</div>\n<p>Sehr effektiv gegen seitlich stehende Gegner oder als überraschender Konter aus einer engen Deckung heraus.</p>",
+					"text": "Etymologie & Namenshintergrund Ura (裏): Rückseite, verkehrt, umgekehrt. Spiegelt die Schlagrichtung zum Standard-Shuto-Uchi wider. Ausholbewegung & Verlauf Die Hand holt auf der gleichen Körperseite nahe der Hüfte oder Brust aus und schnellt von innen nach außen. Anwendungsbereich Sehr effektiv gegen seitlich stehende Gegner oder als überraschender Konter aus einer engen Deckung heraus."
+				},
+				{
+					"id": "haito-uchi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Haito-Uchi",
+					"subtitle": "Innenhandkantenschlag",
+					"kanji": "背刀打ち",
+					"html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Haito (背刀):</strong> Rücken-Schwert / Innenkante der Hand.</p>\n<div class=\"entry-section-title\">Mechanik &amp; Trefferfläche</div>\n<p>Im Gegensatz zum Shuto trifft hier die <strong>Daumenseite</strong> der Hand. Der Daumen muss extrem fest eingeknickt werden, um Kapselverletzungen zu vermeiden.</p>",
+					"text": "Etymologie Haito (背刀): Rücken-Schwert / Innenkante der Hand. Mechanik & Trefferfläche Im Gegensatz zum Shuto trifft hier die Daumenseite der Hand. Der Daumen muss extrem fest eingeknickt werden, um Kapselverletzungen zu vermeiden."
+				},
+				{
+					"id": "haishu-uchi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Haishu-Uchi",
+					"subtitle": "Handrücken-Schlag",
+					"kanji": "背手打ち",
+					"html": "<div class=\"entry-section-title\">Etymologie &amp; Mechanik</div>\n<p><strong>Haishu (背手):</strong> Handrücken. Der gesamte Handrücken dient als Trefferfläche, ausgeführt als Peitschenschlag aus dem Ellbogengelenk.</p>",
+					"text": "Etymologie & Mechanik Haishu (背手): Handrücken. Der gesamte Handrücken dient als Trefferfläche, ausgeführt als Peitschenschlag aus dem Ellbogengelenk."
+				},
+				{
+					"id": "shuto-uke",
+					"kind": "entry",
+					"variant": "",
+					"title": "Shuto-Uke",
+					"subtitle": "Handkanten-Abwehr (Block)",
+					"kanji": "手刀受け",
+					"html": "<div class=\"entry-section-title\">Etymologie</div>\n<p><strong>Uke (受け):</strong> Empfangen / Abwehr.</p>\n<div class=\"entry-section-title\">Ausführung im Shotokan</div>\n<p>Die abwehrende Hand schneidet von der gegenseitigen Schulter diagonal nach vorne-unten, während die zweite Hand schützend auf Höhe des Solarplexus platziert wird. Meist in Kokutsu-Dachi.</p>",
+					"text": "Etymologie Uke (受け): Empfangen / Abwehr. Ausführung im Shotokan Die abwehrende Hand schneidet von der gegenseitigen Schulter diagonal nach vorne-unten, während die zweite Hand schützend auf Höhe des Solarplexus platziert wird. Meist in Kokutsu-Dachi."
+				},
+				{
+					"id": "exkurs-uchi-uke",
+					"kind": "box",
+					"variant": "",
+					"icon": "💡",
+					"title": "Fibel-Exkurs: Die Nomenklatur von Uchi vs. Uke & Das Rätsel um \"Ura Shuto-Uke\"",
+					"subtitle": "",
+					"kanji": "",
+					"html": "<p><strong>1. Uchi (打ち) vs. Uke (受け):</strong><br/><em>Uchi</em> bezeichnet finale Angriffe (Schläge), während <em>Uke</em> ein Schutz- oder Umlenkprinzip (Block) darstellt.</p>\n<p><strong>2. Warum gibt es kein \"Ura Shuto-Uke\"?</strong><br/><em>Ura</em> beschreibt veränderte Schlagrichtungen bei Atemi-Waza. Blöcke nutzen stattdessen Begriffe wie <em>Soto</em> und <em>Uchi</em>, weshalb die Bezeichnung <em>Ura Shuto-Uke</em> im klassischen Kanon nicht existiert.</p>",
+					"text": "1. Uchi (打ち) vs. Uke (受け): Uchi bezeichnet finale Angriffe (Schläge), während Uke ein Schutz- oder Umlenkprinzip (Block) darstellt. 2. Warum gibt es kein \"Ura Shuto-Uke\"? Ura beschreibt veränderte Schlagrichtungen bei Atemi-Waza. Blöcke nutzen stattdessen Begriffe wie Soto und Uchi , weshalb die Bezeichnung Ura Shuto-Uke im klassischen Kanon nicht existiert."
+				}
+			]
+		},
+		{
+			"id": "kapitel-4",
+			"number": 4,
+			"title": "Shotokan-Stände (Dachi-Waza)",
+			"kanji": "立ち",
+			"entries": [
+				{
+					"id": "zenkutsu-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Zenkutsu-Dachi",
+					"subtitle": "Vorwärtsstellung",
+					"kanji": "前屈立ち",
+					"html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> ca. 60% vorne / 40% hinten.<br/>Hüftbreiter Stand auf zwei Schienen. Das vordere Knie ist über den Zehenspitzen gebeugt, das hintere Bein durchgestreckt.</p>",
+					"text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: ca. 60% vorne / 40% hinten. Hüftbreiter Stand auf zwei Schienen. Das vordere Knie ist über den Zehenspitzen gebeugt, das hintere Bein durchgestreckt."
+				},
+				{
+					"id": "kokutsu-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Kokutsu-Dachi",
+					"subtitle": "Rückwärtsstellung",
+					"kanji": "後屈立ち",
+					"html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> ca. 70% hinten / 30% vorne.<br/>Fersen auf einer Linie, hinterer Fuß im 90°-Winkel nach außen gedreht.</p>",
+					"text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: ca. 70% hinten / 30% vorne. Fersen auf einer Linie, hinterer Fuß im 90°-Winkel nach außen gedreht."
+				},
+				{
+					"id": "kiba-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Kiba-Dachi",
+					"subtitle": "Reiterstellung / Breitstand",
+					"kanji": "騎馬立ち",
+					"html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> Exakt 50% / 50%.<br/>Doppelte Schulterbreite, parallele Füße, Knie drücken aktiv nach außen.</p>",
+					"text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: Exakt 50% / 50%. Doppelte Schulterbreite, parallele Füße, Knie drücken aktiv nach außen."
+				},
+				{
+					"id": "nekoashi-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Nekoashi-Dachi",
+					"subtitle": "Katzenfußstellung",
+					"kanji": "猫足立ち",
+					"html": "<div class=\"entry-section-title\">Geometrie &amp; Gewichtsverteilung</div>\n<p><strong>Gewichtsverteilung:</strong> 90-95% hinten / 5-10% vorne.<br/>Ganzes Gewicht ruht auf dem hinteren Bein, der vordere Fuß berührt den Boden nur mit dem Ballen.</p>",
+					"text": "Geometrie & Gewichtsverteilung Gewichtsverteilung: 90-95% hinten / 5-10% vorne. Ganzes Gewicht ruht auf dem hinteren Bein, der vordere Fuß berührt den Boden nur mit dem Ballen."
+				},
+				{
+					"id": "hangetsu-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Hangetsu-Dachi",
+					"subtitle": "Halbmondstellung",
+					"kanji": "半月立ち",
+					"html": "<div class=\"entry-section-title\">Mechanik</div>\n<p>Kürzerer Zenkutsu-Dachi mit nach innen gedrehten Fußspitzen und Knien (Sanchin-Spannung) zur Rumpf- und Unterleibssicherung.</p>",
+					"text": "Mechanik Kürzerer Zenkutsu-Dachi mit nach innen gedrehten Fußspitzen und Knien (Sanchin-Spannung) zur Rumpf- und Unterleibssicherung."
+				},
+				{
+					"id": "formal-dachi",
+					"kind": "entry",
+					"variant": "",
+					"title": "Formal- & Grußstellungen",
+					"subtitle": "Heisoku-Dachi & Musubi-Dachi",
+					"kanji": "閉足立ち / 結び立ち",
+					"html": "<p><strong>Heisoku-Dachi:</strong> Geschlossene Fußstellung (Füße aneinander).<br/><strong>Musubi-Dachi:</strong> Fersen berühren sich, Fußspitzen zeigen 45° nach außen (Verbeugungsstellung).</p>",
+					"text": "Heisoku-Dachi: Geschlossene Fußstellung (Füße aneinander). Musubi-Dachi: Fersen berühren sich, Fußspitzen zeigen 45° nach außen (Verbeugungsstellung)."
+				}
+			]
+		},
+		{
+			"id": "kapitel-5",
+			"number": 5,
+			"title": "Fußarbeit (Unsoku) & das Suri-Ashi-Prinzip",
+			"kanji": "運足",
+			"entries": [
+				{
+					"id": "suri-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Suri-Ashi",
+					"subtitle": "Das Grundprinzip des Gleitfußes",
+					"kanji": "滑り足",
+					"html": "<div class=\"entry-section-title\">Definition</div>\n<p>Übergeordnetes Grundprinzip der Fußarbeit im Karate. Der Fuß gleitet sanft und dicht über den Boden, ohne nennenswert abgehoben zu werden. Sichert eine waagerechte Kopfachse und permanente Bodenreaktionskraft.</p>",
+					"text": "Definition Übergeordnetes Grundprinzip der Fußarbeit im Karate. Der Fuß gleitet sanft und dicht über den Boden, ohne nennenswert abgehoben zu werden. Sichert eine waagerechte Kopfachse und permanente Bodenreaktionskraft."
+				},
+				{
+					"id": "yori-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Yori-Ashi",
+					"subtitle": "Der Gleit- & Vorschritt",
+					"kanji": "寄り足",
+					"html": "<p>Schiebender Vorschritt zur Raumüberbrückung. Der vordere Fuß gleitet vor, der hintere zieht sofort im gleichen Abstand nach.</p>",
+					"text": "Schiebender Vorschritt zur Raumüberbrückung. Der vordere Fuß gleitet vor, der hintere zieht sofort im gleichen Abstand nach."
+				},
+				{
+					"id": "tsugi-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Tsugi-Ashi",
+					"subtitle": "Der Nachsetz- & Wechselschritt",
+					"kanji": "継ぎ足",
+					"html": "<p>Der hintere Fuß zieht an den vorderen heran und dient als Sprungfeder für weite Distanzangriffe.</p>",
+					"text": "Der hintere Fuß zieht an den vorderen heran und dient als Sprungfeder für weite Distanzangriffe."
+				},
+				{
+					"id": "okuri-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Okuri-Ashi",
+					"subtitle": "Der Begleit- & Nachziehschritt",
+					"kanji": "送り足",
+					"html": "<p>Die Füße begleiten sich gegenseitig (ohne zu kreuzen), ideal für sichere Seitwärts- und Kreisbewegungen.</p>",
+					"text": "Die Füße begleiten sich gegenseitig (ohne zu kreuzen), ideal für sichere Seitwärts- und Kreisbewegungen."
+				},
+				{
+					"id": "ayumi-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Ayumi-Ashi",
+					"subtitle": "Der Wechselschritt / Natürlicher Schritt",
+					"kanji": "歩み足",
+					"html": "<p>Der klassische Gehschritt (ein Fuß überholt den anderen). Fundament im Kihon.</p>",
+					"text": "Der klassische Gehschritt (ein Fuß überholt den anderen). Fundament im Kihon."
+				},
+				{
+					"id": "hiraki-yoko-ashi",
+					"kind": "entry",
+					"variant": "fussarbeit",
+					"title": "Hiraki-Ashi & Yoko-Ashi",
+					"subtitle": "Diagonale & seitliche Schritte",
+					"kanji": "開き足 / 横足",
+					"html": "<p>Spezialschritte zum Verlassen der direkten Angriffslinie (Hiraki) oder für seitliche Verschiebungen (Yoko).</p>",
+					"text": "Spezialschritte zum Verlassen der direkten Angriffslinie (Hiraki) oder für seitliche Verschiebungen (Yoko)."
+				}
+			]
+		},
+		{
+			"id": "kapitel-6",
+			"number": 6,
+			"title": "Taktische Prinzipien & Bewegungskonzepte",
+			"kanji": "理",
+			"entries": [
+				{
+					"id": "hente",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Hente / Hente-Waza",
+					"subtitle": "Das Prinzip der sich verändernden Hand",
+					"kanji": "変手 / 変手技",
+					"html": "<p>Mehrere aufeinanderfolgende Techniken (Abwehr und Konter) werden direkt nacheinander mit <strong>derselben Hand</strong> ausgeführt, was den Konterweg drastisch verkürzt und den Gegner überrascht.</p>",
+					"text": "Mehrere aufeinanderfolgende Techniken (Abwehr und Konter) werden direkt nacheinander mit derselben Hand ausgeführt, was den Konterweg drastisch verkürzt und den Gegner überrascht."
+				},
+				{
+					"id": "go-no-sen",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Go no Sen",
+					"subtitle": "Späte Initiative / Konter-Taktik",
+					"kanji": "後の先",
+					"html": "<p>Den Gegner angreifen lassen, den Angriff parieren oder ausweichen und im Anschluss direkt kontern.</p>",
+					"text": "Den Gegner angreifen lassen, den Angriff parieren oder ausweichen und im Anschluss direkt kontern."
+				},
+				{
+					"id": "sen-no-sen",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Sen no Sen",
+					"subtitle": "Gleichzeitige Initiative",
+					"kanji": "先の先",
+					"html": "<p>In exakt dem Moment angreifen, in dem der Gegner seinen Angriff plant oder einleitet.</p>",
+					"text": "In exakt dem Moment angreifen, in dem der Gegner seinen Angriff plant oder einleitet."
+				},
+				{
+					"id": "sen-sen-no-sen",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Sen Sen no Sen",
+					"subtitle": "Antizipierende Initiative",
+					"kanji": "先々の先",
+					"html": "<p>Höchste Stufe: Den Gegner mental so steuern und antizipieren, dass er genau die Aktion ausführt, auf die man vorbereitet ist.</p>",
+					"text": "Höchste Stufe: Den Gegner mental so steuern und antizipieren, dass er genau die Aktion ausführt, auf die man vorbereitet ist."
+				},
+				{
+					"id": "deai",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "De-Ai",
+					"subtitle": "Das zeitgleiche Abfangen",
+					"kanji": "出合い",
+					"html": "<p>Den vordringenden Gegner mit einer Stopp-Technik im Ansatz abfangen, wodurch sich die Aufprallwucht verdoppelt.</p>",
+					"text": "Den vordringenden Gegner mit einer Stopp-Technik im Ansatz abfangen, wodurch sich die Aufprallwucht verdoppelt."
+				},
+				{
+					"id": "tai-sabaki",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Tai Sabaki",
+					"subtitle": "Körperausweichbewegung",
+					"kanji": "体さばき",
+					"html": "<p>Die Angriffslinie durch eine geschickte Körperdrehung oder Schrittarbeit (Tenshin) verlassen, statt hart gegenzuhalten.</p>",
+					"text": "Die Angriffslinie durch eine geschickte Körperdrehung oder Schrittarbeit (Tenshin) verlassen, statt hart gegenzuhalten."
+				},
+				{
+					"id": "maai",
+					"kind": "entry",
+					"variant": "principle",
+					"title": "Ma-Ai",
+					"subtitle": "Das richtige Distanz- & Zeitgefühl",
+					"kanji": "間合い",
+					"html": "<p>Das perfekte Zusammenspiel aus räumlichem Abstand, Rhythmus und Timing.</p>",
+					"text": "Das perfekte Zusammenspiel aus räumlichem Abstand, Rhythmus und Timing."
+				}
+			]
+		},
+		{
+			"id": "kapitel-7",
+			"number": 7,
+			"title": "Biomechanik & Prinzipien der Kraftgenerierung",
+			"kanji": "力",
+			"entries": [
+				{
+					"id": "schliessen-oeffnen",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Schließen – Öffnen",
+					"subtitle": "Shuku – Kai / Squeeze & Expansion",
+					"kanji": "縮・開",
+					"html": "<p>Vorspannung durch minimales Zusammenziehen des Zentrums (Tanden) vor der explosiven Entladung im Treffermoment.</p>",
+					"text": "Vorspannung durch minimales Zusammenziehen des Zentrums (Tanden) vor der explosiven Entladung im Treffermoment."
+				},
+				{
+					"id": "klein-gross",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Klein – Groß",
+					"subtitle": "Chiisai - Dai",
+					"kanji": "小・大",
+					"html": "<p>Ausholbewegungen nah am Körper halten (hohe Rotationsgeschwindigkeit), um sie im Ziel lang zu entfalten (Pirouetten-Effekt).</p>",
+					"text": "Ausholbewegungen nah am Körper halten (hohe Rotationsgeschwindigkeit), um sie im Ziel lang zu entfalten (Pirouetten-Effekt)."
+				},
+				{
+					"id": "koshino-kaiten",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Koshino Kaiten & Tsukimi",
+					"subtitle": "Hüftrotation & Impuls",
+					"kanji": "腰の回転",
+					"html": "<p>Der Einsatz der Hüfte (Jun-Kaiten, Gyaku-Kaiten oder linearer Tsukimi-Stoß) als Hauptmotor für die Schlagkraft.</p>",
+					"text": "Der Einsatz der Hüfte (Jun-Kaiten, Gyaku-Kaiten oder linearer Tsukimi-Stoß) als Hauptmotor für die Schlagkraft."
+				},
+				{
+					"id": "hikite",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Hikite",
+					"subtitle": "Die zurückziehende Hand",
+					"kanji": "引き手",
+					"html": "<p>Gleichzeitiges Ziehen der Nicht-Schlaghand an die Hüfte zum Ausgleich von Drehimpulsen (Actio &amp; Reactio).</p>",
+					"text": "Gleichzeitiges Ziehen der Nicht-Schlaghand an die Hüfte zum Ausgleich von Drehimpulsen (Actio & Reactio)."
+				},
+				{
+					"id": "kime",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Kime",
+					"subtitle": "Punktuelle Endspannung",
+					"kanji": "決め",
+					"html": "<p>Blitzartiges Anspannen aller Muskelgruppen im Aufprallmoment zur maximalen Kraftübertragung.</p>",
+					"text": "Blitzartiges Anspannen aller Muskelgruppen im Aufprallmoment zur maximalen Kraftübertragung."
+				},
+				{
+					"id": "ground-force",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Bodenreaktionskraft",
+					"subtitle": "Ground Reaction Force",
+					"kanji": "床反力",
+					"html": "<p>Die aus dem Boden in die Technik übertragene Gegenkraft durch festen Stand und aktiven Fußdruck.</p>",
+					"text": "Die aus dem Boden in die Technik übertragene Gegenkraft durch festen Stand und aktiven Fußdruck."
+				},
+				{
+					"id": "muchi",
+					"kind": "entry",
+					"variant": "biomechanics",
+					"title": "Muchi",
+					"subtitle": "Das Peitschenprinzip / Kinetische Kette",
+					"kanji": "鞭",
+					"html": "<p>Stufenweise Impulsübertragung von großen Muskelgruppen auf die feinen Gelenke zur Vervielfachung der Endgeschwindigkeit.</p>",
+					"text": "Stufenweise Impulsübertragung von großen Muskelgruppen auf die feinen Gelenke zur Vervielfachung der Endgeschwindigkeit."
+				}
+			]
+		},
+		{
+			"id": "kapitel-8",
+			"number": 8,
+			"title": "Bunkai-Formen & Anwendungsstufen",
+			"kanji": "分解",
+			"entries": [
+				{
+					"id": "was-ist-bunkai",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Bunkai (分解)",
+					"subtitle": "Die methodische Analyse von Kata",
+					"kanji": "分解",
+					"html": "<p>Die praktische Zerlegung von Kata-Bewegungen, um die dahinterstehenden Selbstverteidigungsprinzipien verständlich zu machen.</p>",
+					"text": "Die praktische Zerlegung von Kata-Bewegungen, um die dahinterstehenden Selbstverteidigungsprinzipien verständlich zu machen."
+				},
+				{
+					"id": "bunkai-omote",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Bunkai Omote",
+					"subtitle": "Die sichtbare Standardform",
+					"kanji": "表分解",
+					"html": "<p>Die wörtliche, direkt sichtbare Interpretation einer Kata-Bewegung (Basis für Anfänger).</p>",
+					"text": "Die wörtliche, direkt sichtbare Interpretation einer Kata-Bewegung (Basis für Anfänger)."
+				},
+				{
+					"id": "bunkai-ura",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Bunkai Ura",
+					"subtitle": "Die verborgene Form",
+					"kanji": "裏分解",
+					"html": "<p>Versteckte Anwendungen wie Gelenkhebel, Würfe oder Vitalpunkt-Treffer hinter einer scheinbaren Blockbewegung.</p>",
+					"text": "Versteckte Anwendungen wie Gelenkhebel, Würfe oder Vitalpunkt-Treffer hinter einer scheinbaren Blockbewegung."
+				},
+				{
+					"id": "bunkai-honto",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Bunkai Honto",
+					"subtitle": "Die wahre Anwendung",
+					"kanji": "本分解",
+					"html": "<p>Die historisch und anatomisch ursprünglichste Rekonstruktion einer Bewegung ohne sportliche Kompromisse.</p>",
+					"text": "Die historisch und anatomisch ursprünglichste Rekonstruktion einer Bewegung ohne sportliche Kompromisse."
+				},
+				{
+					"id": "oyo-bunkai",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Ōyō Bunkai",
+					"subtitle": "Die freie praktische Anwendung",
+					"kanji": "応用分解",
+					"html": "<p>Die Übertragung der Prinzipien in realistische Selbstverteidigungssituationen fernab starrer Kata-Muster.</p>",
+					"text": "Die Übertragung der Prinzipien in realistische Selbstverteidigungssituationen fernab starrer Kata-Muster."
+				},
+				{
+					"id": "engi",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Engi Bunkai / Enbu",
+					"subtitle": "Die inszenierte Demonstration",
+					"kanji": "演技 / 演武",
+					"html": "<p>Choreografierte, ästhetische Show-Darbietungen für Wettkämpfe und Vorführungen.</p>",
+					"text": "Choreografierte, ästhetische Show-Darbietungen für Wettkämpfe und Vorführungen."
+				},
+				{
+					"id": "henka",
+					"kind": "entry",
+					"variant": "bunkai",
+					"title": "Henka",
+					"subtitle": "Die spontane Variation",
+					"kanji": "変化",
+					"html": "<p>Das spontane Anpassen der Technik im Notfall, wenn der Standardweg fehlschlägt.</p>",
+					"text": "Das spontane Anpassen der Technik im Notfall, wenn der Standardweg fehlschlägt."
+				}
+			]
+		},
+		{
+			"id": "kapitel-9",
+			"number": 9,
+			"title": "Happo – Die 8 Richtungen & Raumkontrolle",
+			"kanji": "八方",
+			"entries": [
+				{
+					"id": "happo-konzept",
+					"kind": "entry",
+					"variant": "raum",
+					"title": "Happo (八方)",
+					"subtitle": "Das geometrische & taktische Prinzip der 8 Richtungen",
+					"kanji": "八方",
+					"html": "<div class=\"entry-section-title\">Konzept &amp; Raumaufteilung</div>\n<p>Das Modell der 8 Richtungen (4 Haupt- und 4 Diagonalrichtungen). Ermöglicht das Verlassen der Angriffslinie (Tenshin) und den Kampf gegen mehrere Gegner zeitgleich.</p>",
+					"text": "Konzept & Raumaufteilung Das Modell der 8 Richtungen (4 Haupt- und 4 Diagonalrichtungen). Ermöglicht das Verlassen der Angriffslinie (Tenshin) und den Kampf gegen mehrere Gegner zeitgleich."
+				},
+				{
+					"id": "happo-grafik",
+					"kind": "box",
+					"variant": "teal",
+					"icon": "📊",
+					"title": "Infografik: Das Modell der 8 Richtungen (Happo)",
+					"subtitle": "",
+					"kanji": "",
+					"html": "<p>Visuelle Kompass-Darstellung der 8 Richtungen und ihrer taktischen Anwendungen:</p>",
+					"image": "happo.png",
+					"text": "Visuelle Kompass-Darstellung der 8 Richtungen und ihrer taktischen Anwendungen:"
+				}
+			]
+		},		
+		{
+			"id": "kapitel-10",
+			"number": 10,
+			"title": "Hüfte, Hüfte, Hüfte",
+			"kanji": "腰",
+			"entries": [
+				{
+					"kind": "box",
+					"variant": "teal",
+					"icon": "🥋",
+					"title": "Teil 1 · Hüfteinsatz am Beispiel Shuto-Uke",
+					"html": "<p>Die vier Shuto-Uke im Kokutsu-Dachi am Ende der <strong>Heian Shodan</strong> (Bew. 18–21): wie die Hüfte bei Schritten und großen Drehungen arbeitet.</p>"
+				},
+				{
+					"title": "Grundmechanik im Kokutsu-Dachi",
+					"subtitle": "Hanmi, Gewichtsverteilung, zwei Phasen",
+					"kanji": "手刀受け",
+					"variant": "biomechanics",
+					"html": "<div class=\"entry-section-title\">Stand</div><p>Im <strong>Kokutsu-Dachi</strong> ruhen rund 70 % des Gewichts auf dem hinteren Bein (je nach Verband auch 60/40). Der Schwerpunkt bleibt tief über dem hinteren Fuß; die Hüfte arbeitet horizontal, ohne Höhenverlust.</p><div class=\"entry-section-title\">Hanmi</div><p>Der Shuto-Uke bezieht seine Kraft aus der Drehung ins <strong>Hanmi</strong> (ca. 45°): Die vordere Körperseite zeigt zum Gegner, die <strong>hintere</strong> Hüfte ist zurückgezogen, die Brust weist schräg zur Seite des hinteren Fußes.</p><div class=\"entry-section-title\">Zwei Phasen</div><ul><li><strong>Vorbereitung &amp; Durchgang:</strong> Das Becken passiert die frontale Stellung (<em>Shomen</em>), die Arme kreuzen (Blockhand am gegenüberliegenden Ohr, Gegenhand nach vorn-unten).</li><li><strong>Kime:</strong> Das Becken dreht ohne Richtungswechsel weiter ins Hanmi, die hintere Hüfte zieht explosiv zurück. Fußaufsatz, Hüftstopp, Gegenhand (offen, Handfläche oben) vor dem Solarplexus und Schnitt der Blockhand enden gleichzeitig.</li></ul>"
+				},
+				{
+					"title": "Jun-Kaiten und Gyaku-Kaiten",
+					"subtitle": "Drehrichtung der Hüfte",
+					"kanji": "逆回転",
+					"variant": "principle",
+					"html": "<p>Beide Begriffe beschreiben die Drehrichtung der Hüfte im Verhältnis zur <strong>Armtechnik</strong> – nicht zur Schrittrichtung.</p><ul><li><strong>Jun-Kaiten (順回転):</strong> Hüfte dreht in dieselbe Richtung wie die Technik, z. B. Gyaku-Zuki – die hintere Hüfte treibt nach vorn.</li><li><strong>Gyaku-Kaiten (逆回転):</strong> Hüfte dreht gegen die Technik. Beim Shuto-Uke schneidet der Arm nach außen, während die hintere Hüfte zurückzieht. Typisch auch für Uchi-Uke und Gedan-Barai.</li></ul><p>Der frontale Durchgang beim Schritt ist nur eine Zwischenstellung, keine eigene Gegenbewegung: Das Becken wechselt <strong>nie</strong> die Drehrichtung. Bei großen Drehungen dreht es mit und wird im Hanmi abgebremst – Bremsen heißt verzögern, nicht zurückdrehen.</p>"
+				},
+				{
+					"title": "Laufweg in der Heian Shodan",
+					"subtitle": "Bewegungen 18–21, Draufsicht",
+					"kanji": "演武線",
+					"variant": "raum",
+					"image": "huefte-shuto-embusen.png",
+					"html": "<p>Blickrichtung nach dem letzten Oi-Zuki: 180° (nach hinten). 0° = Startrichtung der Kata, 90° = rechts, 270° = links.</p><ol><li><strong>Shuto-Uke links vorn</strong> – 270°-Drehung nach links, Blick genau zur linken Seite (270°). Drehpunkt rechter Fuß; Standbein bremst, Hüfte stoppt im Hanmi.</li><li><strong>Shuto-Uke rechts vorn</strong> – Schritt mit rechts 45° schräg nach vorn auf die Diagonale 315°. Becken über Shomen ins Hanmi, linke (hintere) Hüfte zieht zurück.</li><li><strong>Shuto-Uke rechts vorn</strong> – 135°-Drehung nach rechts, Blick genau zur rechten Seite (90°). Drehpunkt linker Fuß (bleibt Standbein), der vordere rechte Fuß schwingt herum.</li><li><strong>Shuto-Uke links vorn</strong> – Schritt mit links 45° schräg nach vorn auf die Diagonale 45°. Rechte (hintere) Hüfte zieht zurück.</li></ol><p><strong>Kontrollrechnung:</strong> 180° → 270° links → 270°; +45° → 315°; +135° → 90°; −45° → 45°. Technik 1 und 3 zeigen also in entgegengesetzte Richtungen.</p>"
+				},
+				{
+					"title": "Schritt oder Drehung – zwei Aufgaben",
+					"subtitle": "Hüftwinkel bei 45°, 135° und 270°",
+					"variant": "biomechanics",
+					"image": "huefte-shuto-hueftwinkel.png",
+					"html": "<div class=\"entry-section-title\">45°-Schritt (Technik 2 und 4)</div><ul><li>Aufgabe: <strong>beschleunigen</strong> – Becken aus dem frontalen Durchgang ins Hanmi.</li><li>Typischer Fehler: zu wenig Hüfte, der Block kommt nur aus dem Arm.</li></ul><div class=\"entry-section-title\">135°- und 270°-Drehung (Technik 3 und 1)</div><ul><li>Aufgabe: <strong>kontrollieren und bremsen</strong> – das Becken dreht eng um die Standbeinachse mit und muss rechtzeitig im Hanmi stoppen.</li><li>Überdrehen durch zu viel Schwung: Hüfte landet zu frontal (Shomen), hinteres Knie knickt nach innen.</li><li>Zu frühes Stoppen: Hüfte steht zu weit seitlich (90°).</li></ul>"
+				},
+				{
+					"title": "Das Standbein als Bremspedal",
+					"subtitle": "Anker bei 270° und 135°",
+					"variant": "fussarbeit",
+					"html": "<p>Bei den großen Drehungen ist das Standbein Drehpunkt und Anker: bei 270° der rechte, bei 135° der linke Fuß. Ohne diesen Widerstand dreht die Hüfte über das Hanmi hinaus und das Kime verpufft.</p><ul><li><strong>Erst ankern, dann gleiten:</strong> Das Standbein beugt sich tief und trägt das Gewicht, bevor der vordere Fuß aufsetzt.</li><li><strong>Knie-Schraube:</strong> Hinteres Knie aktiv nach außen über den kleinen Zeh drücken – die Spannung im Hüftgelenk stoppt das Becken im Hanmi.</li><li><strong>Fußsohle als Kralle:</strong> Ferse und Außenkante fest in den Boden, ohne dass der große Zeh abhebt.</li></ul><div class=\"entry-section-title\">2-Zentimeter-Test</div><p>Drehung ausführen und stoppen, wenn der vordere Fuß noch 2 cm über dem Boden schwebt. Drei Sekunden ruhig stehen = Standbein arbeitet als Anker.</p>"
+				},
+				{
+					"title": "Shuto-Uke-Reihen in anderen Kata",
+					"subtitle": "Heian Nidan, Bassai Dai, Kanku Dai",
+					"kanji": "形",
+					"variant": "principle",
+					"html": "<ul><li><strong>Heian Shodan:</strong> Querachse + 45°-Schritte (Bew. 18–21). Bei 1 und 3 sauber im Hanmi stoppen, bei 2 und 4 erst frontal durchgehen.</li><li><strong>Heian Nidan:</strong> drei Shuto-Uke auf gerader Linie + Nukite, danach dieselbe Viererfolge wie in Heian Shodan. In der Dreierreihe von Hanmi über Shomen ins Hanmi durchgehen, Hüfthöhe halten.</li><li><strong>Bassai Dai:</strong> drei Shuto-Uke vorwärts, der vierte im Rückwärtsschritt – beim vierten das Gewicht schlagartig nach hinten ins Standbein verlagern.</li><li><strong>Kanku Dai:</strong> drei Shuto-Uke auf gerader Linie (Bew. 12–14), danach Osae-Uke + Nukite. Große Schritte, konstante Hüfthöhe.</li></ul><p><em>Zählung nach JKA-Standard; Details können je nach Verband abweichen.</em></p>"
+				},
+				{
+					"title": "Bunkai: Wirkung am Partner",
+					"subtitle": "Anwendung und Partnertest",
+					"kanji": "分解",
+					"variant": "bunkai",
+					"html": "<p><em>Deutungen, keine verbindliche Auslegung.</em></p><ul><li><strong>Angriff von vorn (45°-Schritt):</strong> Im frontalen Durchgang in die Linie gehen und Kontakt am Unterarm aufnehmen; mit dem Gyaku-Kaiten schmal machen, aus der Angriffslinie drehen, den Arm lang ziehen und das Gleichgewicht nach vorn brechen.</li><li><strong>Griff oder Stoß von hinten (135°/270°):</strong> Das verankerte Standbein verhindert das Umstoßen; die enge Drehung mit Stopp im Hanmi überträgt den Körperschwerpunkt als Hebel in den Arm des Angreifers.</li></ul><div class=\"entry-section-title\">Partnertest</div><p>Partner drückt den Blockarm im Endpunkt kräftig. Steht das Standbein (Knie nach außen) und die Hüfte im Hanmi, bleibt der Arm stabil – der Druck läuft über die Hüfte in den Boden.</p>"
+				},
+				{
+					"title": "Bilder und Solo-Drills",
+					"subtitle": "Für sofortiges Feedback",
+					"variant": "principle",
+					"html": "<div class=\"entry-section-title\">Mentale Bilder</div><ul><li><strong>Tür zuknallen:</strong> Standbein = Scharnier, hintere Hüfte = Klinke. Beim Schritt schwingt die Tür auf, im letzten Zentimeter zieht die hintere Hüfte sie ins Schloss.</li><li><strong>Gürtel-Scheinwerfer:</strong> Der Knoten leuchtet beim Schritt kurz frontal und schwenkt beim Block 45° zur Seite des hinteren Fußes – nicht weiter.</li><li><strong>Handtuch auswringen:</strong> Blockhand nach vorn-außen, hintere Hüfte nach hinten – diagonale Spannung durch den Rumpf.</li></ul><div class=\"entry-section-title\">Drills</div><ul><li><strong>Tote Arme:</strong> Im Kokutsu-Dachi Arme hängen lassen, Hüfte frontal eindrehen, dann die hintere Hüfte explosiv ins Hanmi zurückziehen – die Arme werden mitgeschleudert.</li><li><strong>Knie-Fixierer:</strong> 10 × Eindrehen und Aufdrehen, ohne dass sich der Winkel des hinteren Knies ändert.</li><li><strong>Einbein-Anker:</strong> (1) 15–20 s Einbeinstand tief im Standbein; (2) 270°-Drehung auf dem rechten Fußballen, 3 s Stopp 2 cm vor dem Aufsetzen; (3) 135°-Drehung auf dem linken Standbein, 3 s Stopp.</li></ul>"
+				},
+				{
+					"kind": "box",
+					"variant": "orange",
+					"icon": "✅",
+					"title": "Selbstkontrolle Shuto-Uke",
+					"html": "<ul><li>Konstante Hüfthöhe in allen vier Techniken, kein Hüpfen.</li><li>Bei den 45°-Schritten frontaler Durchgang, Arme kreuzen.</li><li>Beim Fußaufsatz zieht die <strong>hintere</strong> Hüfte ins 45°-Hanmi.</li><li>Bei den großen Drehungen: weder zu frontal (überdreht) noch ganz seitlich (90°).</li><li>Standbein trägt das Gewicht, bevor der vordere Fuß aufsetzt (2-cm-Test).</li><li>Fußaufsatz, Hüftstopp, Gegenhand und Schnitt enden gleichzeitig.</li></ul>"
+				},
+				{
+					"kind": "box",
+					"variant": "teal",
+					"icon": "🥋",
+					"title": "Teil 2 · Gamaku",
+					"html": "<p>Rumpf- und Beckenmechanik als Zentrum der Kraftübertragung – ein Begriff aus dem okinawanischen Karate.</p>"
+				},
+				{
+					"title": "Gamaku – der Begriff",
+					"subtitle": "Taille und Flanken als Bindeglied",
+					"kanji": "ガマク",
+					"variant": "principle",
+					"html": "<p><strong>Gamaku</strong> stammt aus der okinawanischen Sprache (Uchinaaguchi) und bezeichnet den weichen Bereich zwischen Becken und unteren Rippen – Taille und Flanken – sowie dessen gezielten Einsatz als Bindeglied zwischen Becken und Oberkörper.</p><ul><li>Muskulär: schräge und quere Bauchmuskulatur, Lendenmuskulatur rund um die Lendenwirbelsäule.</li><li>Auch im ryukyuanischen Tanz (Ryūkyū-buyō) ein Kernbegriff.</li><li>Im Shotokan unüblich – dort spricht man von <em>Koshi</em> und <em>Tanden</em>.</li></ul><p>Gamaku ist ein traditioneller Lehrbegriff, kein anatomisch definierter Fachausdruck. Die genaue Bedeutung schwankt je nach Lehrer und Schule.</p>"
+				},
+				{
+					"title": "Koshi, Tanden und Gamaku",
+					"subtitle": "Abgrenzung der Begriffe",
+					"kanji": "腰",
+					"variant": "principle",
+					"html": "<ul><li><strong>Koshi (腰 – Hüfte/Lende):</strong> steuert Ausrichtung, Rotation (<em>Koshi no kaiten</em>) und Schub der Hüfte. Ohne stabiles Gamaku verpufft die Drehung, weil der Oberkörper nachgibt.</li><li><strong>Tanden (丹田):</strong> traditionelles Zentrum unterhalb des Bauchnabels – etwa dort, wo im aufrechten Stand der Körperschwerpunkt liegt.</li><li><strong>Gamaku:</strong> die muskuläre Verbindung oberhalb dieses Zentrums, die Becken und Brustkorb koppelt.</li></ul>"
+				},
+				{
+					"title": "Kraftkette vom Boden zur Faust",
+					"subtitle": "Kinematische Kette",
+					"variant": "biomechanics",
+					"html": "<ol><li><strong>Beine und Stand:</strong> Der aktive Fußabdruck erzeugt eine Gegenkraft vom Boden, die über Sprung-, Knie- und Hüftgelenk nach oben läuft.</li><li><strong>Becken und Gamaku:</strong> Tiefe und schräge Bauchmuskeln und die Lendenregion verbinden Becken und Brustkorb und leiten den Druck mit möglichst geringem Verlust in die Rumpfrotation.</li><li><strong>Wirbelsäule:</strong> Die Lendenwirbelsäule ist wenig drehfähig und bleibt stabil (kein Hohlkreuz); Brustwirbelsäule und Hüftgelenke übernehmen die Rotation.</li><li><strong>Schultergürtel und Technik:</strong> Zusammen mit Hiki-te wird die Rumpfbewegung in Arm oder Bein abgegeben und im Treffmoment stabilisiert.</li></ol><div class=\"entry-section-title\">Spannung und Lösen</div><p>Dauerhafte Anspannung bremst, weil die Gegenspieler-Muskeln mitarbeiten (Ko-Kontraktion). Völlig schlaff verpufft der Impuls. Explosiv wird es erst durch schnelles Umschalten von Lockerheit zu Spannung.</p><p><em>Bild für den Unterricht:</em> Ein leerer Gartenschlauch knickt beim Stoßen ab, ein gefüllter überträgt den Stoß bis zur Spitze.</p>"
+				},
+				{
+					"title": "Verwandte Prinzipien",
+					"subtitle": "Muchimi, Chinkuchi, Kime, Hiki-te",
+					"kanji": "餅身",
+					"variant": "principle",
+					"html": "<ul><li><strong>Muchimi (餅身, meist もちみ):</strong> schwere, „klebrige“ Kraft – benannt nach Mochi (Reiskuchen). Die Technik bleibt am Gegner kleben; der Kraftfluss läuft ohne Stocken durch die Segmente.</li><li><strong>Chinkuchi (筋骨):</strong> okinawanische Aussprache von <em>kinkotsu</em> („Sehnen und Knochen“). Schlagartige Bündelung der Spannung im Kontakt – der Körper wirkt als feste Einheit, die Gegenkraft wird über die Struktur aufgenommen.</li><li><strong>Kime (極め):</strong> Bündelung im Endpunkt. Wirksam erst, wenn die Spannung über die Körpermitte bis in den Stand reicht – nicht nur Schultern und Fäuste.</li><li><strong>Hiki-te (引手):</strong> Die Gegenhand unterstützt die Rumpfdrehung; der breite Rückenmuskel (vom Becken bis zum Oberarm) hält die Schulter tief. Wie viel Hiki-te zur Schlagkraft beiträgt, ist umstritten.</li></ul><p>Muchimi, Chinkuchi und Gamaku sind okinawanische Begriffe und im Shotokan kaum gebräuchlich; sie beschreiben dieselbe Körperarbeit aus anderem Blickwinkel.</p>"
+				},
+				{
+					"title": "Gamaku im Gyaku-Zuki",
+					"subtitle": "Diagonale Rumpfverschraubung",
+					"kanji": "逆突き",
+					"variant": "biomechanics",
+					"html": "<ul><li><strong>Einleitung:</strong> Der Ballen des hinteren Fußes drückt gegen den Boden, das Becken beginnt die Rotation nach vorn; Gamaku verhindert, dass das Becken wegkippt. Die Faust ruht noch an der Hüfte.</li><li><strong>Weiterleitung:</strong> Die Rumpfdrehung beschleunigt den Oberkörper; die vordere Hand zieht als Hiki-te zurück. Der Schlagarm wird von der Rotation mitgenommen, der Ellbogen streift eng am Rumpf.</li><li><strong>Treffmoment:</strong> Ausatmung, Beckenstopp und Rumpfspannung synchron. Eine geschlossene Achse vom Boden bis zur Faust leitet die Gegenkraft in den Boden, statt den Oberkörper zurückzudrücken. Danach sofort lösen.</li></ul>"
+				},
+				{
+					"title": "Gamaku im Age-Uke",
+					"subtitle": "Aufsteigende Kraftlinie",
+					"kanji": "上げ受け",
+					"variant": "biomechanics",
+					"html": "<ul><li><strong>Einleitung:</strong> Beim Schritt läuft das Becken durch die frontale Stellung; zum Block dreht die Hüfte ins Hanmi, die hintere Hüfte zieht zurück. Schulter nicht hochziehen, Schwerpunkt tief verankern.</li><li><strong>Weiterleitung:</strong> Die Gegenhand zieht als Hiki-te zurück, der Blockarm steigt kreuzend vor der Körpermitte auf; der Ellbogen bleibt nah an der Rumpflinie.</li><li><strong>Endpunkt:</strong> Unterarm schräg, etwa eine Faust vor der Stirn. Hüfte, Hiki-te und Rumpfspannung rasten gemeinsam ein; Gamaku verhindert, dass ein Schlag den Oberkörper nach hinten drückt.</li></ul>"
+				},
+				{
+					"title": "Übungen und Fehlerbilder",
+					"subtitle": "Umsetzung im Dojo",
+					"kanji": "稽古",
+					"variant": "fussarbeit",
+					"html": "<div class=\"entry-section-title\">Übungen</div><ul><li><strong>Isolation:</strong> Choku-Zuki oder Age-Uke im Fersensitz (Seiza) oder auf einer Bank – ohne Beinabdruck muss der Impuls aus Becken, Rumpfspannung und Atmung kommen.</li><li><strong>Kontrolle:</strong> Stellungswechsel in Zenkutsu- oder Kiba-Dachi in Zeitlupe (5 s pro Schritt), Becken waagerecht, kein Abknicken in der Lende.</li><li><strong>Widerstand:</strong> Partner drückt im Endpunkt des Gyaku-Zuki leicht gegen die Faust. Weicht Oberkörper oder Hüfte aus, fehlt die Verbindung zum Boden.</li></ul><div class=\"entry-section-title\">Fehlerbilder</div><ul><li><strong>Armlastig:</strong> Schulter eilt voraus → mit Beckenimpuls starten; der Arm wird von der Rumpfdrehung mitgenommen.</li><li><strong>Hohlkreuz / Vorneigen:</strong> Kraftfluss bricht an der Lende ab → Becken leicht aufrichten, untere Bauchmuskeln aktivieren.</li><li><strong>Dauerverkrampfung:</strong> stockend und schnell müde → locker ausholen, Spannung nur im Treffmoment.</li></ul>"
+				},
+				{
+					"kind": "box",
+					"variant": "orange",
+					"icon": "💡",
+					"title": "Merksätze: Hüfte, Hüfte, Hüfte",
+					"html": "<ul><li>Die Kraft kommt nicht aus dem Arm, sondern aus Boden, Becken und Rumpf.</li><li>Im Hanmi zieht die <strong>hintere</strong> Hüfte zurück.</li><li>Das Becken wechselt nicht die Drehrichtung – es dreht durch und wird gebremst.</li><li>Gamaku ist das Bindeglied zwischen Becken und Brustkorb – ein traditioneller Lehrbegriff, kein anatomischer Nachweis.</li></ul>"
+				}
+			]
+		},
+		{
+			"id": "kapitel-11",
+			"number": 11,
+			"title": "Die Shotokan Kata – Die Seele des Karate",
+			"kanji": "形",
+			"entries": [],
+			"kata": true
+		}    
+	],
+	"kata": {
+		"taikyoku-shodan": {
+			"subtitle": "Der erste Schritt / Universeller Anfang",
+			"description": "Absolute Einstiegskata nach Gichin Funakoshi. Beschränkt sich auf Grundstellungen (Zenkutsu-Dachi), Gedan-Barai und Oi-Zuki zur Schulung der Raumorientierung."
+		},
+		"heian-shodan": {
+			"subtitle": "Frieden und Ruhe (1. Stufe)",
+			"description": "Führt Age-Uke, Chudan-Zuki und den tiefen Kokutsu-Dachi mit Shuto-Uke ein."
+		},
+		"heian-nidan": {
+			"subtitle": "Frieden und Ruhe (2. Stufe)",
+			"description": "Integriert Handkantenschläge (Shuto-Uchi), Fußtritte (Yoko-Geri Keage) und das Hente-Prinzip."
+		},
+		"heian-sandan": {
+			"subtitle": "Frieden und Ruhe (3. Stufe)",
+			"description": "Nutzt den Kiba-Dachi (Reiterstellung) als zentrales Element sowie Tetsui-Uchi und Morote-Uke."
+		},
+		"heian-yondan": {
+			"subtitle": "Frieden und Ruhe (4. Stufe)",
+			"description": "Dynamische Kata mit offenen Handtechniken (Juji-Uke, Haishu-Uke) und Kniestoß-Kombinationen."
+		},
+		"heian-godan": {
+			"subtitle": "Frieden und Ruhe (5. Stufe)",
+			"description": "Bereitet auf die Meisterstufe vor, enthält den ersten Sprung (Tobi-Komi) und Manji-Uke."
+		},
+		"tekki-shodan": {
+			"subtitle": "Eiserner Reiter (1. Stufe)",
+			"description": "Komplett in Kiba-Dachi auf einer seitlichen Linie. Simuliert den Kampf in engen Gassen."
+		},
+		"tekki-nidan": {
+			"subtitle": "Eiserner Reiter (2. Stufe)",
+			"description": "Vertieft die Kiba-Dachi-Struktur mit Handkanteneinsätzen und tieferen Richtungswechseln."
+		},
+		"tekki-sandan": {
+			"subtitle": "Eiserner Reiter (3. Stufe)",
+			"description": "Fortgeschrittenste Tekki-Kata mit Handkanten und offenen Händen für den Nahkampf."
+		},
+		"bassai-dai": {
+			"subtitle": "Eine Festung stürmen (Groß)",
+			"description": "Kraftvolle Meisterkata mit Fächerblock (Sokumen-Ake-Uke) und dynamischen Hebeln."
+		},
+		"bassai-sho": {
+			"subtitle": "Eine Festung stürmen (Klein)",
+			"description": "Kompaktere Schwester der Bassai Dai mit vielen Shuto-Techniken und schneller Wendigkeit."
+		},
+		"kanku-dai": {
+			"subtitle": "In den Himmel blicken (Groß)",
+			"description": "Eine der längsten Shotokan-Kata (65 Moves) mit Sprüngen, Bodenkampf-Elementen und breiter Technikvielfalt."
+		},
+		"kanku-sho": {
+			"subtitle": "In den Himmel blicken (Klein)",
+			"description": "Verdichtete Version der Kanku Dai mit Fokus auf maximale Effizienz und Handkanten."
+		},
+		"jion": {
+			"subtitle": "Nach dem Tempel Jion benannt",
+			"description": "Kriegerischer, kraftvoller Rhythmus im starken Zenkutsu-Dachi und Manji-Uke."
+		},
+		"empi": {
+			"subtitle": "Fliegende Schwalbe",
+			"description": "Symbolisiert eine Schwalbe durch ständigen Höhenwechsel des Schwerpunkts und Schnelligkeit."
+		},
+		"hangetsu": {
+			"subtitle": "Halbmond",
+			"description": "Kata der inneren Kraft (Shorei-Stil) mit spezieller Ibuki-Atmung und Hangetsu-Dachi."
+		},
+		"jitte": {
+			"subtitle": "Zehn Hände",
+			"description": "Schult die Stockabwehr (Bo) und enthält Hebel sowie Wurfvorbereitungen."
+		},
+		"gankaku": {
+			"subtitle": "Kranich auf einem Felsen",
+			"description": "Berühmt für den einbeinigen Stand (Tsuru-Ashi-Dachi) und vertikale Fauststöße."
+		},
+		"jiin": {
+			"subtitle": "Liebe und Schatten",
+			"description": "Teilt Wurzeln mit Jion und Jitte; geerdete Ausstrahlung und präzise Fauststöße."
+		},
+		"chinte": {
+			"subtitle": "Seltsame Hand",
+			"description": "Nutzt offene Hände, Handgelenksdrehungen und Fingerstöße (Nukite) zur Überraschung."
+		},
+		"sochin": {
+			"subtitle": "Ruhe und Kraft",
+			"description": "Dominanter Einsatz des Fudo-Dachi für unerschütterliche Standfestigkeit und Beinkraft."
+		},
+		"nijushiho": {
+			"subtitle": "24 Schritte",
+			"description": "Fließende, wellenartige Bewegungen und flache Stände analog zu Meereswellen."
+		},
+		"gojushiho-dai": {
+			"subtitle": "54 Schritte (Groß)",
+			"description": "Höchststufen-Kata mit dem \"Specht-Stoß\" (Tate-Ken-Hikitsuki) und hohem Anspruch."
+		},
+		"gojushiho-sho": {
+			"subtitle": "54 Schritte (Klein)",
+			"description": "Etwas schärfere, pointiertere Variante der Gojushiho mit Fokus auf Fingerangriffe."
+		},
+		"meikyo": {
+			"subtitle": "Heller / Polierter Spiegel",
+			"description": "Schult geistige Klarheit, bei der der Geist jeden Angriff wie ein Spiegel reflektiert."
+		},
+		"wankan": {
+			"subtitle": "Königskrone",
+			"description": "Kürzeste Meisterkata; strahlt königliche Eleganz und kompromisslose Härte aus."
+		},
+		"unsu": {
+			"subtitle": "Wolkenhand",
+			"description": "Spektakuläre Meisterkata mit rasanten Handkantenwechseln, flachen Handtechniken und dem berühmten 360-Grad-Sprung (Tobi-Geri / Sprungtritt in der Luft)."
+		}
+	}
 }
