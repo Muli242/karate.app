@@ -61,9 +61,11 @@
               @let ex = explanationsOf(step);
               @let exOpen = ex.length > 0 && isStepOpen(step.id);
               <div class="step" [class.info-open]="exOpen">
-                <span class="num" aria-hidden="true">{{ step.number }}</span>
-                <div class="step-body">
+                <div class="step-head">
+                  <span class="num" aria-hidden="true">{{ step.number }}</span>
                   <div class="step-title">{{ step.title }}</div>
+                </div>
+                <div class="step-body">
                   <div class="step-desc">{{ step.desc }}</div>
                   @if (step.tag) {
                     <span class="step-tag">{{ step.tag }}</span>

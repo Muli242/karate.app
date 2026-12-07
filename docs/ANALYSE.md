@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.2 (Angular 18)
+Stand: 07.12.2026 · Projekt `karate-do-trainer` v2.5.3 (Angular 18)
 
 ## Ausgangslage
 
@@ -140,6 +140,11 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
 - Verweise auf das Kata-Kapitel (Kata-Trainer → „📖 In der Fibel“) nutzen jetzt `#/fibel/kata` und finden das Kapitel mit
   `"kata": true` unabhängig von Nummer und Position (vorher fest `kapitel-10`).
 - Trainingsplan-Ansicht: Button „Anwendung“ steht immer unten rechts in der Technik-Karte.
+
+## v2.5.3 – Technik-Karten in der Trainingsplan-Ansicht
+
+- Nummer und Name stehen als Kopfzeile auf einer Linie (vertikal mittig ausgerichtet), auch bei zweizeiligen Namen.
+- Beschreibung, Hinweis (blau), „Anwendung“ und Erklärungen laufen darunter linksbündig über die volle Kartenbreite – mehr Platz auf dem Handy.
 
 ## Offene Punkte / nächste Schritte
 
