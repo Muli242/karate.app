@@ -1,6 +1,6 @@
 {
   "name": "karate-do-trainer",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "Karate-Do Trainer – Shotokan-Kata-Trainer als Angular-PWA",
   "private": true,
   "scripts": {

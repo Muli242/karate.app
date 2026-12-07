@@ -234,12 +234,14 @@
   }
 }
 
+/* "Anwendung" steht immer unten rechts in der Technik-Karte */
 .info-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.25rem;
+  width: fit-content;
   min-height: 30px;
-  margin-top: 0.4rem;
+  margin: 0.4rem 0 0 auto;
   padding: 0.2rem 0.6rem;
   border-radius: 10px;
   font-size: 0.78rem;

@@ -78,5 +78,8 @@ export const fibelAnchor = (entryId: string): string => `fibel-${entryId}`;
 export const kataEntryId = (kataId: string): string => `kata-${kataId}`;
 export const KATA_OVERVIEW_ID = 'kata-uebersicht';
 
-/** Kapitel der Fibel mit den Kata (für Verweise aus anderen Bereichen) */
-export const FIBEL_KATA_CHAPTER = 'kapitel-10';
+/**
+ * Platzhalter-ID für das Kata-Kapitel (für Verweise aus anderen Bereichen, z. B. #/fibel/kata).
+ * Wird auf das Kapitel mit "kata": true aufgelöst – unabhängig von dessen Nummer und Position.
+ */
+export const FIBEL_KATA_CHAPTER = 'kata';

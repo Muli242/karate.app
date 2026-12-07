@@ -1,6 +1,6 @@
 # Bildverzeichnis der Karate-Fibel
 
-Stand: 07.12.2026 · **12 von 31 Bildern vorhanden** · Ordner im Projekt: **`public/img/fibel/`**
+Stand: 07.12.2026 (v2.5.2) · **12 von 31 Bildern vorhanden** · Ordner im Projekt: **`public/img/fibel/`**
 
 ## Wo die Bilder liegen müssen
 
@@ -42,7 +42,14 @@ Ein vorhandenes Bild aktualisieren: Datei mit **gleichem Namen** ersetzen und pu
 `kanku-dai.png`, `kanku-sho.png`, `empi.png`, `jion.png`, `hangetsu.png`, `jitte.png`, `gankaku.png`, `chinte.png`,
 `meikyo.png`, `wankan.png`, `jiin.png`, `huefte-shuto-embusen.png`, `huefte-shuto-hueftwinkel.png`
 
-## 3. Kapitel 10 – Kata-Abläufe
+## 3. Kapitel 10 – Hüfte, Hüfte, Hüfte
+
+| Datei | Wo in der App | Hinweis | Vorhanden |
+|---|---|---|---|
+| `huefte-shuto-embusen.png` | Kapitel 10, „Laufweg in der Heian Shodan“ | Draufsicht der Bewegungen 18–21 mit Blickrichtungen | ☐ |
+| `huefte-shuto-hueftwinkel.png` | Kapitel 10, „Schritt oder Drehung – zwei Aufgaben“ | Hüftwinkel bei 45°, 135° und 270° | ☐ |
+
+## 4. Kapitel 11 – Kata-Abläufe
 
 Je Kata ein Bild, angezeigt im Kata-Eintrag unter Beschreibung und „Im Training“.
 Der Dateiname ist die Kata-ID aus `public/data/katas.json` plus `.png`. Reihenfolge wie in der App.
@@ -76,13 +83,6 @@ Der Dateiname ist die Kata-ID aus `public/data/katas.json` plus `.png`. Reihenfo
 | 25 | Jiin | 慈陰 | `jiin.png` | ☐ |
 | 26 | Gojushiho Dai | 五十四歩大 | `gojushiho-dai.png` | ☑ |
 | 27 | Gojushiho Sho | 五十四歩小 | `gojushiho-sho.png` | ☑ |
-
-## 4. Kapitel 11 – Hüfte, Hüfte, Hüfte
-
-| Datei | Wo in der App | Hinweis | Vorhanden |
-|---|---|---|---|
-| `huefte-shuto-embusen.png` | Kapitel 11, „Laufweg in der Heian Shodan“ | Draufsicht der Bewegungen 18–21 mit Blickrichtungen | ☐ |
-| `huefte-shuto-hueftwinkel.png` | Kapitel 11, „Schritt oder Drehung – zwei Aufgaben“ | Hüftwinkel bei 45°, 135° und 270° | ☐ |
 
 ## 5. Bilder in eigenen (importierten) Kapiteln
 

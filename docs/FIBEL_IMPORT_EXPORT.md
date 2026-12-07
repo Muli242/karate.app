@@ -1,19 +1,19 @@
 # Karate-Fibel: Kapitel importieren und exportieren
 
-Stand: v2.5.1 · Zu finden in der App unter **Karate-Fibel → Inhaltsverzeichnis** (Schaltflächen unter der Suche)
+Stand: v2.5.2 · Zu finden in der App unter **Karate-Fibel → Inhaltsverzeichnis** (Schaltflächen unter der Suche)
 und auf jeder Kapitelseite (Download-Symbol oben rechts).
 
 ## So funktioniert es
 
 | Aktion | Wo | Ergebnis |
 |---|---|---|
-| **Importieren** | Inhaltsverzeichnis → *Importieren* (auch mehrere Dateien) | Gültige Kapitel werden **hinten angehängt** und fortlaufend nummeriert (11, 12, …). Die Kapitelnummer in der Datei wird ignoriert. |
+| **Importieren** | Inhaltsverzeichnis → *Importieren* (auch mehrere Dateien) | Gültige Kapitel werden **hinten angehängt** und fortlaufend nummeriert (derzeit ab 12). Die Kapitelnummer in der Datei wird ignoriert. |
 | **Exportieren (Auswahl)** | Inhaltsverzeichnis → *Exportieren* → Kapitel ankreuzen → *Exportieren* | Eine JSON-Datei mit allen gewählten Kapiteln. Die Kapitel **behalten ihre Nummer**. |
 | **Einzelnes Kapitel exportieren** | Kapitelseite → Download-Symbol | JSON-Datei mit diesem Kapitel, z. B. `fibel-kapitel-11_kumite-partnerformen.json` |
 | **Eigenes Kapitel löschen** | Inhaltsverzeichnis → Papierkorb-Symbol (nur bei Kapiteln mit „eigenes“) | Nachfolgende eigene Kapitel rücken in der Nummerierung auf. |
 
 - Importierte Kapitel werden **in der App auf dem Gerät** gespeichert (wie die Trainingspläne). Auf ein anderes Gerät kommen sie per Export → Import.
-- Die Kapitel 1–10 (mitgeliefert) können exportiert, aber nicht gelöscht werden.
+- Die mitgelieferten Kapitel (aus `fibel.json`, derzeit 1–11) können exportiert, aber nicht gelöscht werden.
 - Das **Kata-Kapitel** wird aus den Kata-Daten der App erzeugt. Es lässt sich exportieren (inkl. der Fibel-Texte je Kata), wird beim Import aber übersprungen.
 - Kapitel mit Fehlern werden **nicht halb** übernommen – die rote Meldung nennt die Stelle (z. B. `kumite.json, Kapitel 1 → Eintrag 3`).
 - Bereits vergebene Eintrags-IDs werden automatisch angepasst (gelber Hinweis). Die Suche findet neue Einträge sofort.
@@ -21,9 +21,10 @@ und auf jeder Kapitelseite (Download-Symbol oben rechts).
 ## Alternative: Kapitel fest in die App aufnehmen
 
 Statt per Import auf jedem Gerät kann ein Kapitel auch direkt in `public/data/fibel.json` (Liste `chapters`) eingefügt
-und gepusht werden – dann ist es auf **allen Geräten** automatisch vorhanden, wie die Kapitel 1–10.
+und gepusht werden – dann ist es auf **allen Geräten** automatisch vorhanden, wie die übrigen mitgelieferten Kapitel.
 
-- Das Kapitel-Objekt hat dasselbe Format wie beim Import (siehe unten) und wird **hinter** dem letzten Kapitel eingefügt.
+- Das Kapitel-Objekt hat dasselbe Format wie beim Import (siehe unten). Die Reihenfolge in der Liste bestimmt die Reihenfolge in der App;
+  das Kata-Kapitel (`"kata": true`) darf an beliebiger Stelle stehen – Verweise darauf (z. B. „📖 In der Fibel“ im Kata-Trainer) finden es automatisch.
 - Fehlende Angaben ergänzt die App beim Laden: Kapitel-ID (`kapitel-<nr>`), fortlaufende Nummer, Eintrags-IDs aus
   dem Titel (Sprungmarken), Standardfelder und Suchtext. Vorhandene IDs bleiben unverändert.
 - Wer Sprungziele dauerhaft stabil halten will (z. B. bei späteren Titeländerungen), gibt `id` beim Kapitel und bei den Einträgen selbst an.

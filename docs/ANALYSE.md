@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.1 (Angular 18)
+Stand: 02.12.2026 · Projekt `karate-do-trainer` v2.5.2 (Angular 18)
 
 ## Ausgangslage
 
@@ -133,6 +133,13 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
   vergeben, beim Laden von `fibel.json` bisher nicht → alle Sprungmarken zeigten auf dasselbe Ziel („undefined“).
 - Behoben: `normalizeFibelData` vervollständigt `fibel.json` beim Laden (Kapitel-ID/-Nummer, eindeutige Eintrags-IDs
   aus dem Titel, Standardfelder, Suchtext); vorhandene IDs bleiben, Kata-Sprungziele sind reserviert. 3 neue Tests.
+
+## v2.5.2 – Fibel-Reihenfolge und Trainingsplan-Ansicht
+
+- `fibel.json` vom Nutzer übernommen: Kapitel 10 „Hüfte, Hüfte, Hüfte“, Kata-Kapitel jetzt Kapitel 11 (`kapitel-11`).
+- Verweise auf das Kata-Kapitel (Kata-Trainer → „📖 In der Fibel“) nutzen jetzt `#/fibel/kata` und finden das Kapitel mit
+  `"kata": true` unabhängig von Nummer und Position (vorher fest `kapitel-10`).
+- Trainingsplan-Ansicht: Button „Anwendung“ steht immer unten rechts in der Technik-Karte.
 
 ## Offene Punkte / nächste Schritte
 

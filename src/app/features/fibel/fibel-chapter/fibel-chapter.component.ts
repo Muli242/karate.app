@@ -48,7 +48,7 @@ export class FibelChapterComponent implements OnInit {
   private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
 
   protected readonly chapter = computed(() => this.fibel.chapter(this.chapterId()));
-  protected readonly index = computed(() => this.fibel.chapters().findIndex((c) => c.id === this.chapterId()));
+  protected readonly index = computed(() => this.fibel.chapters().findIndex((c) => c.id === this.chapter()?.id));
   protected readonly prev = computed(() => this.fibel.chapters()[this.index() - 1]);
   protected readonly next = computed(() => this.fibel.chapters()[this.index() + 1]);
   protected readonly monthKataId = this.trainer.monthKataId;

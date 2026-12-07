@@ -6,6 +6,7 @@ import {
   FibelData,
   FibelExportFile,
   FibelSearchHit,
+  FIBEL_KATA_CHAPTER,
   KATA_OVERVIEW_ID,
   StoredFibelChapter,
   kataEntryId,
@@ -84,7 +85,9 @@ export class FibelService {
     return this.loading;
   }
 
+  /** Kapitel per ID; 'kata' liefert das Kata-Kapitel, egal an welcher Stelle es steht */
   chapter(id: string | null | undefined): FibelChapter | undefined {
+    if (id === FIBEL_KATA_CHAPTER) return this.chapters().find((c) => c.kata);
     return this.chapters().find((c) => c.id === id);
   }
 
