@@ -1,7 +1,7 @@
 {
   "name": "karate-do-trainer",
-  "version": "2.5.3",
-  "description": "Karate-Do Trainer – Shotokan-Kata-Trainer als Angular-PWA",
+  "version": "3.0.0",
+  "description": "Karate-Do Trainer – Shotokan-Kata-Trainer (Angular, PWA und Android-APK)",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -9,7 +9,9 @@
     "build": "ng build",
     "build:pages": "ng build --base-href ./",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "android:prepare": "python scripts/prepare-android.py",
+    "android:sync": "ng build && npx cap sync android"
   },
   "dependencies": {
     "@angular/animations": "^18.2.0",
@@ -21,6 +23,11 @@
     "@angular/platform-browser-dynamic": "^18.2.0",
     "@angular/router": "^18.2.0",
     "@angular/service-worker": "^18.2.0",
+    "@capacitor-community/file-opener": "^6.0.0",
+    "@capacitor/app-launcher": "^6.0.3",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.2",
     "@fontsource/inter": "^5.0.20",
     "@fontsource/noto-serif-jp": "^5.0.22",
     "rxjs": "~7.8.0",
@@ -31,6 +38,8 @@
     "@angular-devkit/build-angular": "^18.2.0",
     "@angular/cli": "^18.2.0",
     "@angular/compiler-cli": "^18.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.2.0",
     "karma": "~6.4.0",

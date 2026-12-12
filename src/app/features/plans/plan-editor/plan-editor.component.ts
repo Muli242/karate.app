@@ -243,7 +243,7 @@ export class PlanEditorComponent implements OnInit {
   protected download(): void {
     if (this.errors().length) return;
     const plan = stateToPlan(this.state());
-    downloadJson(`${safeFileName(plan.meta.planId || 'trainingsdaten')}.json`, exportPlan(plan));
+    void downloadJson(`${safeFileName(plan.meta.planId || 'trainingsdaten')}.json`, exportPlan(plan));
   }
 
   protected discard(): void {

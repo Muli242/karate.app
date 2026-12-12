@@ -1,7 +1,8 @@
 # Karate-Do Trainer auf GitHub Pages veröffentlichen
 
 Der Veröffentlichungs-Ablauf ist im Projekt bereits enthalten (`.github/workflows/deploy.yml`).
-Er baut die App bei jedem Push auf den Branch `main` und stellt sie auf GitHub Pages bereit.
+Er baut die Web-Version (PWA) und stellt sie auf GitHub Pages bereit – seit v3.0 nur noch von Hand gestartet,
+denn ein Push auf `main` baut automatisch die Android-APK.
 
 ---
 
@@ -10,7 +11,7 @@ Er baut die App bei jedem Push auf den Branch `main` und stellt sie auf GitHub P
 Diese beiden Dateien müssen mit hochgeladen sein:
 
 - **`.github/workflows/deploy.yml`** – der Ordner `.github` beginnt mit einem Punkt und ist im Windows-Explorer oft unsichtbar.
-- **`package-lock.json`** – entsteht beim lokalen `npm install`. Ohne sie bricht der Build bei `npm ci` ab. Falls sie fehlt:
+- **`package-lock.json`** – entsteht beim lokalen `npm install`. Seit v3.0 installiert der Ablauf mit `npm install`, die Datei ist also nicht mehr zwingend; mit committen schadet nicht:
 
   ```bash
   npm install
@@ -43,10 +44,11 @@ Im Repository **Settings → Pages → Build and deployment → Source** auf **G
 
 ## 4. Veröffentlichung starten
 
-- Automatisch bei jedem `git push` auf `main`.
-- Von Hand: Reiter **Actions** → links **Deploy to GitHub Pages** → **Run workflow**.
+- Seit v3.0 (APK) **nur noch von Hand:** Reiter **Actions** → links **Deploy to GitHub Pages** → **Run workflow**.
+  Ein Push baut automatisch die APK (siehe *Android-APK bauen und installieren*).
+- Soll Pages wieder bei jedem Push laufen: in `.github/workflows/deploy.yml` unter `on:` die Zeilen `push:` und `branches: [main]` ergänzen.
 
-Heißt der Branch `master` statt `main`, in `.github/workflows/deploy.yml` die Zeile `branches: [main]` anpassen.
+Heißt der Branch `master` statt `main`, in `.github/workflows/android-apk.yml` die Zeile `branches: [main]` anpassen.
 
 ## 5. Ergebnis prüfen
 
@@ -65,7 +67,7 @@ Die App erscheint als „Karate-Do“ mit dem Tiger-Icon und funktioniert danach
 
 ## 7. Updates
 
-Änderungen einfach pushen. Nach dem grünen Durchlauf zeigt die installierte App
+Änderungen pushen und den Ablauf von Hand starten (Schritt 4). Nach dem grünen Durchlauf zeigt die installierte PWA
 „Neue Version verfügbar“ – mit **Aktualisieren** wird sie übernommen.
 
 ## Häufige Fehler
@@ -73,7 +75,7 @@ Die App erscheint als „Karate-Do“ mit dem Tiger-Icon und funktioniert danach
 | Meldung / Verhalten | Ursache und Lösung |
 |---|---|
 | `configure-pages`: „Not Found“ | Pages-Quelle nicht auf **GitHub Actions** gestellt (Schritt 3) oder Repository privat (Schritt 2) |
-| `npm ci` schlägt fehl | `package-lock.json` fehlt (Schritt 1) |
+| `npm ci` schlägt fehl | alter Ablauf – seit v3.0 steht in `deploy.yml` `npm install` (neue Datei pushen) |
 | Workflow startet nicht | `.github` nicht hochgeladen oder Branch heißt nicht `main` |
 | Seite lädt, aber leer/404 bei Dateien | Seite über die richtige Adresse mit `/<repository-name>/` am Ende öffnen |
 | Handy zeigt alte Version | App einmal schließen und neu öffnen, dann „Aktualisieren“ antippen |

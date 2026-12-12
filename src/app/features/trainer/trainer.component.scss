@@ -35,7 +35,8 @@
   min-height: 0;
   padding: 1rem 0;
   perspective: 1000px;
-  touch-action: pan-y;
+  /* senkrecht scrollen und mit zwei Fingern zoomen bleibt möglich, waagerecht wischt die Karte */
+  touch-action: pan-y pinch-zoom;
 }
 
 .kata-card {

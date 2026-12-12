@@ -109,7 +109,7 @@ export class PlanListComponent implements OnInit {
   }
 
   protected export(p: StoredPlan): void {
-    downloadJson(`${safeFileName(p.plan.meta.planId || p.plan.meta.title)}.json`, exportPlan(p.plan));
+    void downloadJson(`${safeFileName(p.plan.meta.planId || p.plan.meta.title)}.json`, exportPlan(p.plan));
   }
 
   protected remove(p: StoredPlan): void {

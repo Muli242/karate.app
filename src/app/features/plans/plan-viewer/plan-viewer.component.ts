@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { Capacitor } from '@capacitor/core';
 import { RouterLink } from '@angular/router';
 import { PlanBlock } from '../../../core/models/training-plan.model';
 import { PlanStoreService } from '../../../core/services/plan-store.service';
@@ -19,6 +20,8 @@ import { PlanHelpDialogComponent } from '../shared/plan-help-dialog.component';
   host: { class: 'route-host' },
 })
 export class PlanViewerComponent {
+  /** In der APK gibt es keinen Druckdialog (Android-WebView) – dort wird „Drucken“ ausgeblendet */
+  protected readonly native = Capacitor.isNativePlatform();
   protected readonly store = inject(PlanStoreService);
   private readonly title = inject(Title);
 
@@ -62,7 +65,7 @@ export class PlanViewerComponent {
 
   protected export(): void {
     const e = this.entry();
-    if (e) downloadJson(`${safeFileName(e.plan.meta.planId || e.plan.meta.title)}.json`, exportPlan(e.plan));
+    if (e) void downloadJson(`${safeFileName(e.plan.meta.planId || e.plan.meta.title)}.json`, exportPlan(e.plan));
   }
 
   protected print(): void {

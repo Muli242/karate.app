@@ -162,6 +162,7 @@
   text-transform: uppercase;
 }
 
+/* Hinweis auf neue Version (PWA: Service Worker, APK: GitHub-Release) */
 .update-banner {
   display: flex;
   align-items: center;
@@ -187,4 +188,16 @@
 .error-panel {
   margin-top: 2rem;
   text-align: center;
+}
+
+.update-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.update-later {
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
 }

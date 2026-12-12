@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Karate-Do Trainer</title>
   <base href="/">
-  <!-- Zoom bleibt erlaubt (Barrierefreiheit); viewport-fit für Geräte mit Notch -->
+  <!-- Zoom bleibt erlaubt (Pinch-Zoom, auch in der APK); viewport-fit für Geräte mit Notch -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Shotokan-Kata üben: Zufalls-Trainer, Kata des Monats, Videos und Ablauf-PDFs.">
   <meta name="theme-color" content="#0f172a">
@@ -20,8 +20,13 @@
     /* Gespeichertes Design sofort setzen, bevor die App lädt (vermeidet Aufflackern). Schlüssel: kdt.theme */
     (function () {
       try {
+        /* Hintergrund- und Leistenfarbe je Design – muss zu THEMES in theme.service.ts passen */
+        var M = { dark: ['#0f172a', '#0f172a'], forest: ['#0b1a14', '#0b1a14'], training: ['#f8f9fa', '#f8f9fa'], blue: ['#f3f6fb', '#e9f0fb'] };
         var t = JSON.parse(localStorage.getItem('kdt.theme'));
         if (t === 'forest' || t === 'training' || t === 'blue') document.documentElement.setAttribute('data-theme', t);
+        var m = M[t] || M.dark;
+        document.documentElement.style.background = m[0];
+        document.querySelector('meta[name=theme-color]').setAttribute('content', m[1]);
       } catch (e) {}
     })();
   </script>

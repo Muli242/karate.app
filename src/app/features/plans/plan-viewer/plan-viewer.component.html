@@ -31,9 +31,11 @@
       <button type="button" class="tool icon-only" (click)="export()" title="Als JSON-Datei herunterladen" aria-label="Als JSON-Datei herunterladen">
         <app-icon name="download" />
       </button>
-      <button type="button" class="tool icon-only" (click)="print()" title="Drucken" aria-label="Drucken">
-        <app-icon name="print" />
-      </button>
+      @if (!native) {
+        <button type="button" class="tool icon-only" (click)="print()" title="Drucken" aria-label="Drucken">
+          <app-icon name="print" />
+        </button>
+      }
       <button type="button" class="tool icon-only" (click)="help.open()" title="Hilfe" aria-label="Hilfe und Legende">
         <app-icon name="help" />
       </button>

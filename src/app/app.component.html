@@ -38,6 +38,16 @@
     </div>
   }
 
+  @if (apk.banner(); as u) {
+    <div class="update-banner" role="status">
+      <span>Neue Version {{ u.version }} verfügbar.</span>
+      <span class="update-actions">
+        <button type="button" class="btn btn-primary btn-sm" (click)="apk.download()">Herunterladen</button>
+        <button type="button" class="icon-btn update-later" (click)="apk.later()" aria-label="Später" title="Später">✕</button>
+      </span>
+    </div>
+  }
+
   <main class="app-main">
     @if (data.error(); as error) {
       <section class="panel error-panel" role="alert">

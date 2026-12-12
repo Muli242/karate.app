@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { applySystemBars } from '../native/system-bars';
 import { StorageService } from './storage.service';
 
 export type ThemeId = 'dark' | 'forest' | 'training' | 'blue';
@@ -73,5 +74,8 @@ export class ThemeService {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.themeColor);
     const dark = theme.id === 'dark' || theme.id === 'forest';
     document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'light');
+    document.documentElement.style.background = theme.swatch[0];
+    // APK: Status- und Navigationsleiste in App-Farbe, Symbole hell bzw. dunkel passend zum Design
+    applySystemBars(theme.themeColor, !dark);
   }
 }

@@ -1,6 +1,6 @@
 # Karate-Do Trainer
 
-Shotokan-Kata-Trainer als installierbare Web-App (PWA) – Angular 18, Standalone Components, Signals.
+Shotokan-Kata-Trainer als Android-App (APK, Capacitor) und Web-App (PWA) – Angular 18, Standalone Components, Signals.
 Hervorgegangen aus der „Karate Kata App“ (Vanilla-JS, v1.1.0).
 
 ## Funktionen
@@ -19,7 +19,7 @@ Hervorgegangen aus der „Karate Kata App“ (Vanilla-JS, v1.1.0).
   PDF, „Im Trainer üben“); im Trainer führt „📖 In der Fibel“ zum passenden Eintrag. Bilder optional in `public/img/fibel/`.
   Kapitel lassen sich als JSON importieren (werden angehängt und weiternummeriert) und einzeln oder als Auswahl
   exportieren – siehe `docs/FIBEL_IMPORT_EXPORT.md`.
-- **Designs**: Dojo Dunkel, Trainingsplan (Light Green) und Hell & Blau – umschaltbar im Menü und in den Einstellungen
+- **Designs**: Dojo Dunkel, Wald Dunkel, Trainingsplan (Light Green) und Hell & Blau – umschaltbar im Menü und in den Einstellungen
   (siehe `docs/DESIGNS.md`).
 - **Einstellungen**: Design, Katas für den Zufallsgenerator auswählen (Übernahme erst mit „Speichern“).
 - **Offline-fähig**: Angular Service Worker; Daten, Icons und Schriften werden vorab geladen, PDFs beim ersten Öffnen.
@@ -36,6 +36,18 @@ npm run build      # Produktions-Build nach dist/karate-do-trainer/browser
 
 Der Service Worker ist nur im Produktions-Build aktiv. Zum Testen der Offline-Funktion lokal:
 `npm run build && npx http-server dist/karate-do-trainer/browser -p 8080`.
+
+## Android-APK (Capacitor)
+
+Dieselbe App läuft als APK (wie Fitness Trainer und Raumklima-App): Pinch-Zoom, Status-/Navigationsleiste in
+Design-Farbe, Update-Suche über GitHub-Releases, Export über das Teilen-Menü, PDFs in der PDF-App des Handys.
+
+- **Auf GitHub:** Actions → „Android APK bauen“ → Run workflow. Die APK liegt danach unter *Releases*
+  (`karate-do-trainer.apk`). Version zählt automatisch hoch: `3.<Lauf-Nummer>`.
+- **Lokal:** `npm install`, `npm run build`, `npx cap add android`, `python scripts/prepare-android.py`, `npx cap sync android`.
+- `android/` wird bei jedem Build neu erzeugt (nicht eingecheckt). Anpassungen gehören in `scripts/prepare-android.py`.
+
+Ausführlich: `docs/ANDROID_APK.md`.
 
 ## Veröffentlichung (GitHub Pages)
 
@@ -62,7 +74,8 @@ src/app/
     models/              Kata-Modell, Embusen-Formen
     services/            Daten laden, Einstellungen (localStorage), Trainer-Zustand, Updates
     utils/               Zufalls-Pool, Formatierung, Monats-Schlüssel (+ Tests)
-    version.ts           Zentrale Versionsnummer
+    native/              APK: Statusleiste, Update-Suche, Links/PDFs öffnen
+    version.ts           Versionsnummer (beim APK-Build automatisch gesetzt)
   shared/embusen-icon/   Embusen als SVG-Komponente
   features/              trainer, month, settings, about, plans (lazy geladen)
     plans/plan-list      Übersicht, Import/Export
@@ -88,4 +101,5 @@ tools/fibel_convert.py   Einmalige Umwandlung karate_fibel.html → fibel.json (
 
 ## Version
 
-Die Versionsnummer steht in `src/app/core/version.ts` und `package.json` – beide bei einem Release erhöhen.
+Die Versionsnummer steht in `src/app/core/version.ts`. Beim APK-Build setzt der Workflow sie automatisch auf
+`3.<Lauf-Nummer>` (dazu Build-Nummer und Repository für die Update-Suche) – nicht von Hand hochzählen.

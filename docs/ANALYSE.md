@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 07.12.2026 · Projekt `karate-do-trainer` v2.5.3 (Angular 18)
+Stand: 12.12.2026 · Projekt `karate-do-trainer` v3.0 (Angular 18, PWA + Android-APK)
 
 ## Ausgangslage
 
@@ -146,10 +146,28 @@ Wankan 24 statt 16, Bassai Sho 27 statt 28). Übernommen wurden die App-Werte; b
 - Nummer und Name stehen als Kopfzeile auf einer Linie (vertikal mittig ausgerichtet), auch bei zweizeiligen Namen.
 - Beschreibung, Hinweis (blau), „Anwendung“ und Erklärungen laufen darunter linksbündig über die volle Kartenbreite – mehr Platz auf dem Handy.
 
+## v3.0 – Android-APK (Capacitor) wie im Fitness Trainer
+
+Umbau nach dem Vorbild des Fitness Trainers (Repo `Muli242/fitness.trainer`): dieselbe App zusätzlich als APK.
+Anleitung: `docs/ANDROID_APK.md`.
+
+- **Build und Deployment:** `capacitor.config.ts` (App-ID `de.muli242.karatedotrainer`), Workflow `android-apk.yml`
+  (APK als Release `v3.<Lauf-Nr.>`), `scripts/prepare-android.py` erzeugt die Android-Anpassungen bei jedem Build,
+  feste Debug-Signatur `scripts/debug.keystore`. `deploy.yml` (Pages) nutzt jetzt `npm install` statt `npm ci`.
+- **Versionsnummer** zählt automatisch: Workflow setzt `APP_VERSION`, `APP_BUILD` und `APP_REPO` in `version.ts`.
+- **Update-Suche** (`core/native/apk-update.service.ts`): beim Start und unter „Über die App“, Hinweisleiste mit
+  Herunterladen/Später. In der APK ist der Service Worker aus.
+- **Zoom:** Pinch-Zoom in der WebView (MainActivity), Kata-Karte `touch-action: pan-y pinch-zoom`, zweiter Finger
+  bricht das Wischen ab.
+- **Statusleiste:** Plugin „ThemeBars“ färbt Status- und Navigationsleiste je Design, Symbole hell/dunkel passend;
+  Start-Skript setzt Hintergrund und Leistenfarbe sofort (kein weißes Aufblitzen).
+- **Export** (Pläne, Fibel-Kapitel) über das Teilen-Menü; **PDFs** öffnen in der PDF-App des Handys
+  (`@capacitor-community/file-opener`), externe Links in YouTube-App/Browser; **Drucken** in der APK ausgeblendet.
+
 ## Offene Punkte / nächste Schritte
 
-1. Projekt lokal bauen (`npm install`, `npm start`) und auf dem Handy testen
-2. Repository anlegen, Pages-Quelle auf „GitHub Actions“ stellen
+1. Neue Dateien pushen, Workflow „Android APK bauen“ starten, APK installieren, Daten aus der PWA umziehen
+2. Neue `package-lock.json` nach dem nächsten lokalen `npm install` committen
 3. Plan-Datei `kihon_bunkai_7_9_12.json` importieren (oder als mitgelieferten Plan in `public/data/plans/` aufnehmen)
 4. Bilder der Fibel nach `public/img/fibel/` kopieren; neue Fibel-Kapitel per Import ergänzen
 5. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen

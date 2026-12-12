@@ -9,7 +9,7 @@
     </select>
   </div>
 
-  <div class="card-area" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+  <div class="card-area" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)" (touchcancel)="onTouchEnd($event)">
     @let k = kata();
     <div class="kata-card {{ anim() }}" [class.flipped]="flipped()" tabindex="0"
       [attr.aria-label]="k ? (flipped() ? 'Details zu ' + k.name + ', antippen zum Zurückdrehen' : k.name + ', antippen für Details') : null"

@@ -119,7 +119,7 @@ export class FibelService {
   /** Gewählte Kapitel als JSON-Datei herunterladen */
   download(ids: Iterable<string>): void {
     const file = this.buildExport(ids);
-    if (file.chapters.length) downloadJson(exportFileName(file.chapters), file);
+    if (file.chapters.length) void downloadJson(exportFileName(file.chapters), file);
   }
 
   /** Eigenes Kapitel löschen – nachfolgende eigene Kapitel rücken in der Nummerierung auf */

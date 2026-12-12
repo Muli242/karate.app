@@ -1,3 +1,7 @@
+import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+
 /** Datei als UTF-8-Text lesen */
 export function readTextFile(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -8,9 +12,23 @@ export function readTextFile(file: File): Promise<string> {
   });
 }
 
-/** Objekt als formatierte JSON-Datei herunterladen */
-export function downloadJson(fileName: string, data: unknown): void {
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+/**
+ * Objekt als formatierte JSON-Datei bereitstellen:
+ * im Browser als Download, in der APK über das Teilen-Menü (Speichern in Dateien/Drive, Senden …).
+ */
+export async function downloadJson(fileName: string, data: unknown): Promise<void> {
+  const text = JSON.stringify(data, null, 2) + '\n';
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const f = await Filesystem.writeFile({ path: fileName, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+      await Share.share({ title: fileName, url: f.uri, dialogTitle: 'Export speichern oder senden' });
+    } catch (e) {
+      // Abbrechen im Teilen-Menü ist kein Fehler
+      if (!/cancel/i.test(String(e))) alert('Export fehlgeschlagen: ' + (e as Error).message);
+    }
+    return;
+  }
+  const blob = new Blob([text], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

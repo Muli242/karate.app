@@ -2,6 +2,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { APP_INITIALIZER, ApplicationConfig, inject, isDevMode, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withHashLocation, withInMemoryScrolling } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { Capacitor } from '@capacitor/core';
 import { routes } from './app.routes';
 import { KataDataService } from './core/services/kata-data.service';
 import { StorageService } from './core/services/storage.service';
@@ -18,7 +19,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch()),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      // In der APK ist die App fest eingebaut – ein Service Worker wäre dort überflüssig und würde Updates verzögern
+      enabled: !isDevMode() && !Capacitor.isNativePlatform(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
     {

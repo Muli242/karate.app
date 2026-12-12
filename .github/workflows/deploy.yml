@@ -1,8 +1,9 @@
+# Veröffentlicht die Web-Version (PWA) auf GitHub Pages.
+# Seit der APK nur noch von Hand: Actions → „Deploy to GitHub Pages“ → Run workflow.
+# Wieder automatisch bei jedem Push: unter "on:" die Zeilen  push:  und  branches: [main]  ergänzen.
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,10 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm ci
+      - name: Abhängigkeiten installieren
+        run: npm install --no-audit --no-fund   # kein "npm ci": die package-lock.json passt sonst nicht zu neuen Abhängigkeiten
       - name: Build (Base-Href = Repository-Name)
-        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

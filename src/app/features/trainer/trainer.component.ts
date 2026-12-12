@@ -52,6 +52,8 @@ export class TrainerComponent implements OnInit {
   private busy = false;
   private timers: ReturnType<typeof setTimeout>[] = [];
   private touchStart: { x: number; y: number } | null = null;
+  /** läuft gerade eine Zoom-Geste mit zwei Fingern? */
+  private pinching = false;
 
   constructor() {
     this.destroyRef.onDestroy(() => this.timers.forEach(clearTimeout));
@@ -92,11 +94,22 @@ export class TrainerComponent implements OnInit {
   }
 
   protected onTouchStart(e: TouchEvent): void {
+    // Zweiter Finger = Zoom-Geste: Wischen abbrechen, bis alle Finger wieder oben sind
+    if (e.touches.length > 1) {
+      this.touchStart = null;
+      this.pinching = true;
+      return;
+    }
     const t = e.changedTouches[0];
     this.touchStart = t ? { x: t.clientX, y: t.clientY } : null;
   }
 
   protected onTouchEnd(e: TouchEvent): void {
+    if (this.pinching) {
+      if (e.touches.length === 0) this.pinching = false;
+      this.touchStart = null;
+      return;
+    }
     const t = e.changedTouches[0];
     const start = this.touchStart;
     this.touchStart = null;
