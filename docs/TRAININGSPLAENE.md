@@ -12,7 +12,8 @@ Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
 - **Ansicht:** Kopf mit Titel, Untertitel, Datum und Gesamtdauer. Bausteine auf-/zuklappbar (Zustand je Plan, nicht in
   der Datei). Leiste: alle auf, alle zu, Bearbeiten, Export (JSON), **Drucken / als PDF speichern**.
 - **PDF:** Im Browser über den Druckdialog. In der APK öffnet sich der Android-Druckdienst – dort als Drucker
-  **„Als PDF speichern“** wählen. Gedruckt wird immer alles aufgeklappt, schwarz auf weiß.
+  **„Als PDF speichern“** wählen. Gedruckt wird immer alles aufgeklappt – auf hellem Papier in den Farben des gewählten
+  Designs (Akzentfarbe für Titel, Nummern, Dauer, Tags, Randlinien und Aufzählungszeichen; getönte Kopfzeilen).
 - **Editor:** getrennt von der Ansicht (keine Live-Vorschau). Jede Änderung wird sofort als Entwurf gesichert; beim
   nächsten Öffnen wird ein nicht gespeicherter Entwurf angeboten (Wiederherstellen / Verwerfen). Löschen und Abbrechen
   fragen nach. Bausteine per Ziehgriff oder Menü ⋮ verschieben, duplizieren, löschen; im Editor einzeln auf-/zuklappbar.

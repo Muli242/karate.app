@@ -9,8 +9,8 @@ import { parseRichText } from '../../core/utils/rich-text.utils';
   imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ng-template #inl let-list>
-      @for (s of list; track $index) {
+    <ng-template #inl let-parts>
+      @for (s of parts; track $index) {
         @if (s.bold) {
           <strong>{{ s.text }}</strong>
         } @else {
@@ -18,13 +18,14 @@ import { parseRichText } from '../../core/utils/rich-text.utils';
         }
       }
     </ng-template>
-    <ng-template #items let-items>
+    <!-- Vorlage und Variable bewusst verschieden benannt: sonst zeigt die Unterpunkt-Vorlage auf die Liste statt auf sich selbst -->
+    <ng-template #listTpl let-list>
       <ul>
-        @for (it of items; track $index) {
+        @for (it of list; track $index) {
           <li>
             <ng-container *ngTemplateOutlet="inl; context: { $implicit: it.inlines }" />
             @if (it.children.length) {
-              <ng-container *ngTemplateOutlet="items; context: { $implicit: it.children }" />
+              <ng-container *ngTemplateOutlet="listTpl; context: { $implicit: it.children }" />
             }
           </li>
         }
@@ -34,7 +35,7 @@ import { parseRichText } from '../../core/utils/rich-text.utils';
       @if (b.kind === 'p') {
         <p><ng-container *ngTemplateOutlet="inl; context: { $implicit: b.inlines }" /></p>
       } @else {
-        <ng-container *ngTemplateOutlet="items; context: { $implicit: b.items }" />
+        <ng-container *ngTemplateOutlet="listTpl; context: { $implicit: b.items }" />
       }
     }
   `,

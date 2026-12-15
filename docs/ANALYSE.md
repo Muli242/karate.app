@@ -219,6 +219,9 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **PDF in der APK:** neues Plugin „WebPrint“ (Android-Druckdienst, „Als PDF speichern“) – gilt für Trainingspläne und
   jetzt auch wieder für „Formen & Anwendung“.
 - **Zurück-Taste:** Trainingsplan bearbeiten → Ansicht → Übersicht → Start.
+- **Korrektur (15.12.2026, 4):** In Listen mit Unterpunkten brach die Textdarstellung nach dem ersten Punkt ab (Vorlage und
+  Variable hießen gleich) – betraf Ansicht und PDF. PDF jetzt in den Farben des gewählten Designs statt schwarz-weiß
+  (helles Papier, `--accent-strong` für Titel, Nummern, Dauer, Tags, Linien; Hintergründe werden mitgedruckt).
 
 ## Offene Punkte / nächste Schritte
 
