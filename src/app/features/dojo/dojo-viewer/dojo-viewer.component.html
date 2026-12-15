@@ -65,6 +65,12 @@
                   <app-rich-text [text]="l.description" />
                 </div>
               }
+              @for (x of b.instructions ?? []; track $index) {
+                <div class="instr">
+                  <div class="instr-head"><span class="instr-icon" aria-hidden="true">📣</span>{{ x.title || 'Anweisung' }}</div>
+                  <app-rich-text [text]="x.content" />
+                </div>
+              }
               <ng-container *ngTemplateOutlet="links; context: { $implicit: b.links }" />
             </div>
           </section>

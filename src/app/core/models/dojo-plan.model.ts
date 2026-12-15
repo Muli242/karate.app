@@ -35,6 +35,13 @@ export interface DojoLevel {
   tag?: string;
 }
 
+/** Anweisungsbox innerhalb eines Abschnitts – Ansage an die Gruppe bzw. Aufgabe, z. B. „Partnerwechsel nach jeder Runde“ */
+export interface DojoInstruction {
+  /** Überschrift der Box; leer = „Anweisung“ */
+  title?: string;
+  content: string;
+}
+
 interface BlockBase {
   id: string;
   title: string;
@@ -49,6 +56,7 @@ export interface DojoSection extends BlockBase {
   /** optionaler Anzeigetext statt „15 Min.“, z. B. „3 × 3 Min.“ */
   durationText?: string;
   levels?: DojoLevel[];
+  instructions?: DojoInstruction[];
 }
 
 export interface DojoInfobox extends BlockBase {

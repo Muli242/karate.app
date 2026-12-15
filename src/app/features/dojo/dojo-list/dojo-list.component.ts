@@ -78,7 +78,7 @@ export class DojoListComponent {
     const css = getComputedStyle(document.documentElement);
     const v = (name: string, fb: string) => css.getPropertyValue(name).trim() || fb;
     const html = buildDojoHtml(p.plan, {
-      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7') },
+      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7'), warn: v('--warn', '#e0a100') },
     });
     void downloadText(`${safeFileName(p.plan.title, 'trainingsplan')}${p.plan.date ? '-' + p.plan.date : ''}.html`, html, 'text/html');
   }

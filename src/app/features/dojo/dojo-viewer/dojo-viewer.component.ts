@@ -117,7 +117,7 @@ export class DojoViewerComponent implements OnInit {
     const css = getComputedStyle(document.documentElement);
     const v = (name: string, fb: string) => css.getPropertyValue(name).trim() || fb;
     const html = buildDojoHtml(e.plan, {
-      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7') },
+      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7'), warn: v('--warn', '#e0a100') },
       linkLabel: (kind, ref, label) => this.linkLabel({ kind: kind as DojoLink['kind'], ref, label }),
     });
     const date = e.plan.date ? `-${e.plan.date}` : '';

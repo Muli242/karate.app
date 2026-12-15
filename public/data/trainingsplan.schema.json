@@ -28,6 +28,14 @@
         "label": { "type": "string" }
       }
     },
+    "instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "description": "Überschrift der Box; leer = „Anweisung“" },
+        "content": { "$ref": "#/$defs/text" }
+      }
+    },
     "level": {
       "type": "object",
       "additionalProperties": false,
@@ -49,6 +57,7 @@
         "minutes": { "type": "number", "minimum": 0, "description": "nur section: Dauer in Minuten (Grundlage der Gesamtdauer)" },
         "durationText": { "type": "string", "description": "nur section: Anzeigetext, z. B. „3 × 3 Min.“" },
         "levels": { "type": "array", "items": { "$ref": "#/$defs/level" }, "description": "nur section" },
+        "instructions": { "type": "array", "items": { "$ref": "#/$defs/instruction" }, "description": "nur section: Anweisungsboxen" },
         "tag": { "type": "string", "description": "nur highlight" }
       }
     }

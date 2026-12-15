@@ -28,12 +28,15 @@ Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
 
 | Typ | Felder | Darstellung |
 |---|---|---|
-| `section` Abschnitt | Titel, Minuten, Anzeigetext (optional), Inhalt, Level-Blöcke (Titel, Tag, Beschreibung), Verweise | Karte mit Nummer und Dauer-Abzeichen |
+| `section` Abschnitt | Titel, Minuten, Anzeigetext (optional), Inhalt, Level-Blöcke (Titel, Tag, Beschreibung), Anweisungsboxen (Überschrift, Text), Verweise | Karte mit Nummer und Dauer-Abzeichen; Anweisungsbox gelb-orange mit 📣 |
 | `infobox` Infobox | Titel, Inhalt, Verweise | getönte Box (z. B. Legende) |
 | `highlight` Fokus-Block | Titel, Tag, Inhalt, Verweise | Randlinie links |
 | `note` Text / Trenner | Überschrift (leer = nur Linie), Text | Zwischenüberschrift mit Linie |
 
-**Textformat** (Inhalt und Level-Beschreibung): `**fett**`, Listen mit `- `, Unterpunkte mit `  - ` (zwei Leerzeichen),
+**Anweisungsbox** (nur Abschnitt, beliebig viele): Ansage an die Gruppe, z. B. Ablauf, Paarbildung, Partnerwechsel.
+Überschrift optional (leer = „ANWEISUNG“). Reihenfolge im Abschnitt: Inhalt → Level-Blöcke → Anweisungsboxen → Verweise.
+
+**Textformat** (Inhalt, Level-Beschreibung und Anweisungsbox): `**fett**`, Listen mit `- `, Unterpunkte mit `  - ` (zwei Leerzeichen),
 Leerzeile = neuer Absatz. Die Knöpfe „• Liste“ und „↳ Unterpunkt“ setzen das Zeichen immer an den Zeilenanfang.
 
 **Verweise:** Fibel-Kapitel, Kata (öffnet den Kata-Trainer) oder Plan aus „Formen & Anwendung“ – Auswahl aus Listen.
@@ -60,6 +63,7 @@ Schema: `public/data/trainingsplan.schema.json`
         { "title": "Anfänger", "tag": "9.–7. Kyu", "description": "**Gohon Kumite** Jodan/Chudan" },
         { "title": "Fortgeschrittene", "tag": "ab 6. Kyu", "description": "Kihon Ippon Kumite" }
       ],
+      "instructions": [{ "title": "Ablauf", "content": "- nach jeder Runde **Partnerwechsel**" }],
       "links": [{ "kind": "fibel", "ref": "kapitel-10" }, { "kind": "kata", "ref": "heian-shodan" }] },
     { "id": "info-leg", "type": "infobox", "title": "Legende", "content": "**EX** = Exercise-Block" },
     { "id": "hl-1", "type": "highlight", "title": "Fokus des Tages", "tag": "Hüfte", "content": "Hüfte vor Arm" },

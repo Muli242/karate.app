@@ -232,6 +232,9 @@ Anleitung: `docs/ANDROID_APK.md`.
   (`core/utils/dojo-html.utils.ts`, eine Datei, Design-Farben eingebettet, alles maskiert, für Handy und A4-Druck).
   Export über Leiste der Ansicht und Menü ⋮ der Übersicht, in der APK über das Teilen-Menü. 1 neuer Test.
 - **Weißes Blatt (15.12.2026, 8):** Getönter Seitenrand und Rahmen der Inhaltskarte entfernt – Druck/PDF aus der App und HTML-Export sind jetzt weiß mit 10 mm Rand.
+- **Anweisungsbox (15.12.2026, 9):** Abschnitte haben neben Level-Blöcken und Verweisen jetzt beliebig viele
+  Anweisungsboxen (`instructions: [{ title?, content }]`, Textformat wie Inhalt; leere Überschrift = „Anweisung“).
+  Darstellung in Warnfarbe (`--warn`) mit 📣, in Ansicht, Druck/PDF und HTML-Export; Schema ergänzt. 1 neuer Test.
 
 ## Offene Punkte / nächste Schritte
 

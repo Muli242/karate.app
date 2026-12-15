@@ -138,6 +138,33 @@
                   }
                   <button type="button" class="btn btn-ghost btn-sm" (click)="addLevel(b.id)">＋ Level-Block</button>
                 </div>
+
+                <div class="levels instrs">
+                  <h4>Anweisungsboxen <span class="muted">(Ansage an die Gruppe, z. B. Ablauf oder Partnerwechsel)</span></h4>
+                  @for (x of b.instructions ?? []; track $index; let k = $index; let last = $last) {
+                    <div class="level instr">
+                      <label class="field">
+                        <span>Überschrift <span class="muted">(leer = „Anweisung“)</span></span>
+                        <input type="text" [value]="x.title ?? ''" (input)="setInstr(b.id, k, 'title', $event)" placeholder="Anweisung">
+                      </label>
+                      <div class="field">
+                        <span>Text</span>
+                        <div class="fmt">
+                          <button type="button" (click)="fmtInstr(ita, 'bold', b.id, k)"><b>B</b></button>
+                          <button type="button" (click)="fmtInstr(ita, 'list', b.id, k)">• Liste</button>
+                          <button type="button" (click)="fmtInstr(ita, 'sub', b.id, k)">↳ Unterpunkt</button>
+                        </div>
+                        <textarea #ita rows="3" [value]="x.content" (input)="setInstr(b.id, k, 'content', $event)"></textarea>
+                      </div>
+                      <div class="mini-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="k === 0" (click)="moveInstr(b.id, k, -1)" aria-label="Anweisung nach oben">↑</button>
+                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="last" (click)="moveInstr(b.id, k, 1)" aria-label="Anweisung nach unten">↓</button>
+                        <button type="button" class="btn btn-ghost btn-sm danger" (click)="removeInstr(b.id, k)">Entfernen</button>
+                      </div>
+                    </div>
+                  }
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="addInstr(b.id)">＋ Anweisungsbox</button>
+                </div>
               }
 
               @if (b.type !== 'note') {

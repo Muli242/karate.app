@@ -244,9 +244,43 @@ export class DojoEditorComponent implements OnInit {
     }));
   }
 
+  // ---------- Anweisungsboxen ----------
+
+  protected addInstr(id: string): void {
+    this.patch(id, (b) => (b.type === 'section' ? { ...b, instructions: [...(b.instructions ?? []), { title: '', content: '' }] } : b));
+  }
+
+  protected removeInstr(id: string, i: number): void {
+    this.patch(id, (b) => (b.type === 'section' ? { ...b, instructions: (b.instructions ?? []).filter((_, k) => k !== i) } : b));
+  }
+
+  protected moveInstr(id: string, i: number, d: -1 | 1): void {
+    this.patch(id, (b) => (b.type === 'section' ? { ...b, instructions: moveItem(b.instructions ?? [], i, i + d) } : b));
+  }
+
+  protected setInstr(id: string, i: number, field: 'title' | 'content', e: Event): void {
+    this.setInstrValue(id, i, field, (e.target as HTMLInputElement | HTMLTextAreaElement).value);
+  }
+
+  private setInstrValue(id: string, i: number, field: 'title' | 'content', v: string): void {
+    this.patch(id, (b) =>
+      b.type === 'section' ? { ...b, instructions: (b.instructions ?? []).map((x, k) => (k === i ? { ...x, [field]: v } : x)) } : b,
+    );
+  }
+
+  protected fmtInstr(ta: HTMLTextAreaElement, kind: Fmt, id: string, i: number): void {
+    const { text, from, to } = this.applyFmt(ta, kind);
+    this.setInstrValue(id, i, 'content', text);
+    setTimeout(() => {
+      ta.focus();
+      ta.setSelectionRange(from, to);
+    });
+  }
+
   // ---------- Textformat: **fett**, Liste, Unterpunkt (immer am Zeilenanfang) ----------
 
-  protected fmt(ta: HTMLTextAreaElement, kind: Fmt, id: string, field: 'content' | 'description', level = -1): void {
+  /** Formatierung auf das Textfeld anwenden; liefert neuen Text und Auswahl */
+  private applyFmt(ta: HTMLTextAreaElement, kind: Fmt): { text: string; from: number; to: number } {
     const { value, selectionStart: s, selectionEnd: t } = ta;
     let text: string;
     let from: number;
@@ -259,6 +293,11 @@ export class DojoEditorComponent implements OnInit {
       from = to = r.cursor;
     }
     ta.value = text;
+    return { text, from, to };
+  }
+
+  protected fmt(ta: HTMLTextAreaElement, kind: Fmt, id: string, field: 'content' | 'description', level = -1): void {
+    const { text, from, to } = this.applyFmt(ta, kind);
     if (level >= 0) {
       this.patch(id, (b) => (b.type === 'section' ? { ...b, levels: (b.levels ?? []).map((l, k) => (k === level ? { ...l, description: text } : l)) } : b));
     } else {

@@ -57,3 +57,13 @@ src/app/core/utils/dojo-html.utils.ts
 src/app/features/dojo/dojo-viewer/dojo-viewer.component.ts + .scss
 src/styles.scss
 docs/TRAININGSPLAENE.md, docs/ANALYSE.md
+
+Anweisungsbox im Abschnitt (15.12.2026):
+src/app/core/models/dojo-plan.model.ts
+src/app/core/utils/dojo-plan.utils.ts + .spec.ts
+src/app/core/utils/dojo-html.utils.ts
+src/app/features/dojo/dojo-editor/dojo-editor.component.html + .ts + .scss
+src/app/features/dojo/dojo-viewer/dojo-viewer.component.html + .ts + .scss
+src/app/features/dojo/dojo-list/dojo-list.component.ts
+public/data/trainingsplan.schema.json
+docs/TRAININGSPLAENE.md, docs/ANALYSE.md

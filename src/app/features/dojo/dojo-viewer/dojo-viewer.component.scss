@@ -159,6 +159,32 @@
   background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
+/* Anweisungsbox: Ansage an die Gruppe – Warnfarbe, damit sie sich von Level-Blöcken und Infobox abhebt */
+.instr {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface));
+}
+
+.instr-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+  color: var(--warn-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.instr-icon {
+  font-size: 0.95rem;
+}
+
 .level-head {
   display: flex;
   align-items: center;
@@ -266,6 +292,7 @@
     --p-text: #1f2328;
     --p-muted: #57606a;
     --p-info: color-mix(in srgb, var(--info) 55%, #000);
+    --p-warn: color-mix(in srgb, var(--warn) 55%, #000);
 
     /* Weiße Seite ohne äußeren Rahmen – Ränder kommen allein aus @page (printFrame) */
     margin: 0 !important;
@@ -342,6 +369,17 @@
     border-color: color-mix(in srgb, var(--p-accent) 25%, #fff) !important;
     background: color-mix(in srgb, var(--p-accent) 5%, #fff) !important;
     break-inside: avoid;
+  }
+
+  .instr {
+    border-color: color-mix(in srgb, var(--p-warn) 35%, #fff) !important;
+    border-left: 5px solid var(--warn) !important;
+    background: color-mix(in srgb, var(--warn) 10%, #fff) !important;
+    break-inside: avoid;
+  }
+
+  .instr-head {
+    color: var(--p-warn) !important;
   }
 
   .tag {

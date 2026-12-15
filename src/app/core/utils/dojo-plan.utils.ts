@@ -1,6 +1,7 @@
 import {
   DojoBlock,
   DojoBlockType,
+  DojoInstruction,
   DojoLevel,
   DojoLink,
   DojoPlan,
@@ -190,6 +191,8 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
       if (durText && !/^\d+(?:[.,]\d+)?\s*(min\.?|minuten)?$/i.test(durText)) section.durationText = durText;
       const levels = parseLevels(b['levels'] ?? b['kumite'] ?? b['levelBlocks'], where, warnings);
       if (levels.length) section.levels = levels;
+      const instructions = parseInstructions(b['instructions'], where, warnings);
+      if (instructions.length) section.instructions = instructions;
       plan.blocks.push(section);
     } else if (type === 'highlight') {
       plan.blocks.push({ ...base, type, tag: opt(b['tag']) });
@@ -219,6 +222,18 @@ function parseLevels(raw: unknown, where: string, warnings: string[]): DojoLevel
     .filter(isObj)
     .map((l) => ({ title: str(l['title']).trim(), description: str(l['description'] ?? l['desc'] ?? l['text']), tag: opt(l['tag']) }))
     .filter((l) => l.title || l.description);
+}
+
+function parseInstructions(raw: unknown, where: string, warnings: string[]): DojoInstruction[] {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) {
+    warnings.push(`${where}: Anweisungsboxen sind keine Liste und wurden ignoriert.`);
+    return [];
+  }
+  return raw
+    .filter(isObj)
+    .map((x) => ({ title: opt(x['title']), content: str(x['content'] ?? x['text']) }))
+    .filter((x) => x.title || x.content.trim());
 }
 
 function parseLinks(raw: unknown, where: string, warnings: string[]): DojoLink[] | undefined {
@@ -259,6 +274,10 @@ export function cleanDojoPlan(p: DojoPlan): DojoPlan {
         .map((l) => ({ title: l.title.trim(), description: l.description.replace(/\s+$/, ''), ...(l.tag?.trim() ? { tag: l.tag.trim() } : {}) }))
         .filter((l) => l.title || l.description);
       if (levels.length) base['levels'] = levels;
+      const instructions = (b.instructions ?? [])
+        .map((x) => ({ ...(x.title?.trim() ? { title: x.title.trim() } : {}), content: x.content.replace(/\s+$/, '') }))
+        .filter((x) => x.title || x.content);
+      if (instructions.length) base['instructions'] = instructions;
     }
     if (b.links?.length) base['links'] = b.links.map((l) => ({ kind: l.kind, ref: l.ref, ...(l.label?.trim() ? { label: l.label.trim() } : {}) }));
     out.blocks.push(base as unknown as DojoBlock);

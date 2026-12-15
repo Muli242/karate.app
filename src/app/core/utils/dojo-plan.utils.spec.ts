@@ -77,6 +77,17 @@ describe('rich-text.utils', () => {
     expect(b[1].kind === 'p' && b[1].inlines[1].bold).toBeTrue();
   });
 
+  it('übernimmt Anweisungsboxen in Abschnitten und entfernt leere', () => {
+    const r = parseDojoPlan(JSON.stringify({
+      schemaVersion: 1, planId: 'a', title: 'T', showTotal: true, numbering: true,
+      blocks: [{ id: 's', type: 'section', title: 'Kumite', instructions: [{ content: '- Partnerwechsel' }, { title: 'Ablauf', content: 'Zählen' }, { title: '', content: '  ' }] }],
+    }));
+    const s = r.plan!.blocks[0];
+    expect(s.type === 'section' && s.instructions?.length).toBe(2);
+    const clean = cleanDojoPlan(r.plan!).blocks[0] as unknown as Record<string, unknown>;
+    expect(JSON.stringify(clean['instructions'])).toBe('[{"content":"- Partnerwechsel"},{"title":"Ablauf","content":"Zählen"}]');
+  });
+
   it('setzt Listen-Präfixe immer an den Zeilenanfang', () => {
     expect(prefixLine('abc\ndef', 5, '- ').text).toBe('abc\n- def');
     expect(prefixLine('- abc', 3, '  - ').text).toBe('  - abc');
@@ -89,7 +100,7 @@ describe('dojo-html.utils', () => {
     const html = buildDojoHtml(
       {
         schemaVersion: 1, planId: 'x', title: 'Training <b>', date: '2026-12-13', showTotal: true, numbering: true,
-        blocks: [{ id: 's', type: 'section', title: 'Warm Up', minutes: 10, content: '- a\n  - b\n- c' }],
+        blocks: [{ id: 's', type: 'section', title: 'Warm Up', minutes: 10, content: '- a\n  - b\n- c', instructions: [{ content: 'Paare <bilden>' }] }],
       },
       { colors: { accent: '#15803d', onAccent: '#fff', info: 'red;}body{display:none' } },
     );
@@ -98,5 +109,6 @@ describe('dojo-html.utils', () => {
     expect(html.includes('display:none')).toBeFalse();
     expect(html.includes('<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>')).toBeTrue();
     expect(html.includes('13.12.2026')).toBeTrue();
+    expect(html.includes('<div class="instr"><div class="instr-head">📣 Anweisung</div><p>Paare &lt;bilden&gt;</p></div>')).toBeTrue();
   });
 });

@@ -214,6 +214,11 @@ textarea {
   background: color-mix(in srgb, var(--text) 3%, transparent);
 }
 
+.level.instr {
+  border-left: 4px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 7%, transparent);
+}
+
 .danger {
   color: var(--danger-text);
 }

@@ -8,6 +8,8 @@ export interface DojoHtmlColors {
   accent: string;
   /** Schrift auf der Akzentfarbe */
   onAccent: string;
+  /** Farbe der Anweisungsboxen (optional, Standard Gelb-Orange) */
+  warn?: string;
   /** Hinweisfarbe (Infobox) */
   info: string;
 }
@@ -51,6 +53,7 @@ export function buildDojoHtml(plan: DojoPlan, opts: DojoHtmlOptions): string {
     accent: safeColor(opts.colors.accent, '#dc2626'),
     onAccent: safeColor(opts.colors.onAccent, '#ffffff'),
     info: safeColor(opts.colors.info, '#0284c7'),
+    warn: safeColor(opts.colors.warn ?? '#e0a100', '#e0a100'),
   };
   const nums = sectionNumbers(plan);
   const total = totalMinutes(plan);
@@ -73,9 +76,12 @@ export function buildDojoHtml(plan: DojoPlan, opts: DojoHtmlOptions): string {
               }</div>${richHtml(l.description)}</div>`,
           )
           .join('');
+        const instr = (b.instructions ?? [])
+          .map((x) => `<div class="instr"><div class="instr-head">📣 ${esc(x.title || 'Anweisung')}</div>${richHtml(x.content)}</div>`)
+          .join('');
         return `<section class="sec"><div class="sec-head">${nums[b.id] ? `<span class="num">${nums[b.id]}</span>` : ''}<h2>${esc(
           b.title,
-        )}</h2>${dur ? `<span class="dur">${esc(dur)}</span>` : ''}</div><div class="body">${richHtml(b.content)}${levels}${links(b)}</div></section>`;
+        )}</h2>${dur ? `<span class="dur">${esc(dur)}</span>` : ''}</div><div class="body">${richHtml(b.content)}${levels}${instr}${links(b)}</div></section>`;
       }
       case 'infobox':
         return `<aside class="infobox"><h3>ℹ ${esc(b.title)}</h3>${richHtml(b.content)}${links(b)}</aside>`;
@@ -104,7 +110,7 @@ export function buildDojoHtml(plan: DojoPlan, opts: DojoHtmlOptions): string {
 <style>
 :root{--a:${c.accent};--on:${c.onAccent};--info:${c.info};--text:#1f2328;--muted:#57606a;
 --line:color-mix(in srgb,var(--a) 30%,#fff);
---info-d:color-mix(in srgb,var(--info) 55%,#000)}
+--info-d:color-mix(in srgb,var(--info) 55%,#000);--warn:${c.warn};--warn-d:color-mix(in srgb,var(--warn) 55%,#000)}
 *{box-sizing:border-box}
 html{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;padding:16px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text)}
@@ -124,6 +130,9 @@ border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--a) 10%,#fff)}
 .body{padding:10px 16px 12px}
 .level{margin-top:10px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--a) 25%,#fff);border-radius:8px;
 background:color-mix(in srgb,var(--a) 5%,#fff);break-inside:avoid}
+.instr{margin-top:10px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--warn-d) 35%,#fff);border-left:5px solid var(--warn);
+border-radius:8px;background:color-mix(in srgb,var(--warn) 10%,#fff);break-inside:avoid}
+.instr-head{margin-bottom:2px;color:var(--warn-d);font-size:.85rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
 .level-head,.hl-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .level-title{flex:1;font-weight:700}
 .tag{flex:none;padding:1px 9px;border:1px solid color-mix(in srgb,var(--a) 55%,#fff);border-radius:999px;color:var(--a);font-size:.75rem;font-weight:600}
