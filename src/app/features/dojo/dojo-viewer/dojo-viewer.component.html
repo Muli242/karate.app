@@ -1,0 +1,139 @@
+<div class="page dojo">
+  @if (entry(); as e) {
+    <header class="head">
+      <h2 class="title">{{ e.plan.title }}</h2>
+      @if (e.plan.subtitle) {
+        <p class="subtitle">{{ e.plan.subtitle }}</p>
+      }
+      <p class="facts">
+        @if (e.plan.date) {
+          <span>📅 {{ formatDate(e.plan.date) }}</span>
+        }
+        @if (e.plan.showTotal && total()) {
+          <span class="total">⏱ Gesamt {{ formatMinutes(total()) }}</span>
+        }
+      </p>
+    </header>
+
+    <div class="toolbar no-print" role="toolbar" aria-label="Plan">
+      <button type="button" class="tool icon-only" (click)="setAll(false)" title="Alle aufklappen" aria-label="Alle aufklappen">
+        <app-icon name="expand-all" />
+      </button>
+      <button type="button" class="tool icon-only" (click)="setAll(true)" title="Alle einklappen" aria-label="Alle einklappen">
+        <app-icon name="collapse-all" />
+      </button>
+      <a class="tool icon-only" [routerLink]="['/trainingsplaene', e.key, 'bearbeiten']" title="Bearbeiten" aria-label="Plan bearbeiten">
+        <app-icon name="edit" />
+      </a>
+      <button type="button" class="tool icon-only" (click)="export()" title="Als JSON-Datei exportieren" aria-label="Als JSON-Datei exportieren">
+        <app-icon name="download" />
+      </button>
+      <button type="button" class="tool icon-only" (click)="print()" title="Drucken / als PDF speichern" aria-label="Drucken oder als PDF speichern">
+        <app-icon name="print" />
+      </button>
+    </div>
+
+    @for (b of e.plan.blocks; track b.id) {
+      @switch (b.type) {
+        @case ('section') {
+          <section class="sec" [class.collapsed]="collapsed(b)">
+            <button type="button" class="sec-head" (click)="toggle(b)" [attr.aria-expanded]="!collapsed(b)">
+              @if (numbers()[b.id]) {
+                <span class="num">{{ numbers()[b.id] }}</span>
+              }
+              <span class="sec-title">{{ b.title }}</span>
+              @if (sectionDuration(b); as d) {
+                <span class="dur">{{ d }}</span>
+              }
+              <span class="chev no-print" aria-hidden="true">▾</span>
+            </button>
+            <div class="sec-body">
+              @if (b.content) {
+                <app-rich-text [text]="b.content" />
+              }
+              @for (l of b.levels ?? []; track $index) {
+                <div class="level">
+                  <div class="level-head">
+                    <span class="level-title">{{ l.title }}</span>
+                    @if (l.tag) {
+                      <span class="tag">{{ l.tag }}</span>
+                    }
+                  </div>
+                  <app-rich-text [text]="l.description" />
+                </div>
+              }
+              <ng-container *ngTemplateOutlet="links; context: { $implicit: b.links }" />
+            </div>
+          </section>
+        }
+        @case ('infobox') {
+          <aside class="infobox" [class.collapsed]="collapsed(b)">
+            <button type="button" class="box-head" (click)="toggle(b)" [attr.aria-expanded]="!collapsed(b)">
+              <span>ℹ {{ b.title }}</span><span class="chev no-print" aria-hidden="true">▾</span>
+            </button>
+            <div class="sec-body">
+              <app-rich-text [text]="b.content" />
+              <ng-container *ngTemplateOutlet="links; context: { $implicit: b.links }" />
+            </div>
+          </aside>
+        }
+        @case ('highlight') {
+          <aside class="highlight" [class.collapsed]="collapsed(b)">
+            <button type="button" class="box-head" (click)="toggle(b)" [attr.aria-expanded]="!collapsed(b)">
+              <span>{{ b.title }}</span>
+              @if (b.tag) {
+                <span class="tag">{{ b.tag }}</span>
+              }
+              <span class="chev no-print" aria-hidden="true">▾</span>
+            </button>
+            <div class="sec-body">
+              <app-rich-text [text]="b.content" />
+              <ng-container *ngTemplateOutlet="links; context: { $implicit: b.links }" />
+            </div>
+          </aside>
+        }
+        @case ('note') {
+          <div class="note">
+            @if (b.title) {
+              <h3 class="note-title">{{ b.title }}</h3>
+            } @else {
+              <hr>
+            }
+            @if (b.content) {
+              <app-rich-text [text]="b.content" />
+            }
+          </div>
+        }
+      }
+    }
+
+    @if (!e.plan.blocks.length) {
+      <p class="muted empty">Dieser Plan hat noch keine Bausteine. Über <a [routerLink]="['/trainingsplaene', e.key, 'bearbeiten']">Bearbeiten</a> ergänzen.</p>
+    }
+  } @else {
+    <section class="panel missing">
+      <p>Dieser Trainingsplan ist in der App nicht (mehr) gespeichert.</p>
+      <a class="btn btn-primary btn-block" routerLink="/trainingsplaene">Zur Übersicht</a>
+    </section>
+  }
+</div>
+
+<ng-template #links let-list>
+  @if (list?.length) {
+    <div class="links no-print">
+      @for (l of list; track $index) {
+        @switch (l.kind) {
+          @case ('kata') {
+            <a class="chip" [routerLink]="['/kata']" [queryParams]="{ kata: l.ref }"><span lang="ja">{{ linkIcon(l) }}</span> {{ linkLabel(l) }}</a>
+          }
+          @case ('formen') {
+            <a class="chip" [routerLink]="['/formen', l.ref]"><span lang="ja">{{ linkIcon(l) }}</span> {{ linkLabel(l) }}</a>
+          }
+          @default {
+            <a class="chip" [routerLink]="['/fibel', l.ref]"><span lang="ja">{{ linkIcon(l) }}</span> {{ linkLabel(l) }}</a>
+          }
+        }
+      }
+    </div>
+  }
+</ng-template>

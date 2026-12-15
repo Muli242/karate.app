@@ -35,3 +35,19 @@ src/app/features/settings/settings.component.*
 src/app/features/home/home.component.*
 src/app/app.component.ts, src/app/app.routes.ts, package.json
 docs/ANALYSE.md, docs/ANDROID_APK.md
+
+--- 3. Lieferung 15.12.2026 (zusätzlich) ---
+src/app/app.component.html/.scss (Kopfzeile), src/app/features/home/* (Begrüßung, Kachel Trainingspläne)
+src/app/features/dojo/                                  (neu: Liste, Ansicht, Editor)
+src/app/features/training-plans/                        (entfernt – Platzhalter)
+src/app/core/models/dojo-plan.model.ts                  (neu)
+src/app/core/services/dojo-plan-store.service.ts        (neu)
+src/app/core/utils/dojo-plan.utils.ts + .spec.ts        (neu)
+src/app/core/utils/rich-text.utils.ts                   (neu)
+src/app/shared/rich-text/                               (neu)
+src/app/core/native/print.ts                            (neu), back-navigation.service.ts
+src/app/features/plans/plan-viewer/* (Drucken auch in der APK)
+src/app/features/data/data.component.ts, src/app/features/about/about.component.ts, src/app/app.routes.ts
+scripts/prepare-android.py (Plugin WebPrint)
+public/data/trainingsplan.schema.json                   (neu)
+docs/TRAININGSPLAENE.md (neu), docs/ANALYSE.md, docs/ANDROID_APK.md, README.md

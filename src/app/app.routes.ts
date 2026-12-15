@@ -44,8 +44,22 @@ export const routes: Routes = [
   {
     path: 'trainingsplaene',
     title: 'Trainingspläne · Karate-Do',
-    loadComponent: () =>
-      import('./features/training-plans/training-plans.component').then((m) => m.TrainingPlansComponent),
+    loadComponent: () => import('./features/dojo/dojo-list/dojo-list.component').then((m) => m.DojoListComponent),
+  },
+  {
+    path: 'trainingsplaene/neu',
+    title: 'Neuer Trainingsplan · Karate-Do',
+    loadComponent: () => import('./features/dojo/dojo-editor/dojo-editor.component').then((m) => m.DojoEditorComponent),
+  },
+  {
+    path: 'trainingsplaene/:key',
+    title: 'Trainingsplan · Karate-Do',
+    loadComponent: () => import('./features/dojo/dojo-viewer/dojo-viewer.component').then((m) => m.DojoViewerComponent),
+  },
+  {
+    path: 'trainingsplaene/:key/bearbeiten',
+    title: 'Trainingsplan bearbeiten · Karate-Do',
+    loadComponent: () => import('./features/dojo/dojo-editor/dojo-editor.component').then((m) => m.DojoEditorComponent),
   },
   {
     path: 'daten',

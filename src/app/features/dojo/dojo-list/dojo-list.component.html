@@ -1,0 +1,117 @@
+<div class="page">
+  <h2 class="page-title">Trainingspläne</h2>
+  <p class="muted lead">Komplette Trainingspläne für das Training im Dojo</p>
+
+  <app-plan-notices [errors]="errors()" [warnings]="warnings()" />
+  @if (info(); as msg) {
+    <p class="info" role="status">✔ {{ msg }}</p>
+  }
+  @if (!store.persistent()) {
+    <p class="info warn">Der Speicher ist nicht verfügbar – Pläne gelten nur für diese Sitzung.</p>
+  }
+
+  <ng-template #card let-p>
+    <li class="plan" data-drag [class.upcoming]="p.key === store.next()?.key">
+      <span class="drag-handle" aria-label="Verschieben (ziehen)" title="Ziehen zum Sortieren">⠿</span>
+      <a class="plan-main" [routerLink]="['/trainingsplaene', p.key]">
+        <span class="plan-date" [class.empty]="!p.plan.date">
+          @if (p.plan.date) {
+            <span class="d">{{ day(p.plan.date) }}</span><span class="m">{{ mon(p.plan.date) }}</span>
+          } @else {
+            <span class="d" aria-hidden="true">稽</span>
+          }
+        </span>
+        <span class="plan-text">
+          <span class="plan-title">{{ p.plan.title }}</span>
+          @if (p.plan.subtitle) {
+            <span class="plan-sub">{{ p.plan.subtitle }}</span>
+          }
+          <span class="plan-meta">{{ meta(p) }}</span>
+        </span>
+      </a>
+      <app-kebab [items]="planMenu(p)" />
+    </li>
+  </ng-template>
+
+  @if (store.folders().length) {
+    <div class="folders" appDragList (reorder)="store.reorderFolders($event.from, $event.to)">
+      @for (f of store.folders(); track f.id) {
+        <section class="folder" data-drag>
+          <div class="folder-head" role="button" tabindex="0" [attr.aria-expanded]="isOpen(f.id)"
+            (click)="headClick(f.id, $event)" (keydown.enter)="headClick(f.id, $event)">
+            <span class="drag-handle" aria-label="Ordner verschieben (ziehen)" title="Ziehen zum Sortieren">⠿</span>
+            <span class="folder-ico" aria-hidden="true">{{ isOpen(f.id) ? '📂' : '📁' }}</span>
+            <span class="folder-name">{{ f.name }}</span>
+            <span class="badge">{{ inFolder(f.id).length }}</span>
+            <app-kebab [items]="folderMenu(f)" />
+          </div>
+          @if (isOpen(f.id)) {
+            <ul class="plans" appDragList (reorder)="onPlans(f.id, $event)">
+              @for (p of inFolder(f.id); track p.key) {
+                <ng-container *ngTemplateOutlet="card; context: { $implicit: p }" />
+              }
+            </ul>
+            @if (!inFolder(f.id).length) {
+              <p class="muted folder-empty">Ordner ist leer. Plan über das Menü ⋮ → „In Ordner verschieben …“ hierher legen.</p>
+            }
+          }
+        </section>
+      }
+    </div>
+  }
+
+  @if (rootPlans().length) {
+    <ul class="plans" appDragList (reorder)="onPlans('', $event)">
+      @for (p of rootPlans(); track p.key) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: p }" />
+      }
+    </ul>
+  }
+
+  @if (!store.plans().length) {
+    <p class="empty muted">
+      Noch keine Trainingspläne vorhanden. Über <strong>＋</strong> unten rechts einen neuen Plan anlegen
+      oder eine JSON-Datei importieren – auch Dateien aus dem alten Trainingsplan-Generator.
+    </p>
+  }
+
+  <div class="fab-space" aria-hidden="true"></div>
+</div>
+
+<input #fileInput type="file" accept=".json,application/json" multiple hidden (change)="onFileInput($event)">
+
+@if (moving(); as m) {
+  <div class="fl-overlay" (click)="moving.set(null)">
+    <div class="fl-dialog" role="dialog" aria-modal="true" aria-label="In Ordner verschieben" (click)="$event.stopPropagation()">
+      <h3>Verschieben nach</h3>
+      <button class="kebab-item" type="button" [class.cur]="!store.folderOf(m)" (click)="moveTo(m, undefined)">📋 Oberste Ebene (kein Ordner)</button>
+      @for (f of store.folders(); track f.id) {
+        <button class="kebab-item" type="button" [class.cur]="store.folderOf(m) === f.id" (click)="moveTo(m, f.id)">📁 {{ f.name }}</button>
+      }
+      <button class="kebab-item" type="button" (click)="moveToNew(m)">＋ Neuer Ordner …</button>
+      <div class="fl-actions"><button class="btn btn-ghost" type="button" (click)="moving.set(null)">Abbrechen</button></div>
+    </div>
+  </div>
+}
+
+@if (fabOpen()) {
+  <div class="fab-backdrop" (click)="fabOpen.set(false)"></div>
+  <div class="fab-actions" role="menu">
+    @if (store.plans().length > 1) {
+      <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); sortByDate()">
+        <span class="fab-lbl">Nach Datum sortieren</span><span class="fab-mini" aria-hidden="true">📅</span>
+      </button>
+    }
+    <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); newFolder()">
+      <span class="fab-lbl">Neuer Ordner</span><span class="fab-mini" aria-hidden="true">📁</span>
+    </button>
+    <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); fileInput.click()">
+      <span class="fab-lbl">Importieren</span><span class="fab-mini" aria-hidden="true">📂</span>
+    </button>
+    <a class="fab-act" role="menuitem" routerLink="/trainingsplaene/neu">
+      <span class="fab-lbl">Neuer Trainingsplan</span><span class="fab-mini" aria-hidden="true">📝</span>
+    </a>
+  </div>
+}
+<button class="fab" type="button" (click)="fabOpen.set(!fabOpen())" [class.open]="fabOpen()" [attr.aria-expanded]="fabOpen()"
+  aria-haspopup="menu" aria-label="Neu, Import, Ordner" title="Neu, Import, Ordner">+</button>

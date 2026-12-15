@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { KataDataService } from '../../core/services/kata-data.service';
 import { KataTrainerService } from '../../core/services/kata-trainer.service';
+import { DojoPlanStoreService } from '../../core/services/dojo-plan-store.service';
 import { PlanStoreService } from '../../core/services/plan-store.service';
+import { formatDate } from '../../core/utils/dojo-plan.utils';
 import { monthLabel, monthKey } from '../../core/utils/month.utils';
 
 interface Tile {
@@ -28,6 +30,7 @@ interface Tile {
 export class HomeComponent {
   private readonly katas = inject(KataDataService);
   private readonly plans = inject(PlanStoreService);
+  private readonly dojo = inject(DojoPlanStoreService);
   private readonly trainer = inject(KataTrainerService);
 
   protected readonly monthKata = computed(() => this.katas.byId(this.trainer.monthKataId()));
@@ -35,6 +38,11 @@ export class HomeComponent {
 
   protected readonly tiles = computed<Tile[]>(() => {
     const planCount = this.plans.plans().length;
+    const dojoCount = this.dojo.plans().length;
+    const next = this.dojo.next();
+    const dojoMeta = dojoCount
+      ? `${dojoCount} ${dojoCount === 1 ? 'Plan' : 'Pläne'}${next ? ` · nächstes Training ${formatDate(next.plan.date)}` : ''}`
+      : 'Plan anlegen oder importieren';
     return [
       {
         path: '/kata',
@@ -58,8 +66,7 @@ export class HomeComponent {
         title: 'Trainingspläne',
         lead: 'Komplette Trainingspläne für das Training im Dojo',
         text: '',
-        // Anzahl folgt, sobald der Bereich mit dem nächsten Update Inhalte hat
-        meta: 'in Vorbereitung',
+        meta: dojoMeta,
       },
       {
         path: '/fibel',

@@ -51,8 +51,9 @@ export function parentUrl(url: string): string | null {
     case 'fibel':
       return parts.length > 1 ? '/fibel' : '/';
     case 'formen':
-      if (parts.length === 3) return `/formen/${parts[1]}`; // Bearbeiten → Ansicht
-      return parts.length === 2 ? '/formen' : '/';
+    case 'trainingsplaene':
+      if (parts.length === 3) return `/${parts[0]}/${parts[1]}`; // Bearbeiten → Ansicht
+      return parts.length === 2 ? `/${parts[0]}` : '/';
     case 'einstellungen':
       return parts.length > 1 ? '/einstellungen' : '/';
     default:

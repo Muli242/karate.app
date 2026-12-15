@@ -8,6 +8,7 @@ Aufruf (aus dem Projektordner, nach `cap add android`, vor `cap sync`): python3 
 Was passiert:
   1. MainActivity: Pinch-Zoom in der WebView einschalten (nur die Geste, ohne +/- Knöpfe)
   2. Status-/Navigationsleiste: Plugin „ThemeBars“ (Farbe + Symbolfarbe je Design, Aufruf in src/app/core/native/system-bars.ts)
+     Drucken/PDF: Plugin „WebPrint“ (Android-Druckdienst, Aufruf in src/app/core/native/print.ts)
   3. Version: versionName aus src/app/core/version.ts, versionCode aus GITHUB_RUN_NUMBER bzw. Zeitstempel
   4. Feste Debug-Signatur (scripts/debug.keystore), damit neue APKs über die alte installiert werden können
   5. Startbild: einfarbig dunkel statt Capacitor-Logo, Leisten schon beim Start in App-Farbe
@@ -41,6 +42,7 @@ public class MainActivity extends BridgeActivity {{
   @Override
   public void onCreate(Bundle savedInstanceState) {{
     registerPlugin(ThemeBarsPlugin.class);   // Status-/Navigationsleiste einfärben
+    registerPlugin(WebPrintPlugin.class);    // Drucken / „Als PDF speichern“ über den Android-Druckdienst
     super.onCreate(savedInstanceState);
   }}
 
@@ -85,6 +87,42 @@ public class ThemeBarsPlugin extends Plugin {{
           WindowInsetsControllerCompat ctl = WindowCompat.getInsetsController(w, w.getDecorView());
           ctl.setAppearanceLightStatusBars(light);
           ctl.setAppearanceLightNavigationBars(light);
+          call.resolve();
+        }} catch (Exception e) {{
+          call.reject(e.getMessage());
+        }}
+      }}
+    }});
+  }}
+}}
+''')
+
+# 2b) Plugin: Seite über den Android-Druckdienst drucken bzw. als PDF speichern (nutzt die @media-print-Styles)
+write(java_dir / 'WebPrintPlugin.java', f'''package {app_id};
+
+import android.content.Context;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
+import android.webkit.WebView;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+
+@CapacitorPlugin(name = "WebPrint")
+public class WebPrintPlugin extends Plugin {{
+  @PluginMethod
+  public void print(final PluginCall call) {{
+    final String name = call.getString("name", "Karate-Do");
+    getActivity().runOnUiThread(new Runnable() {{
+      @Override
+      public void run() {{
+        try {{
+          WebView web = getBridge().getWebView();
+          PrintManager pm = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+          PrintDocumentAdapter adapter = web.createPrintDocumentAdapter(name);
+          pm.print(name, adapter, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
           call.resolve();
         }} catch (Exception e) {{
           call.reject(e.getMessage());

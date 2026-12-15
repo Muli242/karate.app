@@ -38,6 +38,7 @@ import { APP_BUILD, APP_NAME, APP_VERSION } from '../../core/version';
           <li><strong>Details:</strong> Karte antippen – auf der Rückseite findest du Beschreibung, Videos, Bunkai und den Ablauf als PDF.</li>
           <li><strong>Filter:</strong> In den <a routerLink="/einstellungen">Einstellungen</a> legst du fest, welche Kata der Zufallsgenerator vorschlägt.</li>
           <li><strong>Kata des Monats:</strong> Eine Kata für den ganzen Monat festlegen; sie wird im Trainer markiert.</li>
+          <li><strong>Trainingspläne:</strong> komplette Trainingspläne für das Dojo mit Abschnitten, Level-Blöcken, Infoboxen und Verweisen erstellen, in Ordnern sortieren, als JSON teilen und als PDF speichern (Menü → <a routerLink="/trainingsplaene">Trainingspläne</a>).</li>
           <li><strong>Formen &amp; Anwendung:</strong> Kihon- und Bunkai-Pläne als JSON importieren, ansehen, in Ordnern sortieren, bearbeiten und neu erstellen (Menü → <a routerLink="/formen">Formen &amp; Anwendung</a>).</li>
           <li><strong>Karate-Fibel:</strong> Nachschlagewerk mit Suche – Etikette, Stände, Fußarbeit, Prinzipien, Bunkai und alle Kata (Menü → <a routerLink="/fibel">Karate-Fibel</a>).</li>
           @if (upd.native) {

@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Capacitor } from '@capacitor/core';
 import { RouterLink } from '@angular/router';
 import { PlanBlock } from '../../../core/models/training-plan.model';
 import { PlanStoreService } from '../../../core/services/plan-store.service';
@@ -8,6 +7,7 @@ import { downloadJson, safeFileName } from '../../../core/utils/file.utils';
 import { explanationsOf, exportPlan, letter } from '../../../core/utils/plan.utils';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { PlanHelpDialogComponent } from '../shared/plan-help-dialog.component';
+import { printPage } from '../../../core/native/print';
 
 /** Anzeige eines Trainingsplans – Nachfolger von TrainingsplanLoader.html */
 @Component({
@@ -20,8 +20,6 @@ import { PlanHelpDialogComponent } from '../shared/plan-help-dialog.component';
   host: { class: 'route-host' },
 })
 export class PlanViewerComponent {
-  /** In der APK gibt es keinen Druckdialog (Android-WebView) – dort wird „Drucken“ ausgeblendet */
-  protected readonly native = Capacitor.isNativePlatform();
   protected readonly store = inject(PlanStoreService);
   private readonly title = inject(Title);
 
@@ -68,7 +66,8 @@ export class PlanViewerComponent {
     if (e) void downloadJson(`${safeFileName(e.plan.meta.planId || e.plan.meta.title)}.json`, exportPlan(e.plan));
   }
 
+  /** Browser: Druckdialog · APK: Android-Druckdienst („Als PDF speichern“) */
   protected print(): void {
-    window.print();
+    void printPage(this.entry()?.plan.meta.title ?? 'Formen & Anwendung');
   }
 }

@@ -203,9 +203,26 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **Startseite:** vier Kacheln mit Titel, betonter Zeile, Beschreibung und Kennzahl – Kata Trainer, Formen & Anwendung,
   Trainingspläne, Karate-Fibel. „Kata des Monats noch nicht festgelegt“ führt direkt zum Jahresplan.
 
+## v3.x (15.12.2026, 3) – Trainingsplan-Generator, neue Kopfzeile
+
+- **Kopfzeile:** mittig „Karate Trainer“, darunter „KARATE-DO 空手道“, ohne Tiger. **Startseite:** Tiger links in der
+  bisherigen Kopfzeilen-Größe, daneben 空手道, darunter die Begrüßung.
+- **Trainingspläne** (`#/trainingsplaene`, Nachfolger von `SuperGenerator.html`, Umsetzung nach
+  *Analyse Trainingsplan-Generator*): Übersicht mit Ordnern, Ziehen, Menü ⋮, Floating-Menü (Neu, Import, Ordner, nach
+  Datum sortieren), Kalenderblatt und „nächstes Training“ (auch auf der Startseite). Ansicht getrennt vom Editor,
+  Bausteine Abschnitt / Infobox / Fokus-Block / Text-Trenner, Level-Blöcke, Verweise auf Fibel, Kata und Formen &
+  Anwendung, auf-/zuklappbar. Editor mit Entwurf je Plan, Rückfragen, Ziehgriff, Format-Knöpfen (immer am Zeilenanfang).
+  Textformat per Strukturbaum und Template (kein innerHTML). Minuten als Zahl, Gesamtdauer berechnet, Nummern automatisch.
+  Import auch alter Generator-Dateien (Minuten aus Dauer-Text, theme/collapsed verworfen, feste Nummern entfernt).
+  Neues Format `schemaVersion: 1` mit Schema `public/data/trainingsplan.schema.json`, Doku `docs/TRAININGSPLAENE.md`.
+  In „Daten“ als Teil „Trainingspläne“. 7 neue Tests.
+- **PDF in der APK:** neues Plugin „WebPrint“ (Android-Druckdienst, „Als PDF speichern“) – gilt für Trainingspläne und
+  jetzt auch wieder für „Formen & Anwendung“.
+- **Zurück-Taste:** Trainingsplan bearbeiten → Ansicht → Übersicht → Start.
+
 ## Offene Punkte / nächste Schritte
 
-1. **Abschnitt „Trainingspläne“ füllen** (nächstes Update; Menü, Route und Startseiten-Kachel sind vorbereitet) – Inhalt, Datenformat und Aufbau festlegen; danach in „Daten“ aufnehmen
+1. **Trainingspläne im Training testen**; Import einer echten Datei des alten Generators prüfen (Feldnamen wurden aus der Analyse abgeleitet, `SuperGenerator.html` lag nicht vor). Hintergrund: `claude/Analyse Trainingsplan-Generator.md`
 2. Neue `package-lock.json` nach dem nächsten lokalen `npm install` committen
 3. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
 4. Bilder für künftige eigene Fibel-Kapitel im Bildverzeichnis (Abschnitt 5) eintragen

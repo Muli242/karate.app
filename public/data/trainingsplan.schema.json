@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://karate-do-trainer/trainingsplan.schema.json",
+  "title": "Karate-Do Trainer – Trainingsplan (Dojo)",
+  "description": "Kompletter Trainingsplan für das Training im Dojo (Abschnitt „Trainingspläne“). Nachfolger des Formats von SuperGenerator.html.",
+  "type": "object",
+  "required": ["schemaVersion", "planId", "title", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "planId": { "type": "string", "minLength": 1, "description": "Eindeutige Kennung (auch Teil der Adresse)" },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Trainingstag JJJJ-MM-TT" },
+    "showTotal": { "type": "boolean", "default": true, "description": "Gesamtdauer (Summe der Minuten) anzeigen" },
+    "numbering": { "type": "boolean", "default": true, "description": "Abschnitte automatisch nummerieren" },
+    "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "description": "Format: **fett**, Listen mit \"- \", Unterpunkte mit \"  - \", Leerzeile = neuer Absatz" },
+    "link": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["fibel", "kata", "formen"] },
+        "ref": { "type": "string", "minLength": 1, "description": "Fibel-Kapitel-ID, Kata-ID oder Plan-Schlüssel aus „Formen & Anwendung“" },
+        "label": { "type": "string" }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "$ref": "#/$defs/text" },
+        "tag": { "type": "string" }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["id", "type", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["section", "infobox", "highlight", "note"] },
+        "title": { "type": "string" },
+        "content": { "$ref": "#/$defs/text" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+        "minutes": { "type": "number", "minimum": 0, "description": "nur section: Dauer in Minuten (Grundlage der Gesamtdauer)" },
+        "durationText": { "type": "string", "description": "nur section: Anzeigetext, z. B. „3 × 3 Min.“" },
+        "levels": { "type": "array", "items": { "$ref": "#/$defs/level" }, "description": "nur section" },
+        "tag": { "type": "string", "description": "nur highlight" }
+      }
+    }
+  }
+}

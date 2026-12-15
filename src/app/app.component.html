@@ -1,11 +1,9 @@
 <div class="app">
   <header class="app-header">
+    <span class="header-spacer" aria-hidden="true"></span>
     <a class="brand" routerLink="/" aria-label="Zur Startseite">
-      <img src="img/shotokan_tiger.svg" alt="" class="brand-logo" width="40" height="40">
-      <span class="brand-text">
-        <span class="brand-title">Karate-Do</span>
-        <span class="brand-subtitle">Shotokan Karate</span>
-      </span>
+      <span class="brand-title">Karate Trainer</span>
+      <span class="brand-subtitle">Karate-Do <span lang="ja" class="brand-kanji">空手道</span></span>
     </a>
     <button type="button" class="icon-btn menu-btn" aria-label="Menü öffnen" aria-controls="main-nav"
       [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(true)">

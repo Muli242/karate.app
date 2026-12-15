@@ -10,6 +10,8 @@ Hervorgegangen aus der „Karate Kata App“ (Vanilla-JS, v1.1.0).
 - **Kata-Trainer**: Zufällige Kata (jede kommt einmal dran, bevor sich eine wiederholt), Auswahl per Liste,
   Wischen links/rechts, Pfeiltasten. Karte antippen → Rückseite mit Beschreibung, Videos (DKV, JKA), Bunkai, Ablauf-PDF.
 - **Kata des Monats**: pro Monat eine Kata festlegen, Verlauf der Vormonate, „Im Trainer üben“, Abzeichen im Trainer.
+- **Trainingspläne** (Dojo): komplette Trainingspläne mit Abschnitten, Level-Blöcken, Infobox, Fokus-Block und Trennern,
+  Ordnern, Entwürfen, Import (auch alter Trainingsplan-Generator), JSON-Export und PDF – siehe `docs/TRAININGSPLAENE.md`.
 - **Formen & Anwendung** (Kihon & Bunkai, bis v3.0 „Trainingspläne“): Übersicht mit Ordnern und Floating-Menü, Import/Export als JSON, Ansicht mit aufklappbaren
   Blöcken und Anwendungs-Erklärungen (Tori/Uke, a/b/c), Hilfe & Legende, Druckansicht, Editor mit Live-Prüfung und
   automatischem Entwurf. Nachfolger von `TrainingsplanLoader.html` und `TrainingsplanEditor.html`,

@@ -16,7 +16,7 @@ Capacitor-Hülle. Die Web-Version (GitHub Pages) gibt es weiterhin; sie wird nur
 | Export (Pläne, Fibel-Kapitel) | Download | Teilen-Menü: in „Dateien“/Drive speichern oder senden |
 | Ablauf-PDFs | im Browser | öffnen in der PDF-App des Handys (notfalls über „Öffnen mit …“) |
 | Videos und andere Links | neuer Tab | YouTube-App bzw. Browser des Handys |
-| Drucken (Formen & Anwendung) | ja | ausgeblendet (Android-WebView hat keinen Druckdialog) |
+| Drucken / PDF (Formen & Anwendung, Trainingspläne) | Druckdialog des Browsers | Android-Druckdienst (Plugin „WebPrint“) – als Drucker „Als PDF speichern“ wählen |
 | Offline | nach dem ersten Laden | sofort – alles ist in der APK enthalten (außer Videos) |
 | Gespeicherte Daten | im Browser | eigener Speicher der APK (siehe „Umzug“) |
 

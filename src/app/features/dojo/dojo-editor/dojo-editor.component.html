@@ -1,0 +1,207 @@
+<div class="page editor">
+  @if (notFound()) {
+    <section class="panel">
+      <p>Dieser Trainingsplan ist in der App nicht (mehr) gespeichert.</p>
+      <a class="btn btn-primary btn-block" routerLink="/trainingsplaene">Zur Übersicht</a>
+    </section>
+  } @else {
+    <h2 class="page-title">{{ isNew() ? 'Neuer Trainingsplan' : 'Trainingsplan bearbeiten' }}</h2>
+
+    @if (draftFound()) {
+      <div class="draft" role="status">
+        <span>Es gibt einen nicht gespeicherten Entwurf.</span>
+        <span class="draft-actions">
+          <button type="button" class="btn btn-primary btn-sm" (click)="restoreDraft()">Wiederherstellen</button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="discardDraft()">Verwerfen</button>
+        </span>
+      </div>
+    }
+
+    @let p = plan();
+
+    <!-- Kopf -->
+    <section class="card head">
+      <label class="field">
+        <span>Titel *</span>
+        <input type="text" [value]="p.title" (input)="setHead('title', $event)" placeholder="z. B. Montagstraining Kyu-Gruppe">
+      </label>
+      <label class="field">
+        <span>Untertitel</span>
+        <input type="text" [value]="p.subtitle ?? ''" (input)="setHead('subtitle', $event)" placeholder="z. B. Schwerpunkt Hüfteinsatz">
+      </label>
+      <div class="row2">
+        <label class="field">
+          <span>Datum</span>
+          <input type="date" [value]="p.date ?? ''" (change)="setHead('date', $event)">
+        </label>
+        <label class="field">
+          <span>Kennung</span>
+          <input type="text" [value]="p.planId" (input)="setHead('planId', $event)" spellcheck="false" autocapitalize="off">
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" [checked]="p.showTotal" (change)="setFlag('showTotal', $event)"> Gesamtdauer anzeigen
+        <span class="muted">({{ formatMinutes(total()) }})</span></label>
+      <label class="check"><input type="checkbox" [checked]="p.numbering" (change)="setFlag('numbering', $event)"> Abschnitte automatisch nummerieren</label>
+    </section>
+
+    <div class="list-head">
+      <h3>Bausteine <span class="muted">({{ p.blocks.length }})</span></h3>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="foldAll(true)">Alle zu</button>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="foldAll(false)">Alle auf</button>
+    </div>
+
+    <div class="blocks" appDragList (reorder)="reorder($event)">
+      @for (b of p.blocks; track b.id; let i = $index) {
+        <section class="card blk" [class.folded]="isFolded(b)" [id]="'blk-' + b.id" data-drag>
+          <div class="blk-head" role="button" tabindex="0" (click)="toggleFold(b, $event)" (keydown.enter)="toggleFold(b, $event)"
+            [attr.aria-expanded]="!isFolded(b)">
+            <span class="drag-handle" aria-label="Verschieben (ziehen)" title="Ziehen zum Sortieren">⠿</span>
+            <span class="blk-type" [title]="label[b.type]">{{ icon[b.type] }}</span>
+            <span class="blk-title">
+              @if (b.type === 'section' && numbers()[b.id]) {
+                {{ numbers()[b.id] }}.
+              }
+              {{ b.title || label[b.type] }}
+            </span>
+            @if (b.type === 'section' && b.minutes) {
+              <span class="blk-min">{{ b.minutes }}′</span>
+            }
+            <app-kebab [items]="blockMenu(b, i)" />
+          </div>
+
+          @if (!isFolded(b)) {
+            <div class="blk-body">
+              <label class="field">
+                <span>{{ b.type === 'note' ? 'Überschrift (leer = nur Trennlinie)' : 'Titel' }}</span>
+                <input type="text" [value]="b.title" (input)="setText(b.id, 'title', $event)">
+              </label>
+
+              @if (b.type === 'section') {
+                <div class="row2">
+                  <label class="field">
+                    <span>Minuten</span>
+                    <input type="number" inputmode="decimal" min="0" step="1" [value]="b.minutes ?? ''" (input)="setMinutes(b.id, $event)">
+                  </label>
+                  <label class="field">
+                    <span>Anzeige (optional)</span>
+                    <input type="text" [value]="b.durationText ?? ''" (input)="setText(b.id, 'durationText', $event)" placeholder="z. B. 3 × 3 Min.">
+                  </label>
+                </div>
+              }
+              @if (b.type === 'highlight') {
+                <label class="field">
+                  <span>Tag</span>
+                  <input type="text" [value]="b.tag ?? ''" (input)="setText(b.id, 'tag', $event)" placeholder="z. B. Fokus">
+                </label>
+              }
+
+              <div class="field">
+                <span>{{ b.type === 'note' ? 'Text' : 'Inhalt' }}</span>
+                <div class="fmt">
+                  <button type="button" (click)="fmt(ta, 'bold', b.id, 'content')" title="Fett (**…**)"><b>B</b></button>
+                  <button type="button" (click)="fmt(ta, 'list', b.id, 'content')" title="Listenpunkt am Zeilenanfang">• Liste</button>
+                  <button type="button" (click)="fmt(ta, 'sub', b.id, 'content')" title="Unterpunkt am Zeilenanfang">↳ Unterpunkt</button>
+                </div>
+                <textarea #ta rows="4" [value]="b.content ?? ''" (input)="setText(b.id, 'content', $event)"></textarea>
+              </div>
+
+              @if (b.type === 'section') {
+                <div class="levels">
+                  <h4>Level-Blöcke <span class="muted">(z. B. Anfänger / Fortgeschrittene)</span></h4>
+                  @for (l of b.levels ?? []; track $index; let k = $index; let last = $last) {
+                    <div class="level">
+                      <div class="row2">
+                        <label class="field">
+                          <span>Titel</span>
+                          <input type="text" [value]="l.title" (input)="setLevel(b.id, k, 'title', $event)">
+                        </label>
+                        <label class="field small">
+                          <span>Tag</span>
+                          <input type="text" [value]="l.tag ?? ''" (input)="setLevel(b.id, k, 'tag', $event)" placeholder="z. B. 9.–7. Kyu">
+                        </label>
+                      </div>
+                      <div class="field">
+                        <span>Beschreibung</span>
+                        <div class="fmt">
+                          <button type="button" (click)="fmt(lta, 'bold', b.id, 'description', k)"><b>B</b></button>
+                          <button type="button" (click)="fmt(lta, 'list', b.id, 'description', k)">• Liste</button>
+                          <button type="button" (click)="fmt(lta, 'sub', b.id, 'description', k)">↳ Unterpunkt</button>
+                        </div>
+                        <textarea #lta rows="3" [value]="l.description" (input)="setLevel(b.id, k, 'description', $event)"></textarea>
+                      </div>
+                      <div class="mini-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="k === 0" (click)="moveLevel(b.id, k, -1)" aria-label="Level nach oben">↑</button>
+                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="last" (click)="moveLevel(b.id, k, 1)" aria-label="Level nach unten">↓</button>
+                        <button type="button" class="btn btn-ghost btn-sm danger" (click)="removeLevel(b.id, k)">Entfernen</button>
+                      </div>
+                    </div>
+                  }
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="addLevel(b.id)">＋ Level-Block</button>
+                </div>
+              }
+
+              @if (b.type !== 'note') {
+                <div class="links">
+                  <h4>Verweise <span class="muted">(Fibel, Kata, Formen &amp; Anwendung)</span></h4>
+                  @for (l of b.links ?? []; track $index; let k = $index) {
+                    <div class="link-row">
+                      <select class="select" (change)="setLink(b.id, k, 'kind', $event)" aria-label="Art des Verweises">
+                        <option value="fibel" [selected]="l.kind === 'fibel'">Fibel</option>
+                        <option value="kata" [selected]="l.kind === 'kata'">Kata</option>
+                        <option value="formen" [selected]="l.kind === 'formen'">Formen</option>
+                      </select>
+                      <select class="select" (change)="setLink(b.id, k, 'ref', $event)" aria-label="Ziel des Verweises">
+                        <option value="" [selected]="!l.ref">– wählen –</option>
+                        @switch (l.kind) {
+                          @case ('kata') {
+                            @for (k2 of katas.katas(); track k2.id) {
+                              <option [value]="k2.id" [selected]="k2.id === l.ref">{{ k2.name }}</option>
+                            }
+                          }
+                          @case ('formen') {
+                            @for (f of forms.plans(); track f.key) {
+                              <option [value]="f.key" [selected]="f.key === l.ref">{{ f.plan.meta.title }}</option>
+                            }
+                          }
+                          @default {
+                            @for (c of fibel.chapters(); track c.id) {
+                              <option [value]="c.id" [selected]="c.id === l.ref">{{ c.number }}. {{ c.title }}</option>
+                            }
+                          }
+                        }
+                      </select>
+                      <button type="button" class="icon-btn rm" (click)="removeLink(b.id, k)" aria-label="Verweis entfernen" title="Entfernen">✕</button>
+                    </div>
+                  }
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="addLink(b.id)">＋ Verweis</button>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+
+    <div class="add">
+      <span class="muted">Hinzufügen:</span>
+      @for (t of types; track t) {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="add(t)">{{ icon[t] }} {{ label[t] }}</button>
+      }
+    </div>
+
+    <p class="muted hint">Format: <code>**fett**</code>, Listen mit <code>- </code>, Unterpunkte mit <code>  - </code> (zwei Leerzeichen davor), Leerzeile = neuer Absatz.</p>
+
+    @if (errors().length) {
+      <ul class="errors" role="alert">
+        @for (e of errors(); track e) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    }
+
+    <div class="footer">
+      <button type="button" class="btn btn-ghost" (click)="cancel()">Abbrechen</button>
+      <button type="button" class="btn btn-primary" (click)="save()">Speichern</button>
+    </div>
+  }
+</div>

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, WritableSignal, inject, signal } from '@angular/core';
+import { DojoPlanStoreService } from '../../core/services/dojo-plan-store.service';
 import { FibelService } from '../../core/services/fibel.service';
 import { KataDataService } from '../../core/services/kata-data.service';
 import { PlanStoreService } from '../../core/services/plan-store.service';
@@ -7,10 +8,11 @@ import { THEMES, ThemeId, ThemeService } from '../../core/services/theme.service
 import { downloadJson, readTextFile } from '../../core/utils/file.utils';
 import { parseMonthPlanImport } from '../../core/utils/month-plan.utils';
 
-type Part = 'plans' | 'fibel' | 'month' | 'settings';
+type Part = 'dojo' | 'plans' | 'fibel' | 'month' | 'settings';
 
-const PARTS: readonly Part[] = ['plans', 'fibel', 'month', 'settings'];
+const PARTS: readonly Part[] = ['dojo', 'plans', 'fibel', 'month', 'settings'];
 const LABEL: Record<Part, string> = {
+  dojo: 'Trainingspläne',
   plans: 'Formen & Anwendung (Pläne)',
   fibel: 'Eigene Fibel-Kapitel',
   month: 'Kata des Monats (Jahresplan & Historie)',
@@ -23,6 +25,8 @@ interface DataFile {
   type: 'daten';
   version: 1;
   exportedAt: string;
+  dojoFolders?: unknown[];
+  dojoPlans?: unknown[];
   planFolders?: unknown[];
   plans?: unknown[];
   fibelChapters?: unknown[];
@@ -46,6 +50,7 @@ interface DataFile {
 })
 export class DataComponent {
   private readonly plans = inject(PlanStoreService);
+  private readonly dojo = inject(DojoPlanStoreService);
   private readonly fibel = inject(FibelService);
   private readonly prefs = inject(PreferencesService);
   private readonly theme = inject(ThemeService);
@@ -67,6 +72,11 @@ export class DataComponent {
 
   protected info(p: Part): string {
     switch (p) {
+      case 'dojo': {
+        const n = this.dojo.plans().length;
+        const f = this.dojo.folders().length;
+        return `${n} ${n === 1 ? 'Plan' : 'Pläne'}${f ? `, ${f} Ordner` : ''}`;
+      }
       case 'plans': {
         const n = this.plans.plans().length;
         const f = this.plans.folders().length;
@@ -99,6 +109,7 @@ export class DataComponent {
   protected export(): void {
     const sel = this.exp();
     const out: DataFile = { app: 'karate-do-trainer', type: 'daten', version: 1, exportedAt: new Date().toISOString() };
+    if (sel.has('dojo')) Object.assign(out, this.dojo.exportData());
     if (sel.has('plans')) Object.assign(out, this.plans.exportData());
     if (sel.has('fibel')) out.fibelChapters = this.fibel.exportCustom();
     if (sel.has('month')) out.kataOfMonth = { ...this.prefs.kataOfMonth() };
@@ -124,6 +135,7 @@ export class DataComponent {
       const d = (raw && typeof raw === 'object' ? raw : {}) as DataFile;
       const n = (a: unknown) => (Array.isArray(a) ? a.length : 0);
       const found: Partial<Record<Part, string>> = {};
+      if (n(d.dojoPlans)) found.dojo = `${n(d.dojoPlans)} Pläne${n(d.dojoFolders) ? `, ${n(d.dojoFolders)} Ordner` : ''}`;
       if (n(d.plans)) found.plans = `${n(d.plans)} Pläne${n(d.planFolders) ? `, ${n(d.planFolders)} Ordner` : ''}`;
       if (n(d.fibelChapters)) found.fibel = `${n(d.fibelChapters)} Kapitel`;
       if (d.kataOfMonth && typeof d.kataOfMonth === 'object') found.month = `${Object.keys(d.kataOfMonth).length} Monate`;
@@ -149,6 +161,11 @@ export class DataComponent {
     let error = false;
     const sel = this.imp();
     try {
+      if (sel.has('dojo') && d.dojoPlans) {
+        const r = this.dojo.importData({ dojoFolders: d.dojoFolders, dojoPlans: d.dojoPlans });
+        out.push(`Trainingspläne: ${r.added} neu, ${r.replaced} ersetzt${r.skipped ? `, ${r.skipped} ungültig übersprungen` : ''}.`);
+        if (r.skipped) error = true;
+      }
       if (sel.has('plans') && d.plans) {
         const r = this.plans.importData({ planFolders: d.planFolders, plans: d.plans });
         out.push(`Pläne: ${r.added} neu, ${r.replaced} ersetzt${r.skipped ? `, ${r.skipped} ungültig übersprungen` : ''}.`);
