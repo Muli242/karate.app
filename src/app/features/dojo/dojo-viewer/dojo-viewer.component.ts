@@ -67,7 +67,7 @@ export class DojoViewerComponent implements OnInit {
     const html = document.documentElement;
     const style = document.createElement('style');
     style.dataset['kdt'] = 'dojo-print';
-    style.textContent = '@media print { @page { margin: 10mm; background: color-mix(in srgb, var(--accent-strong) 14%, #fff); } }';
+    style.textContent = '@media print { @page { size: A4; margin: 6mm; background: color-mix(in srgb, var(--accent-strong) 14%, #fff); } }';
     document.head.appendChild(style);
     html.classList.add('print-dojo');
     inject(DestroyRef).onDestroy(() => {

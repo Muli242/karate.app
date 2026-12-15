@@ -225,6 +225,9 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **PDF-Rahmen (15.12.2026, 5):** Der Seitenrand wurde in der APK mit dem dunklen Design-Hintergrund gedruckt (schwarzer
   Rahmen). Jetzt: ganzes Blatt per `@page` hell in der Design-Farbe (14 % `--accent-strong`), Inhalt als weiße Karte mit
   runden Ecken, `box-decoration-break: clone` für jede Seite. Die `@page`-Regel setzt die Plan-Ansicht nur, solange sie offen ist.
+- **PDF-Aufteilung (15.12.2026, 6):** Rand 6 mm statt 10 mm, Karte füllt die ganze A4-Seite (min. 283 mm), Abstände der
+  App-Hülle im Druck entfernt, Schrift 17 px statt 16 px. Graue Streifen oben/unten im Samsung-PDF-Reader sind dessen
+  Hintergrund (Tablet höher als A4), nicht Teil des PDFs.
 
 ## Offene Punkte / nächste Schritte
 

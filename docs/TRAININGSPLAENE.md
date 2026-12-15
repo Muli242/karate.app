@@ -13,7 +13,8 @@ Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
   der Datei). Leiste: alle auf, alle zu, Bearbeiten, Export (JSON), **Drucken / als PDF speichern**.
 - **PDF:** Im Browser über den Druckdialog. In der APK öffnet sich der Android-Druckdienst – dort als Drucker
   **„Als PDF speichern“** wählen. Gedruckt wird immer alles aufgeklappt, in den Farben des gewählten Designs: das ganze
-  Blatt hell in der Design-Farbe getönt, darauf der Inhalt als weiße Karte mit runden Ecken (auf jeder Seite);
+  Blatt (A4) mit schmalem, hell in der Design-Farbe getöntem Rand, darauf der Inhalt als weiße Karte mit runden Ecken,
+  die die Seite ausfüllt (auf jeder Seite); Schrift fürs Papier etwas größer;
   Akzentfarbe für Titel, Nummern, Dauer, Tags, Randlinien und Aufzählungszeichen, getönte Kopfzeilen.
 - **Editor:** getrennt von der Ansicht (keine Live-Vorschau). Jede Änderung wird sofort als Entwurf gesichert; beim
   nächsten Öffnen wird ein nicht gespeicherter Entwurf angeboten (Wiederherstellen / Verwerfen). Löschen und Abbrechen

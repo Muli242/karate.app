@@ -269,8 +269,11 @@
 
     /* Inhalt als weiße Karte mit runden Ecken auf dem hell getönten Seitenrand (html.print-dojo in styles.scss);
        „clone“: jede Seite bekommt eigene runde Ecken und Innenabstand */
+    /* Karte füllt mindestens die ganze Seite (A4 297 mm − 2 × 6 mm Rand, etwas Luft gegen eine leere Folgeseite), längere Pläne laufen auf Folgeseiten weiter */
+    box-sizing: border-box;
+    min-height: 283mm;
     margin: 0 !important;
-    padding: 7mm 7mm 6mm !important;
+    padding: 9mm 8mm 8mm !important;
     border: 1px solid color-mix(in srgb, var(--p-accent) 30%, #fff) !important;
     border-radius: 14px;
     background: #fff !important;

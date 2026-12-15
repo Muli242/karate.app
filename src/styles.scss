@@ -772,6 +772,19 @@ label.btn {
     print-color-adjust: exact;
   }
 
+  /* Kein Innenabstand der App-Hülle – die Inhaltskarte füllt die Seite; Schrift etwas größer fürs Papier */
+  html.print-dojo {
+    font-size: 17px !important;
+  }
+
+  html.print-dojo body,
+  html.print-dojo .app,
+  html.print-dojo .app-main,
+  html.print-dojo .route-host {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   .app,
   .app-main,
   .route-host,
