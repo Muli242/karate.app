@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { DojoBlock, DojoLink } from '../../../core/models/dojo-plan.model';
@@ -56,6 +56,25 @@ export class DojoViewerComponent implements OnInit {
   ngOnInit(): void {
     void this.fibel.load();
   }
+
+  /**
+   * Druck/PDF: ganzes Blatt (auch der Seitenrand) hell in der Design-Farbe, darauf der Inhalt als weiße Karte.
+   * Die @page-Regel gilt für das ganze Dokument – deshalb wird sie nur gesetzt, solange diese Ansicht offen ist,
+   * und nicht in den Komponenten-Styles. Der Android-Druckdienst rendert erst nach dem Aufruf, daher kein Entfernen direkt nach print().
+   * html.print-dojo (styles.scss) färbt zusätzlich den Seiteninhalt-Hintergrund und schlägt die dunkle Design-Hintergrundfarbe.
+   */
+  private readonly printFrame = (() => {
+    const html = document.documentElement;
+    const style = document.createElement('style');
+    style.dataset['kdt'] = 'dojo-print';
+    style.textContent = '@media print { @page { margin: 10mm; background: color-mix(in srgb, var(--accent-strong) 14%, #fff); } }';
+    document.head.appendChild(style);
+    html.classList.add('print-dojo');
+    inject(DestroyRef).onDestroy(() => {
+      html.classList.remove('print-dojo');
+      style.remove();
+    });
+  })();
 
   protected collapsed(b: DojoBlock): boolean {
     return this.store.isCollapsed(this.key(), b.id);

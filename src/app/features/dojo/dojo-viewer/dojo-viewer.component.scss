@@ -255,9 +255,7 @@
    Für Text und Flächen auf Weiß wird --accent-strong genutzt (in allen vier Designs kräftig genug, ≥ 4,5 : 1 auf Weiß);
    Hintergründe werden mitgedruckt (print-color-adjust). */
 @media print {
-  @page {
-    margin: 12mm 12mm 14mm;
-  }
+  /* Seitenrand (@page) setzt die Komponente selbst, nur solange die Ansicht offen ist – siehe printFrame */
 
   .no-print {
     display: none !important;
@@ -269,7 +267,16 @@
     --p-muted: #57606a;
     --p-info: color-mix(in srgb, var(--info) 55%, #000);
 
+    /* Inhalt als weiße Karte mit runden Ecken auf dem hell getönten Seitenrand (html.print-dojo in styles.scss);
+       „clone“: jede Seite bekommt eigene runde Ecken und Innenabstand */
+    margin: 0 !important;
+    padding: 7mm 7mm 6mm !important;
+    border: 1px solid color-mix(in srgb, var(--p-accent) 30%, #fff) !important;
+    border-radius: 14px;
+    background: #fff !important;
     color: var(--p-text) !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

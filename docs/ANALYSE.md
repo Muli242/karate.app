@@ -222,6 +222,9 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **Korrektur (15.12.2026, 4):** In Listen mit Unterpunkten brach die Textdarstellung nach dem ersten Punkt ab (Vorlage und
   Variable hießen gleich) – betraf Ansicht und PDF. PDF jetzt in den Farben des gewählten Designs statt schwarz-weiß
   (helles Papier, `--accent-strong` für Titel, Nummern, Dauer, Tags, Linien; Hintergründe werden mitgedruckt).
+- **PDF-Rahmen (15.12.2026, 5):** Der Seitenrand wurde in der APK mit dem dunklen Design-Hintergrund gedruckt (schwarzer
+  Rahmen). Jetzt: ganzes Blatt per `@page` hell in der Design-Farbe (14 % `--accent-strong`), Inhalt als weiße Karte mit
+  runden Ecken, `box-decoration-break: clone` für jede Seite. Die `@page`-Regel setzt die Plan-Ansicht nur, solange sie offen ist.
 
 ## Offene Punkte / nächste Schritte
 

@@ -761,6 +761,17 @@ label.btn {
     display: none !important;
   }
 
+  /* Trainingsplan-PDF: Seitenrand hell in der Design-Farbe statt dunklem Hintergrund (Klasse setzt die Plan-Ansicht) */
+  html.print-dojo,
+  html.print-dojo body,
+  html.print-dojo .app,
+  html.print-dojo .app-main,
+  html.print-dojo .route-host {
+    background: color-mix(in srgb, var(--accent-strong) 14%, #fff) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   .app,
   .app-main,
   .route-host,
