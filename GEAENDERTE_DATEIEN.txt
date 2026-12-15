@@ -51,3 +51,9 @@ src/app/features/data/data.component.ts, src/app/features/about/about.component.
 scripts/prepare-android.py (Plugin WebPrint)
 public/data/trainingsplan.schema.json                   (neu)
 docs/TRAININGSPLAENE.md (neu), docs/ANALYSE.md, docs/ANDROID_APK.md, README.md
+
+Weißes Blatt beim Druck / HTML-Export (15.12.2026):
+src/app/core/utils/dojo-html.utils.ts
+src/app/features/dojo/dojo-viewer/dojo-viewer.component.ts + .scss
+src/styles.scss
+docs/TRAININGSPLAENE.md, docs/ANALYSE.md

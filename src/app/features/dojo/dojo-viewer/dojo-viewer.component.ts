@@ -9,7 +9,8 @@ import { FibelService } from '../../../core/services/fibel.service';
 import { KataDataService } from '../../../core/services/kata-data.service';
 import { PlanStoreService } from '../../../core/services/plan-store.service';
 import { exportDojoPlan, formatDate, formatMinutes, sectionDuration, sectionNumbers, totalMinutes } from '../../../core/utils/dojo-plan.utils';
-import { downloadJson, safeFileName } from '../../../core/utils/file.utils';
+import { buildDojoHtml } from '../../../core/utils/dojo-html.utils';
+import { downloadJson, downloadText, safeFileName } from '../../../core/utils/file.utils';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { RichTextComponent } from '../../../shared/rich-text/rich-text.component';
 
@@ -61,13 +62,13 @@ export class DojoViewerComponent implements OnInit {
    * Druck/PDF: ganzes Blatt (auch der Seitenrand) hell in der Design-Farbe, darauf der Inhalt als weiße Karte.
    * Die @page-Regel gilt für das ganze Dokument – deshalb wird sie nur gesetzt, solange diese Ansicht offen ist,
    * und nicht in den Komponenten-Styles. Der Android-Druckdienst rendert erst nach dem Aufruf, daher kein Entfernen direkt nach print().
-   * html.print-dojo (styles.scss) färbt zusätzlich den Seiteninhalt-Hintergrund und schlägt die dunkle Design-Hintergrundfarbe.
+   * html.print-dojo (styles.scss) setzt den Seitenhintergrund auf Weiß und schlägt die dunkle Design-Hintergrundfarbe.
    */
   private readonly printFrame = (() => {
     const html = document.documentElement;
     const style = document.createElement('style');
     style.dataset['kdt'] = 'dojo-print';
-    style.textContent = '@media print { @page { size: A4; margin: 6mm; background: color-mix(in srgb, var(--accent-strong) 14%, #fff); } }';
+    style.textContent = '@media print { @page { size: A4; margin: 10mm; background: #fff; } }';
     document.head.appendChild(style);
     html.classList.add('print-dojo');
     inject(DestroyRef).onDestroy(() => {
@@ -104,6 +105,23 @@ export class DojoViewerComponent implements OnInit {
   protected export(): void {
     const e = this.entry();
     if (e) void downloadJson(`${safeFileName(e.plan.planId || e.plan.title, 'trainingsplan')}.json`, exportDojoPlan(e.plan));
+  }
+
+  /**
+   * Eigenständige HTML-Datei in den Farben des gewählten Designs – im Browser öffnen, teilen oder von dort drucken.
+   * Die Farben werden hier aufgelöst (CSS-Variablen der App gibt es in der Datei nicht).
+   */
+  protected exportHtml(): void {
+    const e = this.entry();
+    if (!e) return;
+    const css = getComputedStyle(document.documentElement);
+    const v = (name: string, fb: string) => css.getPropertyValue(name).trim() || fb;
+    const html = buildDojoHtml(e.plan, {
+      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7') },
+      linkLabel: (kind, ref, label) => this.linkLabel({ kind: kind as DojoLink['kind'], ref, label }),
+    });
+    const date = e.plan.date ? `-${e.plan.date}` : '';
+    void downloadText(`${safeFileName(e.plan.title, 'trainingsplan')}${date}.html`, html, 'text/html');
   }
 
   /** Browser: Druckdialog · APK: Android-Druckdienst – „Als PDF speichern“ ergibt das PDF */

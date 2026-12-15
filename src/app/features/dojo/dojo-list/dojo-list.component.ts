@@ -6,7 +6,8 @@ import { BackNavigationService } from '../../../core/native/back-navigation.serv
 import { DojoPlanStoreService } from '../../../core/services/dojo-plan-store.service';
 import { Folder } from '../../../core/services/folder-store';
 import { exportDojoPlan, formatMinutes, parseDojoPlan, planKeyOfDojo, totalMinutes } from '../../../core/utils/dojo-plan.utils';
-import { downloadJson, readTextFile, safeFileName } from '../../../core/utils/file.utils';
+import { buildDojoHtml } from '../../../core/utils/dojo-html.utils';
+import { downloadJson, downloadText, readTextFile, safeFileName } from '../../../core/utils/file.utils';
 import { DragListDirective, DragReorder } from '../../../shared/drag-list/drag-list.directive';
 import { KebabComponent, KebabItem, fromKebab } from '../../../shared/kebab/kebab.component';
 import { PlanNoticesComponent } from '../../plans/shared/plan-notices.component';
@@ -70,6 +71,16 @@ export class DojoListComponent {
     return [`${sections} ${sections === 1 ? 'Abschnitt' : 'Abschnitte'}`, min ? formatMinutes(min) : '', p.key === this.store.next()?.key ? 'nächstes Training' : '']
       .filter(Boolean)
       .join(' · ');
+  }
+
+  /** HTML-Export auch direkt aus der Liste (Verweise als Klartext-Kennung, Farben des gewählten Designs) */
+  protected exportHtml(p: StoredDojoPlan): void {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name: string, fb: string) => css.getPropertyValue(name).trim() || fb;
+    const html = buildDojoHtml(p.plan, {
+      colors: { accent: v('--accent-strong', '#dc2626'), onAccent: v('--on-accent', '#ffffff'), info: v('--info', '#0284c7') },
+    });
+    void downloadText(`${safeFileName(p.plan.title, 'trainingsplan')}${p.plan.date ? '-' + p.plan.date : ''}.html`, html, 'text/html');
   }
 
   // ---------- Import ----------
@@ -195,6 +206,7 @@ export class DojoListComponent {
           if (k) void this.router.navigate(['/trainingsplaene', k, 'bearbeiten']);
         },
       },
+      { label: 'Als HTML-Seite exportieren', run: () => this.exportHtml(p) },
       { label: 'Exportieren (JSON)', run: () => void downloadJson(`${safeFileName(p.plan.planId || p.plan.title, 'trainingsplan')}.json`, exportDojoPlan(p.plan)) },
       { label: 'In Ordner verschieben …', run: () => this.moving.set(p) },
     ];

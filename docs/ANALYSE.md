@@ -228,6 +228,10 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **PDF-Aufteilung (15.12.2026, 6):** Rand 6 mm statt 10 mm, Karte füllt die ganze A4-Seite (min. 283 mm), Abstände der
   App-Hülle im Druck entfernt, Schrift 17 px statt 16 px. Graue Streifen oben/unten im Samsung-PDF-Reader sind dessen
   Hintergrund (Tablet höher als A4), nicht Teil des PDFs.
+- **HTML-Export (15.12.2026, 7):** Entscheidung geändert – zusätzlich eigenständige HTML-Datei je Trainingsplan
+  (`core/utils/dojo-html.utils.ts`, eine Datei, Design-Farben eingebettet, alles maskiert, für Handy und A4-Druck).
+  Export über Leiste der Ansicht und Menü ⋮ der Übersicht, in der APK über das Teilen-Menü. 1 neuer Test.
+- **Weißes Blatt (15.12.2026, 8):** Getönter Seitenrand und Rahmen der Inhaltskarte entfernt – Druck/PDF aus der App und HTML-Export sind jetzt weiß mit 10 mm Rand.
 
 ## Offene Punkte / nächste Schritte
 

@@ -10,11 +10,14 @@ Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
   Nach Datum sortieren. Das Datum steht als Kalenderblatt vorn; der nächste anstehende Plan ist hervorgehoben und
   erscheint auf der Startseite („nächstes Training“).
 - **Ansicht:** Kopf mit Titel, Untertitel, Datum und Gesamtdauer. Bausteine auf-/zuklappbar (Zustand je Plan, nicht in
-  der Datei). Leiste: alle auf, alle zu, Bearbeiten, Export (JSON), **Drucken / als PDF speichern**.
+  der Datei). Leiste: alle auf, alle zu, Bearbeiten, Export (JSON), **HTML-Seite**, **Drucken / als PDF speichern**.
+- **HTML-Export** (Leiste oder Menü ⋮ in der Übersicht): eine einzelne HTML-Datei ohne weitere Abhängigkeiten, in den
+  Farben des gewählten Designs. In der APK über das Teilen-Menü (in Dateien/Drive speichern, senden oder mit Chrome
+  öffnen). Die Seite passt sich dem Handy an; im Browser gedruckt ergibt sie ein schlichtes weißes A4-PDF
+  (10 mm Rand, kein äußerer Rahmen). Verweise erscheinen als Klartext („Siehe: …“), weil Links in die App außerhalb der App nicht gehen.
 - **PDF:** Im Browser über den Druckdialog. In der APK öffnet sich der Android-Druckdienst – dort als Drucker
-  **„Als PDF speichern“** wählen. Gedruckt wird immer alles aufgeklappt, in den Farben des gewählten Designs: das ganze
-  Blatt (A4) mit schmalem, hell in der Design-Farbe getöntem Rand, darauf der Inhalt als weiße Karte mit runden Ecken,
-  die die Seite ausfüllt (auf jeder Seite); Schrift fürs Papier etwas größer;
+  **„Als PDF speichern“** wählen. Gedruckt wird immer alles aufgeklappt, in den Farben des gewählten Designs: weißes A4-Blatt
+  mit 10 mm Rand, ohne äußeren Rahmen oder getönten Hintergrund; Schrift fürs Papier etwas größer;
   Akzentfarbe für Titel, Nummern, Dauer, Tags, Randlinien und Aufzählungszeichen, getönte Kopfzeilen.
 - **Editor:** getrennt von der Ansicht (keine Live-Vorschau). Jede Änderung wird sofort als Entwurf gesichert; beim
   nächsten Öffnen wird ein nicht gespeicherter Entwurf angeboten (Wiederherstellen / Verwerfen). Löschen und Abbrechen

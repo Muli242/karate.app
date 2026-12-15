@@ -267,15 +267,12 @@
     --p-muted: #57606a;
     --p-info: color-mix(in srgb, var(--info) 55%, #000);
 
-    /* Inhalt als weiße Karte mit runden Ecken auf dem hell getönten Seitenrand (html.print-dojo in styles.scss);
-       „clone“: jede Seite bekommt eigene runde Ecken und Innenabstand */
-    /* Karte füllt mindestens die ganze Seite (A4 297 mm − 2 × 6 mm Rand, etwas Luft gegen eine leere Folgeseite), längere Pläne laufen auf Folgeseiten weiter */
-    box-sizing: border-box;
-    min-height: 283mm;
+    /* Weiße Seite ohne äußeren Rahmen – Ränder kommen allein aus @page (printFrame) */
     margin: 0 !important;
-    padding: 9mm 8mm 8mm !important;
-    border: 1px solid color-mix(in srgb, var(--p-accent) 30%, #fff) !important;
-    border-radius: 14px;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
     background: #fff !important;
     color: var(--p-text) !important;
     -webkit-box-decoration-break: clone;

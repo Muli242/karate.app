@@ -767,7 +767,7 @@ label.btn {
   html.print-dojo .app,
   html.print-dojo .app-main,
   html.print-dojo .route-host {
-    background: color-mix(in srgb, var(--accent-strong) 14%, #fff) !important;
+    background: #fff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

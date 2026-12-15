@@ -82,3 +82,21 @@ describe('rich-text.utils', () => {
     expect(prefixLine('- abc', 3, '  - ').text).toBe('  - abc');
   });
 });
+
+describe('dojo-html.utils', () => {
+  it('baut eine eigenständige, maskierte HTML-Datei mit Design-Farben', async () => {
+    const { buildDojoHtml } = await import('./dojo-html.utils');
+    const html = buildDojoHtml(
+      {
+        schemaVersion: 1, planId: 'x', title: 'Training <b>', date: '2026-12-13', showTotal: true, numbering: true,
+        blocks: [{ id: 's', type: 'section', title: 'Warm Up', minutes: 10, content: '- a\n  - b\n- c' }],
+      },
+      { colors: { accent: '#15803d', onAccent: '#fff', info: 'red;}body{display:none' } },
+    );
+    expect(html.includes('Training &lt;b&gt;')).toBeTrue();
+    expect(html.includes('--a:#15803d')).toBeTrue();
+    expect(html.includes('display:none')).toBeFalse();
+    expect(html.includes('<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>')).toBeTrue();
+    expect(html.includes('13.12.2026')).toBeTrue();
+  });
+});

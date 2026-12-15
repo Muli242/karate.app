@@ -39,6 +39,30 @@ export async function downloadJson(fileName: string, data: unknown): Promise<voi
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/**
+ * Beliebige Textdatei bereitstellen (z. B. HTML): Browser = Download, APK = Teilen-Menü
+ * (dort z. B. „In Dateien speichern“, Drive oder direkt mit Chrome öffnen).
+ */
+export async function downloadText(fileName: string, text: string, mime: string): Promise<void> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const f = await Filesystem.writeFile({ path: fileName, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+      await Share.share({ title: fileName, url: f.uri, dialogTitle: 'Datei speichern oder senden' });
+    } catch (e) {
+      if (!/cancel/i.test(String(e))) alert('Export fehlgeschlagen: ' + (e as Error).message);
+    }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: `${mime};charset=utf-8` }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /** Für Dateinamen geeignet machen */
 export function safeFileName(name: string, fallback = 'trainingsdaten'): string {
   const cleaned = name.trim().replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '');
