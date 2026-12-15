@@ -18,26 +18,26 @@ export const routes: Routes = [
     loadComponent: () => import('./features/month/month.component').then((m) => m.MonthComponent),
   },
   {
-    path: 'plaene',
-    title: 'Trainingspläne · Karate-Do',
+    path: 'formen',
+    title: 'Formen & Anwendung · Karate-Do',
     loadComponent: () =>
       import('./features/plans/plan-list/plan-list.component').then((m) => m.PlanListComponent),
   },
   {
-    path: 'plaene/neu',
-    title: 'Neuer Trainingsplan · Karate-Do',
+    path: 'formen/neu',
+    title: 'Neuer Plan · Formen & Anwendung',
     loadComponent: () =>
       import('./features/plans/plan-editor/plan-editor.component').then((m) => m.PlanEditorComponent),
   },
   {
-    path: 'plaene/:key',
-    title: 'Trainingsplan · Karate-Do',
+    path: 'formen/:key',
+    title: 'Formen & Anwendung · Karate-Do',
     loadComponent: () =>
       import('./features/plans/plan-viewer/plan-viewer.component').then((m) => m.PlanViewerComponent),
   },
   {
-    path: 'plaene/:key/bearbeiten',
-    title: 'Trainingsplan bearbeiten · Karate-Do',
+    path: 'formen/:key/bearbeiten',
+    title: 'Plan bearbeiten · Formen & Anwendung',
     loadComponent: () =>
       import('./features/plans/plan-editor/plan-editor.component').then((m) => m.PlanEditorComponent),
   },
@@ -53,6 +53,12 @@ export const routes: Routes = [
       import('./features/fibel/fibel-chapter/fibel-chapter.component').then((m) => m.FibelChapterComponent),
   },
   {
+    path: 'einstellungen/kata-des-monats',
+    title: 'Kata des Monats – Jahresplan · Karate-Do',
+    loadComponent: () =>
+      import('./features/settings/month-plan/month-plan.component').then((m) => m.MonthPlanComponent),
+  },
+  {
     path: 'einstellungen',
     title: 'Einstellungen · Karate-Do',
     loadComponent: () => import('./features/settings/settings.component').then((m) => m.SettingsComponent),
@@ -62,5 +68,10 @@ export const routes: Routes = [
     title: 'Über die App · Karate-Do',
     loadComponent: () => import('./features/about/about.component').then((m) => m.AboutComponent),
   },
+  // Frühere Adressen (bis v3.0 „Trainingspläne“) – alte Lesezeichen und Verweise funktionieren weiter
+  { path: 'plaene', redirectTo: 'formen' },
+  { path: 'plaene/neu', redirectTo: 'formen/neu' },
+  { path: 'plaene/:key', redirectTo: 'formen/:key' },
+  { path: 'plaene/:key/bearbeiten', redirectTo: 'formen/:key/bearbeiten' },
   { path: '**', redirectTo: '' },
 ];

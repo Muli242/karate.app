@@ -7,6 +7,7 @@ Capacitor-Hülle. Die Web-Version (GitHub Pages) gibt es weiterhin; sie wird nur
 
 | Thema | PWA (Browser) | APK |
 |---|---|---|
+| Zurück-Taste/-Geste | Browser-Zurück | schließt Bildbetrachter, Dialoge und Menüs, sonst eine Ebene höher; auf der Startseite in den Hintergrund |
 | Zoom | Pinch-Zoom | Pinch-Zoom wie im Browser (Zwei-Finger-Geste, keine +/- Knöpfe); auf der Kata-Karte bricht ein zweiter Finger das Wischen ab |
 | Status- und Navigationsleiste | Farbe über `theme-color` | in der Farbe des gewählten Designs, Symbole hell bzw. dunkel passend (Plugin „ThemeBars“) |
 | Updates | Service Worker, Hinweis „Neue Version verfügbar“ | App sucht beim Start in den GitHub-Releases, Hinweis mit **Herunterladen**; zusätzlich *Über die App → Nach Updates suchen* |
@@ -14,7 +15,7 @@ Capacitor-Hülle. Die Web-Version (GitHub Pages) gibt es weiterhin; sie wird nur
 | Export (Pläne, Fibel-Kapitel) | Download | Teilen-Menü: in „Dateien“/Drive speichern oder senden |
 | Ablauf-PDFs | im Browser | öffnen in der PDF-App des Handys (notfalls über „Öffnen mit …“) |
 | Videos und andere Links | neuer Tab | YouTube-App bzw. Browser des Handys |
-| Drucken (Trainingsplan) | ja | ausgeblendet (Android-WebView hat keinen Druckdialog) |
+| Drucken (Formen & Anwendung) | ja | ausgeblendet (Android-WebView hat keinen Druckdialog) |
 | Offline | nach dem ersten Laden | sofort – alles ist in der APK enthalten (außer Videos) |
 | Gespeicherte Daten | im Browser | eigener Speicher der APK (siehe „Umzug“) |
 
@@ -55,7 +56,7 @@ Die Web-Version auf GitHub Pages wird seitdem nur noch von Hand veröffentlicht:
 
 Die APK hat einen eigenen Speicher und sieht die Daten der Browser-App nicht.
 
-- **Trainingspläne:** in der PWA unter *Trainingspläne* je Plan exportieren → in der APK importieren.
+- **Pläne (Formen & Anwendung, früher „Trainingspläne“):** in der PWA je Plan exportieren → in der APK importieren.
   Mitgelieferte Pläne sind ohnehin enthalten.
 - **Eigene Fibel-Kapitel:** in der PWA im Inhaltsverzeichnis der Fibel *Exportieren* → in der APK *Importieren*.
 - **Einstellungen** (Design, Kata-Auswahl für den Zufallsgenerator, Kata des Monats) in der APK neu setzen.

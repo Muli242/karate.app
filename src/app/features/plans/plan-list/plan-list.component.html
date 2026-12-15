@@ -1,54 +1,70 @@
 <div class="page">
-  <div class="title-row">
-    <h2 class="page-title">Trainingspläne</h2>
-    <button type="button" class="btn btn-ghost btn-sm" (click)="help.open()">❓ Hilfe</button>
-  </div>
+  <h2 class="page-title">Formen &amp; Anwendung</h2>
 
   <app-plan-notices [errors]="errors()" [warnings]="warnings()" />
   @if (info(); as msg) {
     <p class="info" role="status">✔ {{ msg }}</p>
   }
   @if (!store.persistent()) {
-    <p class="info warn">Der Browser-Speicher ist nicht verfügbar – Pläne gelten nur für diese Sitzung.</p>
+    <p class="info warn">Der Speicher ist nicht verfügbar – Pläne gelten nur für diese Sitzung.</p>
   }
 
-  @if (store.plans().length) {
-    <ul class="plans">
-      @for (p of store.plans(); track p.key) {
-        <li class="plan">
-          <a class="plan-main" [routerLink]="['/plaene', p.key]">
-            <span class="plan-icon" aria-hidden="true">{{ p.plan.meta.icon }}</span>
-            <span class="plan-text">
-              <span class="plan-title">{{ p.plan.meta.title }}</span>
-              <span class="plan-meta">{{ p.plan.blocks.length }} Blöcke · {{ countSteps(p.plan) }} Techniken</span>
-            </span>
-          </a>
-          <div class="plan-actions">
-            <a class="btn btn-ghost btn-sm" [routerLink]="['/plaene', p.key, 'bearbeiten']" aria-label="Bearbeiten">✏️</a>
-            <button type="button" class="btn btn-ghost btn-sm" (click)="export(p)" aria-label="Als JSON-Datei herunterladen" title="Als JSON-Datei herunterladen"><app-icon name="download" /></button>
-            <button type="button" class="btn btn-ghost btn-sm danger" (click)="remove(p)" aria-label="Löschen">🗑</button>
+  <!-- Eine Plan-Karte (für Ordner und oberste Ebene gleich) -->
+  <ng-template #card let-p>
+    <li class="plan" data-drag>
+      <span class="drag-handle" aria-label="Verschieben (ziehen)" title="Ziehen zum Sortieren">⠿</span>
+      <a class="plan-main" [routerLink]="['/formen', p.key]">
+        <span class="plan-icon" aria-hidden="true">{{ p.plan.meta.icon }}</span>
+        <span class="plan-text">
+          <span class="plan-title">{{ p.plan.meta.title }}</span>
+          <span class="plan-meta">{{ p.plan.blocks.length }} Blöcke · {{ countSteps(p.plan) }} Techniken</span>
+        </span>
+      </a>
+      <app-kebab [items]="planMenu(p)" />
+    </li>
+  </ng-template>
+
+  @if (store.folders().length) {
+    <div class="folders" appDragList (reorder)="store.reorderFolders($event.from, $event.to)">
+      @for (f of store.folders(); track f.id) {
+        <section class="folder" data-drag>
+          <div class="folder-head" role="button" tabindex="0" [attr.aria-expanded]="isOpen(f.id)"
+            (click)="headClick(f.id, $event)" (keydown.enter)="headClick(f.id, $event)">
+            <span class="drag-handle" aria-label="Ordner verschieben (ziehen)" title="Ziehen zum Sortieren">⠿</span>
+            <span class="folder-ico" aria-hidden="true">{{ isOpen(f.id) ? '📂' : '📁' }}</span>
+            <span class="folder-name">{{ f.name }}</span>
+            <span class="badge">{{ inFolder(f.id).length }}</span>
+            <app-kebab [items]="folderMenu(f)" />
           </div>
-        </li>
+          @if (isOpen(f.id)) {
+            <ul class="plans" appDragList (reorder)="onPlans(f.id, $event)">
+              @for (p of inFolder(f.id); track p.key) {
+                <ng-container *ngTemplateOutlet="card; context: { $implicit: p }" />
+              }
+            </ul>
+            @if (!inFolder(f.id).length) {
+              <p class="muted folder-empty">Ordner ist leer. Plan über das Menü ⋮ → „In Ordner verschieben …“ hierher legen.</p>
+            }
+          }
+        </section>
+      }
+    </div>
+  }
+
+  @if (rootPlans().length) {
+    <ul class="plans" appDragList (reorder)="onPlans('', $event)">
+      @for (p of rootPlans(); track p.key) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: p }" />
       }
     </ul>
-  } @else {
-    <p class="empty muted">
-      Noch keine Trainingspläne vorhanden. Importiere eine JSON-Datei (z. B. <code>kihon_bunkai_7_9_12.json</code>)
-      oder erstelle einen neuen Plan.
-    </p>
   }
 
-  <div class="drop" [class.over]="dragOver()" (dragover)="onDragOver($event)" (dragleave)="dragOver.set(false)"
-    (drop)="onDrop($event)">
-    <p>JSON-Datei hierher ziehen oder auswählen</p>
-    <div class="drop-actions">
-      <label class="btn btn-primary">
-        📂 Importieren
-        <input type="file" accept=".json,application/json" multiple hidden (change)="onFileInput($event)">
-      </label>
-      <a class="btn btn-ghost" routerLink="/plaene/neu">＋ Neuer Plan</a>
-    </div>
-  </div>
+  @if (!store.plans().length) {
+    <p class="empty muted">
+      Noch keine Pläne vorhanden. Über <strong>＋</strong> unten rechts eine JSON-Datei importieren
+      (z. B. <code>kihon_bunkai_7_9_12.json</code>) oder einen neuen Plan anlegen.
+    </p>
+  }
 
   @if (bundled().length) {
     <section class="bundled">
@@ -66,6 +82,45 @@
       }
     </section>
   }
+
+  <!-- Platz, damit das Floating-Menü den letzten Eintrag nicht verdeckt -->
+  <div class="fab-space" aria-hidden="true"></div>
 </div>
+
+<input #fileInput type="file" accept=".json,application/json" multiple hidden (change)="onFileInput($event)">
+
+@if (moving(); as m) {
+  <div class="fl-overlay" (click)="moving.set(null)">
+    <div class="fl-dialog" role="dialog" aria-modal="true" aria-label="In Ordner verschieben" (click)="$event.stopPropagation()">
+      <h3>Verschieben nach</h3>
+      <button class="kebab-item" type="button" [class.cur]="!store.folderOf(m)" (click)="moveTo(m, undefined)">📋 Oberste Ebene (kein Ordner)</button>
+      @for (f of store.folders(); track f.id) {
+        <button class="kebab-item" type="button" [class.cur]="store.folderOf(m) === f.id" (click)="moveTo(m, f.id)">📁 {{ f.name }}</button>
+      }
+      <button class="kebab-item" type="button" (click)="moveToNew(m)">＋ Neuer Ordner …</button>
+      <div class="fl-actions"><button class="btn btn-ghost" type="button" (click)="moving.set(null)">Abbrechen</button></div>
+    </div>
+  </div>
+}
+
+@if (fabOpen()) {
+  <div class="fab-backdrop" (click)="fabOpen.set(false)"></div>
+  <div class="fab-actions" role="menu">
+    <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); help.open()">
+      <span class="fab-lbl">Hilfe &amp; Legende</span><span class="fab-mini" aria-hidden="true">❓</span>
+    </button>
+    <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); newFolder()">
+      <span class="fab-lbl">Neuer Ordner</span><span class="fab-mini" aria-hidden="true">📁</span>
+    </button>
+    <button class="fab-act" type="button" role="menuitem" (click)="fabOpen.set(false); fileInput.click()">
+      <span class="fab-lbl">Importieren</span><span class="fab-mini" aria-hidden="true">📂</span>
+    </button>
+    <a class="fab-act" role="menuitem" routerLink="/formen/neu">
+      <span class="fab-lbl">Neuer Plan</span><span class="fab-mini" aria-hidden="true">📝</span>
+    </a>
+  </div>
+}
+<button class="fab" type="button" (click)="fabOpen.set(!fabOpen())" [class.open]="fabOpen()" [attr.aria-expanded]="fabOpen()"
+  aria-haspopup="menu" aria-label="Neu, Import, Hilfe" title="Neu, Import, Hilfe">+</button>
 
 <app-plan-help-dialog #help />

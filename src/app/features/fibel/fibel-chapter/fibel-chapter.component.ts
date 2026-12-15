@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   OnInit,
   ViewEncapsulation,
@@ -11,14 +12,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import { KATA_OVERVIEW_ID, fibelAnchor, kataEntryId } from '../../../core/models/fibel.model';
 import { FibelService } from '../../../core/services/fibel.service';
 import { KataDataService } from '../../../core/services/kata-data.service';
 import { KataTrainerService } from '../../../core/services/kata-trainer.service';
 import { EmbusenIconComponent } from '../../../shared/embusen-icon/embusen-icon.component';
 import { IconComponent } from '../../../shared/icon/icon.component';
+import { ImageViewerService } from '../../../shared/image-viewer/image-viewer.service';
 
 /**
  * Kapitelseite der Fibel. ViewEncapsulation.None, weil die Eintragsinhalte per [innerHTML]
@@ -39,6 +43,11 @@ export class FibelChapterComponent implements OnInit {
   protected readonly katas = inject(KataDataService);
   private readonly trainer = inject(KataTrainerService);
   private readonly title = inject(Title);
+  private readonly viewer = inject(ImageViewerService);
+  /** jede abgeschlossene Navigation – auch ein erneuter Sprung zum selben Eintrag soll wieder scrollen */
+  private readonly navEnd = toSignal(inject(Router).events.pipe(filter((e) => e instanceof NavigationEnd)));
+  /** laufendes Nachjustieren nach einem Sprung beenden */
+  private stopPin: (() => void) | null = null;
 
   /** Routen-Parameter */
   readonly chapterId = input.required<string>();
@@ -70,8 +79,10 @@ export class FibelChapterComponent implements OnInit {
       const target = this.eintrag();
       const ready = !!this.chapter();
       this.chapterId();
-      if (ready) setTimeout(() => this.scrollTo(target));
+      this.navEnd();
+      if (ready) setTimeout(() => this.scrollTo(target, false));
     });
+    inject(DestroyRef).onDestroy(() => this.stopPin?.());
   }
 
   ngOnInit(): void {
@@ -83,7 +94,11 @@ export class FibelChapterComponent implements OnInit {
   }
 
   protected jump(entryId: string): void {
-    this.scrollTo(entryId);
+    this.scrollTo(entryId, true);
+  }
+
+  protected viewImage(src: string, alt: string): void {
+    this.viewer.open(src, alt);
   }
 
   protected imageFailed(name: string): void {
@@ -98,14 +113,51 @@ export class FibelChapterComponent implements OnInit {
     return this.fibel.data()?.kata[id];
   }
 
-  private scrollTo(entryId: string | undefined): void {
+  /**
+   * Zum Eintrag springen. Bilder oberhalb des Ziels laden oft erst danach und schieben den Inhalt nach unten –
+   * deshalb wird bis zu 3 s lang nachjustiert, solange sich die Höhe ändert und niemand selbst scrollt.
+   */
+  private scrollTo(entryId: string | undefined, smooth: boolean, attempt = 0): void {
+    this.stopPin?.();
     const el = entryId ? document.getElementById(fibelAnchor(entryId)) : null;
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      el.classList.add('flash');
-      setTimeout(() => el.classList.remove('flash'), 1600);
-    } else {
+    if (!el) {
+      // Kata-Kapitel: Einträge erscheinen erst, wenn Fibel- und Kata-Daten geladen sind
+      if (entryId && attempt < 30) {
+        setTimeout(() => this.scrollTo(entryId, smooth, attempt + 1), 100);
+        return;
+      }
       this.scroller()?.nativeElement.scrollTo({ top: 0 });
+      return;
     }
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1600);
+    this.pin(el, smooth);
+  }
+
+  private pin(el: HTMLElement, smooth: boolean): void {
+    // .page ist der Scroll-Container (feste Höhe) – beobachtet werden deshalb seine Kinder und geladene Bilder
+    const page = this.scroller()?.nativeElement;
+    if (!page) return;
+    let active = !smooth;
+    const realign = () => active && el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    const ro = new ResizeObserver(realign);
+    for (const child of Array.from(page.children)) ro.observe(child);
+    page.addEventListener('load', realign, true);
+    const stop = () => {
+      ro.disconnect();
+      page.removeEventListener('load', realign, true);
+      clearTimeout(timer);
+      for (const ev of USER_SCROLL) window.removeEventListener(ev, stop, true);
+      if (this.stopPin === stop) this.stopPin = null;
+    };
+    // Ein sanfter Sprung läuft noch – erst danach nachjustieren
+    if (smooth) setTimeout(() => ((active = true), realign()), 600);
+    const timer = setTimeout(stop, 3000);
+    for (const ev of USER_SCROLL) window.addEventListener(ev, stop, { capture: true, passive: true });
+    this.stopPin = stop;
   }
 }
+
+/** Eigene Eingaben beenden das Nachjustieren sofort */
+const USER_SCROLL = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;

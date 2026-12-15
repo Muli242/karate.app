@@ -40,7 +40,7 @@
           <h3 class="fc-box-title">{{ e.icon }} {{ e.title }}</h3>
           <div class="fc-html" [innerHTML]="e.html"></div>
           @if (showImage(e.image)) {
-            <img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)">
+            <button type="button" class="fc-zoom" (click)="viewImage('img/fibel/' + e.image, e.title)" aria-label="Bild vergrößern" title="Antippen zum Vergrößern"><img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)"><span class="fc-zoom-ico" aria-hidden="true">⤢</span></button>
           }
         </aside>
       } @else {
@@ -59,7 +59,7 @@
           <div class="fc-body">
             <div class="fc-html" [innerHTML]="e.html"></div>
             @if (showImage(e.image)) {
-              <img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)">
+              <button type="button" class="fc-zoom" (click)="viewImage('img/fibel/' + e.image, e.title)" aria-label="Bild vergrößern" title="Antippen zum Vergrößern"><img class="fc-img" [src]="'img/fibel/' + e.image" [alt]="e.title" loading="lazy" (error)="imageFailed(e.image!)"><span class="fc-zoom-ico" aria-hidden="true">⤢</span></button>
             }
           </div>
         </article>
@@ -128,8 +128,8 @@
               <p>{{ k.info }}</p>
             }
             @if (showImage(k.id + '.png')) {
-              <img class="fc-img" [src]="'img/fibel/' + k.id + '.png'" [alt]="k.name + ' – Ablauf der Kata'" loading="lazy"
-                (error)="imageFailed(k.id + '.png')">
+              <button type="button" class="fc-zoom" (click)="viewImage('img/fibel/' + k.id + '.png', k.name + ' – Ablauf der Kata')" aria-label="Bild vergrößern" title="Antippen zum Vergrößern"><img class="fc-img" [src]="'img/fibel/' + k.id + '.png'" [alt]="k.name + ' – Ablauf der Kata'" loading="lazy"
+                (error)="imageFailed(k.id + '.png')"><span class="fc-zoom-ico" aria-hidden="true">⤢</span></button>
             }
             <div class="fc-links">
               @for (link of k.links; track link.label) {

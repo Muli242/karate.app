@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
+import { BackNavigationService } from '../../../core/native/back-navigation.service';
 
 /** Hilfe & Legende (aus TrainingsplanLoader.html übernommen) */
 @Component({
@@ -6,7 +7,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angu
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <dialog #dlg class="help" aria-labelledby="plan-help-title" (click)="onBackdrop($event)">
+    <dialog #dlg class="help" aria-labelledby="plan-help-title" (click)="onBackdrop($event)" (close)="onClose()">
       <div class="inner">
         <h2 id="plan-help-title">Hilfe &amp; Legende</h2>
 
@@ -74,8 +75,28 @@ import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angu
 export class PlanHelpDialogComponent {
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
 
+  private readonly back = inject(BackNavigationService);
+  private unregister: (() => void) | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.unregister?.());
+  }
+
   open(): void {
     this.dlg().nativeElement.showModal();
+    // Android-Zurück schließt den Dialog statt die Seite zu verlassen
+    this.unregister?.();
+    this.unregister = this.back.register(() => {
+      const d = this.dlg().nativeElement;
+      if (!d.open) return false;
+      d.close();
+      return true;
+    });
+  }
+
+  protected onClose(): void {
+    this.unregister?.();
+    this.unregister = null;
   }
 
   protected onBackdrop(e: MouseEvent): void {

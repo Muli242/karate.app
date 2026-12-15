@@ -25,7 +25,7 @@
         <app-icon name="collapse-all" />
       </button>
       <span class="spacer"></span>
-      <a class="tool icon-only" [routerLink]="['/plaene', e.key, 'bearbeiten']" title="Plan bearbeiten" aria-label="Plan bearbeiten">
+      <a class="tool icon-only" [routerLink]="['/formen', e.key, 'bearbeiten']" title="Plan bearbeiten" aria-label="Plan bearbeiten">
         <app-icon name="edit" />
       </a>
       <button type="button" class="tool icon-only" (click)="export()" title="Als JSON-Datei herunterladen" aria-label="Als JSON-Datei herunterladen">
@@ -108,7 +108,7 @@
     <section class="panel">
       <h2>Plan nicht gefunden</h2>
       <p>Dieser Trainingsplan ist in der App nicht (mehr) gespeichert.</p>
-      <a class="btn btn-primary btn-block back" routerLink="/plaene">Zur Übersicht</a>
+      <a class="btn btn-primary btn-block back" routerLink="/formen">Zur Übersicht</a>
     </section>
   </div>
 }

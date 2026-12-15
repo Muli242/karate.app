@@ -2,7 +2,10 @@
   @if (fibel.data(); as d) {
     <header class="cover">
       @if (d.cover && !coverFailed()) {
-        <img class="cover-img" [src]="'img/fibel/' + d.cover" alt="Karate-Fibel Deckblatt" (error)="coverFailed.set(true)">
+        <button type="button" class="cover-zoom" (click)="viewer.open('img/fibel/' + d.cover, 'Karate-Fibel – Deckblatt')"
+          aria-label="Deckblatt vergrößern" title="Antippen zum Vergrößern">
+          <img class="cover-img" [src]="'img/fibel/' + d.cover" alt="Karate-Fibel Deckblatt" (error)="coverFailed.set(true)">
+        </button>
       } @else {
         <div class="cover-text">
           <span class="cover-kanji" lang="ja">{{ d.kanji }}</span>

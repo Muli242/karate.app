@@ -220,11 +220,39 @@
     font-weight: 700;
   }
 
+  /* Bild antippen → Vollbild-Betrachter mit Zoom */
+  .fc-zoom {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.75rem auto 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .fc-zoom-ico {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
   .fc-img {
     display: block;
     max-width: 100%;
     height: auto;
-    margin: 0.75rem auto 0;
+    margin: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: #fff;
@@ -394,7 +422,8 @@
     .fc-chips,
     .fc-pager,
     .fc-crumbs,
-    .fc-links {
+    .fc-links,
+    .fc-zoom-ico {
       display: none !important;
     }
 

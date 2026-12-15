@@ -6,6 +6,15 @@
     <app-theme-picker />
     <p class="muted hint">Wird sofort übernommen und gespeichert.</p>
 
+    <h3 class="section">Kata des Monats</h3>
+    <a class="month-link" routerLink="/einstellungen/kata-des-monats">
+      <span>
+        <strong>Jahresplan &amp; Historie</strong>
+        <span class="muted">{{ monthSummary() }}</span>
+      </span>
+      <span aria-hidden="true">›</span>
+    </a>
+
     <h3 class="section">Kata-Zufallsgenerator</h3>
     <p class="muted subtitle">Welche Katas soll der Zufallsgenerator vorschlagen?</p>
 

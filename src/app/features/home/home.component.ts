@@ -42,10 +42,10 @@ export class HomeComponent {
         meta: `${this.katas.katas().length} Kata`,
       },
       {
-        path: '/plaene',
+        path: '/formen',
         kanji: '稽古',
-        title: 'Trainingspläne',
-        text: 'Kihon- und Bunkai-Pläne ansehen, bearbeiten und neu erstellen.',
+        title: 'Formen & Anwendung',
+        text: 'Kihon- und Bunkai-Pläne ansehen, in Ordnern sortieren, bearbeiten und neu erstellen.',
         meta: planCount ? `${planCount} ${planCount === 1 ? 'Plan' : 'Pläne'}` : 'Plan importieren oder anlegen',
       },
       {

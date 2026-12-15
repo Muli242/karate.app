@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 12.12.2026 · Projekt `karate-do-trainer` v3.0 (Angular 18, PWA + Android-APK)
+Stand: 15.12.2026 · Projekt `karate-do-trainer` v3.x (Angular 18, Android-APK + PWA)
 
 ## Ausgangslage
 
@@ -164,12 +164,37 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **Export** (Pläne, Fibel-Kapitel) über das Teilen-Menü; **PDFs** öffnen in der PDF-App des Handys
   (`@capacitor-community/file-opener`), externe Links in YouTube-App/Browser; **Drucken** in der APK ausgeblendet.
 
+## v3.x (15.12.2026) – Bildbetrachter, Zurück-Taste, Formen & Anwendung, Jahresplan
+
+- **Bilder:** alle 31 Fibel-Bilder vorhanden, Verweise in `fibel.json` und Kata-Kapitel geprüft. Neuer **Bildbetrachter**:
+  Bild antippen → Vollbild, Zwei-Finger-Zoom, Verschieben, Doppeltipp (1× ↔ 2,5×), Mausrad am PC; schließen mit ✕,
+  Tipp neben das Bild, Esc oder Android-Zurück. Gilt für alle Fibel-Bilder und das Deckblatt.
+- **Sprungmarken Kata-Trainer → Fibel:** Ursache war das Nachladen der (jetzt vollständigen) Bilder oberhalb des Ziels –
+  der Inhalt rutschte nach dem Sprung nach unten. Jetzt: sofortiger Sprung, danach bis zu 3 s Nachjustieren bei jeder
+  Höhenänderung (abbrechbar durch eigenes Scrollen); erneuter Sprung zum selben Eintrag funktioniert ebenfalls.
+- **Android-Zurück** (`core/native/back-navigation.service.ts`, `@capacitor/app`): schließt zuerst Bildbetrachter, Dialoge,
+  Floating-Menü bzw. Hauptmenü, sonst eine Ebene höher (Fibel-Kapitel → Inhaltsverzeichnis, Plan bearbeiten → Plan →
+  Liste, Jahresplan → Einstellungen, sonst → Start). Auf der Startseite wird die App in den Hintergrund gelegt, nicht beendet.
+- **„Trainingspläne“ heißt jetzt „Formen & Anwendung“** (Menü, Startseite, Titel; Adresse `#/formen`, alte `#/plaene`-Links
+  leiten weiter). Ein neuer Abschnitt „Trainingspläne“ folgt im nächsten Update.
+- **Ordner wie im Fitness Trainer:** eine Ordnerebene, auf-/zuklappbar, per Ziehgriff ⠿ sortierbar, Menü ⋮ (Umbenennen,
+  Löschen – Pläne bleiben erhalten). Pläne: Menü ⋮ mit Bearbeiten, Exportieren, In Ordner verschieben, Nach oben/unten,
+  Löschen; Reihenfolge per Ziehen (vorher alphabetisch – einmalig übernommen). Speicher: `kdt.planFolders`,
+  `kdt.planFoldersOpen`, Ordner je Plan in `folderId` (nicht Teil der exportierten Plan-Datei).
+- **Floating-Menü (+)** in der Liste: Neuer Plan, Importieren, Neuer Ordner, Hilfe & Legende. Die bisherigen Schaltflächen
+  und das Ablagefeld für Dateien entfallen.
+- **Kata des Monats:** Planung nur noch unter *Einstellungen → Kata des Monats* (`#/einstellungen/kata-des-monats`):
+  Jahresansicht mit Jahreswechsel, jeder Monat editierbar (auch im Voraus und rückwirkend), „Freie Monate zufällig füllen“
+  (ab aktuellem Monat, Kata-Auswahl des Zufallsgenerators, möglichst ohne Wiederholung), Historie, Export/Import als JSON
+  (`kata-des-monats.json`, Import ergänzt/überschreibt Monate, akzeptiert auch Kata-Namen). Die Seite *Kata des Monats*
+  zeigt nur noch an (plus Vorschau auf den nächsten Monat). 6 neue Tests.
+- **Build:** APK bei jedem Push auf `main`, GitHub Pages nur von Hand (seit v3.0).
+
 ## Offene Punkte / nächste Schritte
 
-1. Neue Dateien pushen, Workflow „Android APK bauen“ starten, APK installieren, Daten aus der PWA umziehen
+1. **Neuer Abschnitt „Trainingspläne“** (nächstes Update) – Inhalt und Aufbau noch festlegen
 2. Neue `package-lock.json` nach dem nächsten lokalen `npm install` committen
-3. Plan-Datei `kihon_bunkai_7_9_12.json` importieren (oder als mitgelieferten Plan in `public/data/plans/` aufnehmen)
-4. Bilder der Fibel nach `public/img/fibel/` kopieren; neue Fibel-Kapitel per Import ergänzen
-5. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
-6. Zusammenführung mit dem Fitness-Trainer (Workouts/Trainings) als weiterer Menüpunkt
-7. Optional: Kanji-Schrift auf die verwendeten Zeichen reduzieren, damit sie auch beim allerersten Start offline da ist
+3. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
+4. Bilder für künftige eigene Fibel-Kapitel im Bildverzeichnis (Abschnitt 5) eintragen
+5. Optional: Mitgelieferte Pläne (`public/data/plans/`) um `kihon_bunkai_7_9_12.json` ergänzen
+6. Optional: Ordner auch in der Fibel bzw. Export aller Pläne samt Ordnern in einer Datei

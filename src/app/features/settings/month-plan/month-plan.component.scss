@@ -1,0 +1,151 @@
+.panel {
+  padding: 1.25rem 1.1rem 1.5rem;
+}
+
+.crumb {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+h2 {
+  margin-bottom: 0.25rem;
+}
+
+.intro {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.year-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+
+  .icon-btn {
+    font-size: 1.6rem;
+  }
+
+  .year {
+    min-width: 4ch;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .count {
+    margin-left: auto;
+    font-size: 0.85rem;
+  }
+}
+
+.months {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+
+  &.past .m-label {
+    color: var(--text-muted);
+  }
+
+  &.now {
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .select {
+    flex: 1;
+    max-width: none;
+    min-width: 0;
+    padding: 0.5rem 2.25rem 0.5rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+.m-label {
+  display: flex;
+  flex-direction: column;
+  width: 6.2rem;
+  font-weight: 600;
+}
+
+.tag {
+  color: var(--accent-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.small {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.section {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.msg {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+
+  &.ok {
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  &.err {
+    color: var(--danger-text);
+  }
+
+  &.warn {
+    padding-left: 1.1rem;
+    color: var(--warn-text);
+  }
+}
+
+.history {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hist-btn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.5rem 0.2rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+  }
+}

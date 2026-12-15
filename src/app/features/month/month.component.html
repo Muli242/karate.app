@@ -3,30 +3,29 @@
     <h2>Kata des Monats</h2>
     <p class="month">{{ monthLabel }}</p>
 
-    <div class="selector">
-      <label class="visually-hidden" for="month-select">Kata des Monats wählen</label>
-      <select id="month-select" class="select" (change)="onSelect($event)">
-        <option value="" [selected]="!selected()">Kata wählen …</option>
-        @for (k of data.sortedByName(); track k.id) {
-          <option [value]="k.id" [selected]="k.id === selected()?.id">{{ k.name }}</option>
-        }
-      </select>
-    </div>
-
     @if (selected(); as k) {
       <div class="current">
-        <span class="label">Aktuelle Auswahl</span>
         <span class="kanji" lang="ja">{{ k.kanji }}</span>
         <h3 class="name">{{ k.name }}</h3>
         <p class="muted">{{ k.meaning }} · {{ k.movements }} Moves</p>
         <button type="button" class="btn btn-primary btn-block" (click)="practice()">Im Trainer üben</button>
       </div>
+    } @else {
+      <div class="current empty">
+        <p class="muted">Für {{ monthLabel }} ist noch keine Kata festgelegt.</p>
+        <a class="btn btn-primary" routerLink="/einstellungen/kata-des-monats">Jahresplan öffnen</a>
+      </div>
+    }
+
+    @if (next(); as n) {
+      <p class="next muted">Nächster Monat ({{ n.month }}): <strong>{{ n.name }}</strong></p>
     }
 
     <div class="divider"></div>
     <p class="muted note">
       Die Kata des Monats hilft dir, dich einen ganzen Monat lang intensiv auf eine Form zu konzentrieren.
-      Im Trainer ist sie mit einem Abzeichen markiert.
+      Im Trainer ist sie mit einem Abzeichen markiert. Geplant wird unter
+      <a routerLink="/einstellungen/kata-des-monats">Einstellungen → Kata des Monats</a>.
     </p>
 
     @if (history().length) {

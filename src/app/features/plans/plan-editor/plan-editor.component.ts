@@ -237,7 +237,7 @@ export class PlanEditorComponent implements OnInit {
     }
     const saved = this.store.save(plan, { previousKey: this.sourceKey });
     this.clearDraft();
-    void this.router.navigate(['/plaene', saved]);
+    void this.router.navigate(['/formen', saved]);
   }
 
   protected download(): void {
@@ -249,7 +249,7 @@ export class PlanEditorComponent implements OnInit {
   protected discard(): void {
     if (this.dirty() && !confirm('Alle ungespeicherten Änderungen verwerfen?')) return;
     this.clearDraft();
-    void this.router.navigate(this.sourceKey && !this.notFound() ? ['/plaene', this.sourceKey] : ['/plaene']);
+    void this.router.navigate(this.sourceKey && !this.notFound() ? ['/formen', this.sourceKey] : ['/formen']);
   }
 
   /** JSON-Datei in den Editor laden – tolerant, damit auch fehlerhafte Dateien repariert werden können */

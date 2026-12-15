@@ -49,6 +49,8 @@ export interface StoredPlan {
   updatedAt: string;
   /** Dateiname beim Import, falls vorhanden */
   source?: string;
+  /** Ordner in „Formen & Anwendung“ (nur in der App, nicht Teil der Plan-Datei) */
+  folderId?: string;
 }
 
 export interface PlanValidation {

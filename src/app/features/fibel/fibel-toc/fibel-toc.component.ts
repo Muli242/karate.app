@@ -6,6 +6,7 @@ import { KataDataService } from '../../../core/services/kata-data.service';
 import { readTextFile } from '../../../core/utils/file.utils';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { PlanNoticesComponent } from '../../plans/shared/plan-notices.component';
+import { ImageViewerService } from '../../../shared/image-viewer/image-viewer.service';
 
 /** Karate-Fibel: Deckblatt, Suche und Inhaltsverzeichnis */
 @Component({
@@ -24,6 +25,7 @@ export class FibelTocComponent implements OnInit {
   protected readonly query = this.fibel.query;
   protected readonly expanded = signal<ReadonlySet<string>>(new Set());
   protected readonly coverFailed = signal(false);
+  protected readonly viewer = inject(ImageViewerService);
 
   protected readonly hits = computed(() => (this.query().trim().length >= 2 ? this.fibel.search(this.query()) : []));
   protected readonly searching = computed(() => this.query().trim().length >= 2);

@@ -1,0 +1,27 @@
+package.json
+src/styles.scss
+src/app/app.component.ts
+src/app/app.component.html
+src/app/app.routes.ts
+src/app/core/native/back-navigation.service.ts          (neu)
+src/app/core/services/folder-store.ts                   (neu)
+src/app/core/services/plan-store.service.ts
+src/app/core/services/preferences.service.ts
+src/app/core/models/training-plan.model.ts
+src/app/core/utils/month-plan.utils.ts                  (neu)
+src/app/core/utils/month-plan.utils.spec.ts             (neu)
+src/app/shared/image-viewer/                            (neu)
+src/app/shared/kebab/                                   (neu)
+src/app/shared/drag-list/                               (neu)
+src/app/features/fibel/fibel-chapter/*
+src/app/features/fibel/fibel-toc/*
+src/app/features/plans/plan-list/*
+src/app/features/plans/plan-editor/plan-editor.component.html + .ts
+src/app/features/plans/plan-viewer/plan-viewer.component.html
+src/app/features/plans/shared/plan-help-dialog.component.ts
+src/app/features/month/*
+src/app/features/settings/settings.component.*
+src/app/features/settings/month-plan/                   (neu)
+src/app/features/home/home.component.ts
+src/app/features/about/about.component.ts
+README.md, docs/ANALYSE.md, docs/ANDROID_APK.md

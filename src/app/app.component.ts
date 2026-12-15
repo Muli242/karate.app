@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnInit, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { ApkUpdateService } from './core/native/apk-update.service';
+import { BackNavigationService } from './core/native/back-navigation.service';
 import { installNativeLinkHandler } from './core/native/native-links';
 import { AppUpdateService } from './core/services/app-update.service';
 import { ThemeService } from './core/services/theme.service';
+import { ImageViewerComponent } from './shared/image-viewer/image-viewer.component';
 import { ThemePickerComponent } from './shared/theme-picker/theme-picker.component';
 import { KataDataService } from './core/services/kata-data.service';
 
@@ -17,7 +19,7 @@ interface NavItem {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemePickerComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemePickerComponent, ImageViewerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,12 +32,13 @@ export class AppComponent implements OnInit {
   /** Wird hier injiziert, damit das Design beim Start angewendet wird */
   protected readonly theme = inject(ThemeService);
 
+  private readonly backNav = inject(BackNavigationService);
   protected readonly menuOpen = signal(false);
   protected readonly nav: NavItem[] = [
     { path: '/', label: 'Start' },
     { path: '/kata', label: 'Kata-Trainer' },
     { path: '/kata-des-monats', label: 'Kata des Monats' },
-    { path: '/plaene', label: 'Trainingspläne' },
+    { path: '/formen', label: 'Formen & Anwendung' },
     { path: '/fibel', label: 'Karate-Fibel' },
     { path: '/einstellungen', label: 'Einstellungen' },
     { path: '/ueber', label: 'Über die App' },
@@ -48,11 +51,19 @@ export class AppComponent implements OnInit {
         takeUntilDestroyed(),
       )
       .subscribe(() => this.menuOpen.set(false));
+
+    // Android-Zurück: offenes Hauptmenü zuerst schließen
+    let unregister: (() => void) | null = null;
+    effect(() => {
+      unregister?.();
+      unregister = this.menuOpen() ? this.backNav.register(() => (this.menuOpen() ? (this.menuOpen.set(false), true) : false)) : null;
+    });
   }
 
   ngOnInit(): void {
     this.updates.init();
     installNativeLinkHandler();
+    this.backNav.init();
   }
 
   @HostListener('document:keydown.escape')

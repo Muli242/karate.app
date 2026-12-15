@@ -47,6 +47,13 @@ export class PreferencesService {
     this.storage.write(KEY_MONTH, next);
   }
 
+  /** Mehrere Monate auf einmal setzen (Import, zufälliges Auffüllen); vorhandene andere Monate bleiben */
+  mergeKataOfMonth(months: Readonly<Record<string, string>>): void {
+    const next = { ...this.kataOfMonth(), ...months };
+    this.kataOfMonth.set(next);
+    this.storage.write(KEY_MONTH, next);
+  }
+
   private migrateLegacy(): void {
     const oldPrefs = this.storage.read(LEGACY_PREFS, isBoolRecord);
     if (oldPrefs && this.storage.read(KEY_EXCLUDED, isStringArray) === null) {

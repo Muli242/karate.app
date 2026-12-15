@@ -1,0 +1,80 @@
+<div class="page">
+  <section class="panel">
+    <a class="crumb" routerLink="/einstellungen">‹ Einstellungen</a>
+    <h2>Kata des Monats</h2>
+    <p class="muted intro">Jahresplan im Voraus festlegen, vergangene Monate nachtragen oder ändern. Änderungen werden sofort gespeichert.</p>
+
+    <div class="year-bar">
+      <button type="button" class="icon-btn" (click)="setYear(-1)" aria-label="Vorheriges Jahr" title="Vorheriges Jahr">‹</button>
+      <span class="year">{{ year() }}</span>
+      <button type="button" class="icon-btn" (click)="setYear(1)" aria-label="Nächstes Jahr" title="Nächstes Jahr">›</button>
+      <span class="count muted">{{ plannedInYear() }} / 12 geplant</span>
+    </div>
+
+    <ul class="months">
+      @for (r of rows(); track r.month) {
+        <li class="month" [class.past]="r.past" [class.now]="r.now">
+          <label class="m-label" [for]="'m-' + r.month">
+            {{ r.label }}
+            @if (r.now) {
+              <span class="tag">aktuell</span>
+            }
+          </label>
+          <select class="select" [id]="'m-' + r.month" (change)="onSelect(r.month, $event)">
+            <option value="" [selected]="!r.kataId">– keine –</option>
+            @for (k of data.katas(); track k.id) {
+              <option [value]="k.id" [selected]="k.id === r.kataId">{{ k.name }}</option>
+            }
+          </select>
+        </li>
+      }
+    </ul>
+
+    <div class="tools">
+      <button type="button" class="btn btn-ghost btn-sm" (click)="fillYear()">🎲 Freie Monate zufällig füllen</button>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="clearYear()">Planung leeren</button>
+    </div>
+    <p class="muted small">Zufällig gefüllt wird nur ab dem aktuellen Monat, mit den Kata aus der Auswahl des Zufallsgenerators –
+      möglichst ohne Wiederholung.</p>
+
+    @if (info(); as msg) {
+      <p class="msg ok" role="status">✔ {{ msg }}</p>
+    }
+    @for (e of errors(); track e) {
+      <p class="msg err" role="alert">{{ e }}</p>
+    }
+    @if (warnings().length) {
+      <ul class="msg warn">
+        @for (w of warnings(); track w) {
+          <li>{{ w }}</li>
+        }
+      </ul>
+    }
+
+    <h3 class="section">Import &amp; Export</h3>
+    <p class="muted small">Gesamter Plan inkl. Historie als JSON-Datei – zum Sichern oder für ein anderes Gerät.
+      Beim Import werden Monate ergänzt bzw. überschrieben, andere bleiben erhalten.</p>
+    <div class="tools">
+      <button type="button" class="btn btn-ghost btn-sm" (click)="export()">⬇ Exportieren</button>
+      <label class="btn btn-ghost btn-sm">
+        ⬆ Importieren
+        <input type="file" accept=".json,application/json" hidden (change)="onImport($event)">
+      </label>
+    </div>
+
+    <h3 class="section">Historie</h3>
+    @if (history().length) {
+      <ul class="history">
+        @for (h of history(); track h.month) {
+          <li>
+            <button type="button" class="hist-btn" (click)="goTo(h.year)" [title]="'Jahr ' + h.year + ' anzeigen'">
+              <span class="muted">{{ h.label }}</span><span>{{ h.name }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted small">Noch keine vergangenen Monate eingetragen.</p>
+    }
+  </section>
+</div>

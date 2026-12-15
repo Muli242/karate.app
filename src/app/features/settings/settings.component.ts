@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { KataDataService } from '../../core/services/kata-data.service';
 import { PreferencesService } from '../../core/services/preferences.service';
+import { monthKey } from '../../core/utils/month.utils';
 import { ThemePickerComponent } from '../../shared/theme-picker/theme-picker.component';
 
 /**
@@ -12,7 +13,7 @@ import { ThemePickerComponent } from '../../shared/theme-picker/theme-picker.com
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [ThemePickerComponent],
+  imports: [ThemePickerComponent, RouterLink],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +33,15 @@ export class SettingsComponent {
   );
 
   protected readonly count = computed(() => this.included().size);
+
+  /** Kurzinfo für den Eintrag „Kata des Monats“ */
+  protected readonly monthSummary = computed(() => {
+    const plan = this.prefs.kataOfMonth();
+    const now = monthKey();
+    const current = this.data.byId(plan[now])?.name;
+    const ahead = Object.keys(plan).filter((m) => m > now).length;
+    return `${current ? `Aktuell: ${current}` : 'Aktueller Monat noch offen'} · ${ahead} ${ahead === 1 ? 'Monat' : 'Monate'} im Voraus geplant`;
+  });
   protected readonly total = computed(() => this.data.katas().length);
 
   protected toggle(id: string): void {
