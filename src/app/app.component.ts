@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { ApkUpdateService } from './core/native/apk-update.service';
 import { BackNavigationService } from './core/native/back-navigation.service';
+import { OrientationService } from './core/native/orientation.service';
 import { installNativeLinkHandler } from './core/native/native-links';
 import { AppUpdateService } from './core/services/app-update.service';
 import { ThemeService } from './core/services/theme.service';
@@ -31,6 +32,8 @@ export class AppComponent implements OnInit {
   protected readonly apk = inject(ApkUpdateService);
   /** Wird hier injiziert, damit das Design beim Start angewendet wird */
   protected readonly theme = inject(ThemeService);
+  /** gespeicherte Bildschirmausrichtung schon beim Start setzen */
+  private readonly orientation = inject(OrientationService);
 
   private readonly backNav = inject(BackNavigationService);
   protected readonly menuOpen = signal(false);
@@ -39,7 +42,9 @@ export class AppComponent implements OnInit {
     { path: '/kata', label: 'Kata-Trainer' },
     { path: '/kata-des-monats', label: 'Kata des Monats' },
     { path: '/formen', label: 'Formen & Anwendung' },
+    { path: '/trainingsplaene', label: 'Trainingspläne' },
     { path: '/fibel', label: 'Karate-Fibel' },
+    { path: '/daten', label: 'Daten' },
     { path: '/einstellungen', label: 'Einstellungen' },
     { path: '/ueber', label: 'Über die App' },
   ];

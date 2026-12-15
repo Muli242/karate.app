@@ -11,7 +11,10 @@
         <span class="tile-kanji" lang="ja" aria-hidden="true">{{ t.kanji }}</span>
         <span class="tile-body">
           <span class="tile-title">{{ t.title }}</span>
-          <span class="tile-text">{{ t.text }}</span>
+          <span class="tile-lead">{{ t.lead }}</span>
+          @if (t.text) {
+            <span class="tile-text">{{ t.text }}</span>
+          }
           <span class="tile-meta">{{ t.meta }}</span>
         </span>
         <span class="tile-arrow" aria-hidden="true">›</span>
@@ -26,9 +29,9 @@
         <span class="month-name">{{ k.name }} <span lang="ja">{{ k.kanji }}</span></span>
       </a>
     } @else {
-      <a class="month-link empty" routerLink="/kata-des-monats">
+      <a class="month-link empty" routerLink="/einstellungen/kata-des-monats">
         <span class="month-label">Kata des Monats · {{ monthName }}</span>
-        <span class="month-name">Noch nicht festgelegt – jetzt auswählen</span>
+        <span class="month-name">Noch nicht festgelegt – jetzt planen</span>
       </a>
     }
   </section>

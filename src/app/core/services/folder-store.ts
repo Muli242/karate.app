@@ -38,6 +38,18 @@ export class FolderStore {
     this.set(moveItem(this.folders(), from, to));
   }
 
+  /** Ordner aus einer Sicherung übernehmen (gleiche id = umbenennen, neue ergänzen) */
+  merge(raw: unknown): void {
+    if (!Array.isArray(raw)) return;
+    let all = [...this.folders()];
+    for (const f of raw) {
+      if (!f || typeof f.id !== 'string' || !f.id || typeof f.name !== 'string' || !f.name.trim()) continue;
+      const n = { id: f.id, name: f.name.trim().slice(0, 60) };
+      all = all.some((x) => x.id === n.id) ? all.map((x) => (x.id === n.id ? n : x)) : [...all, n];
+    }
+    this.set(all);
+  }
+
   private set(list: Folder[]): void {
     this.folders.set(list);
     try {

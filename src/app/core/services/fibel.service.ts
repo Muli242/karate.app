@@ -122,6 +122,33 @@ export class FibelService {
     if (file.chapters.length) void downloadJson(exportFileName(file.chapters), file);
   }
 
+  /** Eigene (importierte) Kapitel für die Datensicherung */
+  exportCustom(): StoredFibelChapter[] {
+    return this.custom();
+  }
+
+  /**
+   * Eigene Kapitel aus einer Datensicherung übernehmen: Kapitel mit gleicher ID werden ersetzt (Platz bleibt),
+   * neue hinten angehängt. Ungültige Kapitel aus der Datei lassen vorhandene unverändert.
+   */
+  restoreCustom(chapters: unknown[]): FibelImportSummary {
+    const before = this.custom();
+    const order = new Map(before.map((c, i) => [c.id, i]));
+    const ids = new Set(chapters.map((c) => (c && typeof c === 'object' ? (c as { id?: unknown }).id : null)).filter((id): id is string => typeof id === 'string'));
+    this.custom.set(before.filter((c) => !ids.has(c.id)));
+    const res = this.importText(JSON.stringify({ chapters }), 'Datensicherung');
+    // nicht übernommene (fehlerhafte) Kapitel: alte Fassung behalten
+    const now = new Set(this.custom().map((c) => c.id));
+    const kept = before.filter((c) => ids.has(c.id) && !now.has(c.id));
+    const list = [...this.custom(), ...kept]
+      .map((c, i) => ({ c, k: order.get(c.id) ?? before.length + i }))
+      .sort((a, b) => a.k - b.k)
+      .map((x) => x.c);
+    this.custom.set(list);
+    this.persist();
+    return res;
+  }
+
   /** Eigenes Kapitel löschen – nachfolgende eigene Kapitel rücken in der Nummerierung auf */
   removeChapter(id: string): void {
     this.custom.set(this.custom().filter((c) => c.id !== id));

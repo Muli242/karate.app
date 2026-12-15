@@ -6,6 +6,18 @@
     <app-theme-picker />
     <p class="muted hint">Wird sofort übernommen und gespeichert.</p>
 
+    <h3 class="section">Ausrichtung</h3>
+    <select class="select orient" aria-label="Bildschirmausrichtung" (change)="setOrientation($event)">
+      @for (o of orientations; track o.id) {
+        <option [value]="o.id" [selected]="ori.mode() === o.id">{{ o.name }}</option>
+      }
+    </select>
+    @if (ori.status() === 'blocked') {
+      <p class="muted hint">Die feste Ausrichtung klappt nur in der installierten App, nicht im Browser-Tab.</p>
+    } @else {
+      <p class="muted hint">Die App dreht sich dann beim Kippen des Geräts nicht mehr. Gilt nur für dieses Gerät.</p>
+    }
+
     <h3 class="section">Kata des Monats</h3>
     <a class="month-link" routerLink="/einstellungen/kata-des-monats">
       <span>

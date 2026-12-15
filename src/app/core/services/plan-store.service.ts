@@ -2,7 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { PlanBlock, StoredPlan, TrainingPlan } from '../models/training-plan.model';
 import { cleanPlan, parsePlan, planKeyOf } from '../utils/plan.utils';
 import { moveItem } from '../../shared/drag-list/drag-list.directive';
-import { FolderStore } from './folder-store';
+import { Folder, FolderStore } from './folder-store';
 import { StorageService } from './storage.service';
 
 const KEY_PLANS = 'kdt.trainingPlans';
@@ -111,6 +111,33 @@ export class PlanStoreService {
     delete ui[key];
     this.ui.set(ui);
     this.persist();
+  }
+
+  // ---------- Datensicherung (Menü „Daten“) ----------
+
+  /** Alle eigenen Pläne mit Ordnern und Reihenfolge */
+  exportData(): { planFolders: Folder[]; plans: StoredPlan[] } {
+    return { planFolders: this.folders(), plans: this._plans() };
+  }
+
+  /** Sicherung übernehmen: gleiche Pläne (Schlüssel) werden ersetzt, neue ergänzt; ungültige übersprungen */
+  importData(raw: { planFolders?: unknown; plans?: unknown }): { added: number; replaced: number; skipped: number } {
+    this.fs.merge(raw.planFolders);
+    let added = 0;
+    let replaced = 0;
+    let skipped = 0;
+    for (const p of Array.isArray(raw.plans) ? raw.plans : []) {
+      const res = this.importText(JSON.stringify(p?.plan ?? p), 'Datensicherung');
+      if (!res.key) {
+        skipped++;
+        continue;
+      }
+      if (res.replaced) replaced++;
+      else added++;
+      const folderId = typeof p?.folderId === 'string' && this.fs.folder(p.folderId) ? p.folderId : undefined;
+      if (folderId) this.setFolder(res.key, folderId);
+    }
+    return { added, replaced, skipped };
   }
 
   // ---------- Ordner und Reihenfolge ----------

@@ -190,11 +190,24 @@ Anleitung: `docs/ANDROID_APK.md`.
   zeigt nur noch an (plus Vorschau auf den nächsten Monat). 6 neue Tests.
 - **Build:** APK bei jedem Push auf `main`, GitHub Pages nur von Hand (seit v3.0).
 
+## v3.x (15.12.2026, 2) – Ausrichtung, Daten, Trainingspläne (vorbereitet), neue Startseite
+
+- **Einstellungen → Ausrichtung** wie im Fitness Trainer: Automatisch / Hochformat fest / Querformat fest
+  (`core/native/orientation.service.ts`, `@capacitor/screen-orientation`); gilt je Gerät, wird nicht exportiert.
+- **Neuer Menüpunkt „Daten“** (`#/daten`): eine Sicherungsdatei `karate-do-daten-<Datum>.json` mit wählbaren Teilen –
+  Formen & Anwendung (Pläne inkl. Ordner und Reihenfolge), eigene Fibel-Kapitel, Kata des Monats (Jahresplan & Historie),
+  Einstellungen (Design, Kata-Auswahl des Zufallsgenerators). Beim Import zeigt die App, was in der Datei steckt, und
+  übernimmt die gewählten Teile (gleiche Pläne/Kapitel/Monate ersetzt, neue ergänzt). Nicht enthalten: alles, was fest
+  zur App gehört (Kata-Daten, PDFs, Bilder, Fibel-Grundbestand, mitgelieferte Pläne) und die Bildschirmausrichtung.
+- **Neuer Menüpunkt „Trainingspläne“** (`#/trainingsplaene`): vorerst Platzhalter „in Vorbereitung“, Kachel auf der Startseite.
+- **Startseite:** vier Kacheln mit Titel, betonter Zeile, Beschreibung und Kennzahl – Kata Trainer, Formen & Anwendung,
+  Trainingspläne, Karate-Fibel. „Kata des Monats noch nicht festgelegt“ führt direkt zum Jahresplan.
+
 ## Offene Punkte / nächste Schritte
 
-1. **Neuer Abschnitt „Trainingspläne“** (nächstes Update) – Inhalt und Aufbau noch festlegen
+1. **Abschnitt „Trainingspläne“ füllen** (nächstes Update; Menü, Route und Startseiten-Kachel sind vorbereitet) – Inhalt, Datenformat und Aufbau festlegen; danach in „Daten“ aufnehmen
 2. Neue `package-lock.json` nach dem nächsten lokalen `npm install` committen
 3. Moves-Abweichungen (siehe v2.2.0) einmal gegenprüfen
 4. Bilder für künftige eigene Fibel-Kapitel im Bildverzeichnis (Abschnitt 5) eintragen
 5. Optional: Mitgelieferte Pläne (`public/data/plans/`) um `kihon_bunkai_7_9_12.json` ergänzen
-6. Optional: Ordner auch in der Fibel bzw. Export aller Pläne samt Ordnern in einer Datei
+6. Optional: Ordner auch in der Fibel

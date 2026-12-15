@@ -1,0 +1,47 @@
+<div class="page">
+  <section class="panel">
+    <h2>Daten sichern &amp; übertragen</h2>
+    <p class="muted intro">Alles, was du selbst angelegt hast, in einer Datei – zum Sichern oder für ein anderes Gerät.
+      Kata-Daten, PDFs, Bilder und der Grundbestand der Fibel gehören zur App und sind nicht enthalten.</p>
+
+    <h3 class="section">Exportieren</h3>
+    @for (p of parts; track p) {
+      <label class="row">
+        <input type="checkbox" [checked]="has(exp, p)" (change)="toggle(exp, p)">
+        <span>{{ label[p] }} <span class="muted">({{ info(p) }})</span></span>
+      </label>
+    }
+    <button type="button" class="btn btn-primary" [disabled]="!exp().size" (click)="export()">⬇ Exportieren</button>
+    <p class="muted small">In der APK öffnet sich das Teilen-Menü (z. B. „In Dateien speichern“ oder Drive).</p>
+  </section>
+
+  <section class="panel">
+    <h3 class="section first">Importieren</h3>
+    <label class="btn btn-ghost">
+      ⬆ Datei wählen
+      <input type="file" accept=".json,application/json" hidden (change)="pick($event)">
+    </label>
+
+    @if (found(); as f) {
+      <p class="muted small">Gefunden in der Datei – Auswahl übernehmen:</p>
+      @for (p of parts; track p) {
+        @if (f[p]) {
+          <label class="row">
+            <input type="checkbox" [checked]="has(imp, p)" (change)="toggle(imp, p)">
+            <span>{{ label[p] }} <span class="muted">({{ f[p] }})</span></span>
+          </label>
+        }
+      }
+      <p class="muted small">Gleiche Pläne, Kapitel und Monate werden ersetzt, neue ergänzt – Vorhandenes bleibt sonst erhalten.</p>
+      <button type="button" class="btn btn-primary" [disabled]="!imp().size" (click)="run()">Importieren</button>
+    }
+
+    @if (msg().length) {
+      <div class="note" [class.danger]="err()" role="status">
+        @for (m of msg(); track $index) {
+          <p>{{ m }}</p>
+        }
+      </div>
+    }
+  </section>
+</div>

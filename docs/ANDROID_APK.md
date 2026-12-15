@@ -8,6 +8,7 @@ Capacitor-Hülle. Die Web-Version (GitHub Pages) gibt es weiterhin; sie wird nur
 | Thema | PWA (Browser) | APK |
 |---|---|---|
 | Zurück-Taste/-Geste | Browser-Zurück | schließt Bildbetrachter, Dialoge und Menüs, sonst eine Ebene höher; auf der Startseite in den Hintergrund |
+| Ausrichtung | nur in der installierten PWA | Einstellungen → Ausrichtung: automatisch, Hochformat oder Querformat fest |
 | Zoom | Pinch-Zoom | Pinch-Zoom wie im Browser (Zwei-Finger-Geste, keine +/- Knöpfe); auf der Kata-Karte bricht ein zweiter Finger das Wischen ab |
 | Status- und Navigationsleiste | Farbe über `theme-color` | in der Farbe des gewählten Designs, Symbole hell bzw. dunkel passend (Plugin „ThemeBars“) |
 | Updates | Service Worker, Hinweis „Neue Version verfügbar“ | App sucht beim Start in den GitHub-Releases, Hinweis mit **Herunterladen**; zusätzlich *Über die App → Nach Updates suchen* |
@@ -56,10 +57,11 @@ Die Web-Version auf GitHub Pages wird seitdem nur noch von Hand veröffentlicht:
 
 Die APK hat einen eigenen Speicher und sieht die Daten der Browser-App nicht.
 
-- **Pläne (Formen & Anwendung, früher „Trainingspläne“):** in der PWA je Plan exportieren → in der APK importieren.
-  Mitgelieferte Pläne sind ohnehin enthalten.
-- **Eigene Fibel-Kapitel:** in der PWA im Inhaltsverzeichnis der Fibel *Exportieren* → in der APK *Importieren*.
-- **Einstellungen** (Design, Kata-Auswahl für den Zufallsgenerator, Kata des Monats) in der APK neu setzen.
+- **Einfachster Weg (ab dem Menüpunkt „Daten“):** in der PWA *Menü → Daten → Exportieren* (alle Teile angehakt),
+  in der APK *Menü → Daten → Datei wählen → Importieren*. Damit kommen Pläne samt Ordnern, eigene Fibel-Kapitel,
+  der Jahresplan „Kata des Monats“ und die Einstellungen in einem Schritt mit.
+- Einzeln geht es weiterhin über die jeweilige Seite (Plan exportieren, Fibel-Kapitel exportieren, Jahresplan exportieren).
+- Die Bildschirmausrichtung gilt je Gerät und wird in der APK unter *Einstellungen* gesetzt.
 
 Danach kann die PWA vom Startbildschirm entfernt werden.
 

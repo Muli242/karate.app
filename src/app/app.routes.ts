@@ -42,6 +42,17 @@ export const routes: Routes = [
       import('./features/plans/plan-editor/plan-editor.component').then((m) => m.PlanEditorComponent),
   },
   {
+    path: 'trainingsplaene',
+    title: 'Trainingspläne · Karate-Do',
+    loadComponent: () =>
+      import('./features/training-plans/training-plans.component').then((m) => m.TrainingPlansComponent),
+  },
+  {
+    path: 'daten',
+    title: 'Daten · Karate-Do',
+    loadComponent: () => import('./features/data/data.component').then((m) => m.DataComponent),
+  },
+  {
     path: 'fibel',
     title: 'Karate-Fibel · Karate-Do',
     loadComponent: () => import('./features/fibel/fibel-toc/fibel-toc.component').then((m) => m.FibelTocComponent),

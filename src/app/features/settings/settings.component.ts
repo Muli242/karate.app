@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { ORIENTATIONS, OrientationMode, OrientationService } from '../../core/native/orientation.service';
 import { KataDataService } from '../../core/services/kata-data.service';
 import { PreferencesService } from '../../core/services/preferences.service';
 import { monthKey } from '../../core/utils/month.utils';
@@ -22,6 +23,8 @@ export class SettingsComponent {
   private readonly router = inject(Router);
   private readonly prefs = inject(PreferencesService);
   protected readonly data = inject(KataDataService);
+  protected readonly ori = inject(OrientationService);
+  protected readonly orientations = ORIENTATIONS;
 
   protected readonly included = signal<ReadonlySet<string>>(
     new Set(
@@ -43,6 +46,10 @@ export class SettingsComponent {
     return `${current ? `Aktuell: ${current}` : 'Aktueller Monat noch offen'} · ${ahead} ${ahead === 1 ? 'Monat' : 'Monate'} im Voraus geplant`;
   });
   protected readonly total = computed(() => this.data.katas().length);
+
+  protected setOrientation(e: Event): void {
+    this.ori.set((e.target as HTMLSelectElement).value as OrientationMode);
+  }
 
   protected toggle(id: string): void {
     const next = new Set(this.included());

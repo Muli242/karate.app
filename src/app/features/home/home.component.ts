@@ -9,6 +9,8 @@ interface Tile {
   path: string;
   kanji: string;
   title: string;
+  /** erste, betonte Zeile */
+  lead: string;
   text: string;
   meta: string;
 }
@@ -37,23 +39,35 @@ export class HomeComponent {
       {
         path: '/kata',
         kanji: '形',
-        title: 'Kata-Zufallsgenerator',
-        text: 'Zufällige Kata mit Bedeutung, Embusen, Videos und Ablauf-PDF.',
+        title: 'Kata Trainer',
+        lead: 'Zufallsgenerator für das Kata Training',
+        text: 'Bedeutung, Embusen, Videos und Ablauf',
         meta: `${this.katas.katas().length} Kata`,
       },
       {
         path: '/formen',
-        kanji: '稽古',
+        kanji: '分解',
         title: 'Formen & Anwendung',
-        text: 'Kihon- und Bunkai-Pläne ansehen, in Ordnern sortieren, bearbeiten und neu erstellen.',
+        lead: 'Kihon no Kata, Kihon Kumite, Bunkai',
+        text: 'Abläufe und Anwendungen detailliert erklärt',
         meta: planCount ? `${planCount} ${planCount === 1 ? 'Plan' : 'Pläne'}` : 'Plan importieren oder anlegen',
+      },
+      {
+        path: '/trainingsplaene',
+        kanji: '稽古',
+        title: 'Trainingspläne',
+        lead: 'Komplette Trainingspläne für das Training im Dojo',
+        text: '',
+        // Anzahl folgt, sobald der Bereich mit dem nächsten Update Inhalte hat
+        meta: 'in Vorbereitung',
       },
       {
         path: '/fibel',
         kanji: '書',
         title: 'Karate-Fibel',
-        text: 'Nachschlagewerk: Etikette, Stände, Fußarbeit, Prinzipien, Bunkai und alle Kata.',
-        meta: 'mit Suche',
+        lead: 'Nachschlagewerk',
+        text: 'Etikette, Stände, Fußarbeit, Prinzipien, Bunkai und alle Kata',
+        meta: 'Mit Suche',
       },
     ];
   });

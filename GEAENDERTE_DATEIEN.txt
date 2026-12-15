@@ -25,3 +25,13 @@ src/app/features/settings/month-plan/                   (neu)
 src/app/features/home/home.component.ts
 src/app/features/about/about.component.ts
 README.md, docs/ANALYSE.md, docs/ANDROID_APK.md
+
+--- 2. Lieferung 15.12.2026 (zusätzlich) ---
+src/app/core/native/orientation.service.ts              (neu)
+src/app/features/data/                                  (neu)
+src/app/features/training-plans/                        (neu)
+src/app/core/services/folder-store.ts, plan-store.service.ts, fibel.service.ts
+src/app/features/settings/settings.component.*
+src/app/features/home/home.component.*
+src/app/app.component.ts, src/app/app.routes.ts, package.json
+docs/ANALYSE.md, docs/ANDROID_APK.md
