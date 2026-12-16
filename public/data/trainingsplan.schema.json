@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://karate-do-trainer/trainingsplan.schema.json",
-  "title": "Karate-Do Trainer – Trainingsplan (Dojo)",
-  "description": "Kompletter Trainingsplan für das Training im Dojo (Abschnitt „Trainingspläne“). Nachfolger des Formats von SuperGenerator.html.",
+  "title": "Karate-Do Trainer – Trainingsplan (Dojo), Version 2",
+  "description": "Kompletter Trainingsplan für das Training im Dojo (Abschnitt „Trainingspläne“). Jeder Baustein hat Tags und eine frei sortierbare Liste von Elementen. Dateien der Version 1 und des alten SuperGenerator.html werden beim Import umgewandelt.",
   "type": "object",
   "required": ["schemaVersion", "planId", "title", "blocks"],
   "additionalProperties": false,
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "const": 2 },
     "planId": { "type": "string", "minLength": 1, "description": "Eindeutige Kennung (auch Teil der Adresse)" },
     "title": { "type": "string", "minLength": 1 },
     "subtitle": { "type": "string" },
@@ -28,37 +28,79 @@
         "label": { "type": "string" }
       }
     },
-    "instruction": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": { "type": "string", "description": "Überschrift der Box; leer = „Anweisung“" },
-        "content": { "$ref": "#/$defs/text" }
-      }
+    "row": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/text" },
+      "description": "Tabellenzeile mit genau 3 Zellen (Textformat erlaubt)"
     },
-    "level": {
+    "item": {
       "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": { "type": "string" },
-        "description": { "$ref": "#/$defs/text" },
-        "tag": { "type": "string" }
-      }
+      "required": ["kind"],
+      "properties": { "id": { "type": "string" }, "kind": { "enum": ["text", "level", "instruction", "table", "links"] } },
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": { "id": { "type": "string" }, "kind": { "const": "text" }, "text": { "$ref": "#/$defs/text" } }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "kind": { "const": "level" },
+            "title": { "type": "string" },
+            "tag": { "type": "string" },
+            "text": { "$ref": "#/$defs/text" }
+          },
+          "description": "Level-Block, z. B. Anfänger / Fortgeschrittene"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "kind": { "const": "instruction" },
+            "title": { "type": "string", "description": "Überschrift (optional)" },
+            "icon": { "type": "string", "description": "Symbol (optional), z. B. ein Emoji" },
+            "text": { "$ref": "#/$defs/text" }
+          },
+          "description": "Anweisung – Ansage an die Gruppe"
+        },
+        {
+          "additionalProperties": false,
+          "required": ["rows"],
+          "properties": {
+            "id": { "type": "string" },
+            "kind": { "const": "table" },
+            "head": { "$ref": "#/$defs/row" },
+            "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+          },
+          "description": "Tabelle mit 3 Spalten, Zeilen nach Bedarf"
+        },
+        {
+          "additionalProperties": false,
+          "required": ["links"],
+          "properties": {
+            "id": { "type": "string" },
+            "kind": { "const": "links" },
+            "links": { "type": "array", "items": { "$ref": "#/$defs/link" } }
+          }
+        }
+      ]
     },
     "block": {
       "type": "object",
       "required": ["id", "type", "title"],
+      "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "type": { "enum": ["section", "infobox", "highlight", "note"] },
         "title": { "type": "string" },
-        "content": { "$ref": "#/$defs/text" },
-        "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/item" }, "description": "Elemente in Anzeigereihenfolge" },
         "minutes": { "type": "number", "minimum": 0, "description": "nur section: Dauer in Minuten (Grundlage der Gesamtdauer)" },
-        "durationText": { "type": "string", "description": "nur section: Anzeigetext, z. B. „3 × 3 Min.“" },
-        "levels": { "type": "array", "items": { "$ref": "#/$defs/level" }, "description": "nur section" },
-        "instructions": { "type": "array", "items": { "$ref": "#/$defs/instruction" }, "description": "nur section: Anweisungsboxen" },
-        "tag": { "type": "string", "description": "nur highlight" }
+        "durationText": { "type": "string", "description": "nur section: Anzeigetext, z. B. „3 × 3 Min.“" }
       }
     }
   }

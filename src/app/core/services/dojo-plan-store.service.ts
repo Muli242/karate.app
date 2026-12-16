@@ -43,7 +43,11 @@ export class DojoPlanStoreService {
   });
 
   constructor() {
-    const stored = (this.storage.read(KEY_PLANS, isList) ?? []).filter((p) => !normalizeDojoPlan(p.plan).errors.length);
+    // Gespeicherte Pläne normalisieren – wandelt Pläne der Version 1 in Version 2 (Elemente) um
+    const stored = (this.storage.read(KEY_PLANS, isList) ?? []).flatMap((p) => {
+      const r = normalizeDojoPlan(p.plan);
+      return r.plan ? [{ ...p, plan: r.plan }] : [];
+    });
     this._plans.set(stored);
     this.collapsed.set(this.storage.read(KEY_UI, isUiMap) ?? {});
   }
@@ -177,7 +181,12 @@ export class DojoPlanStoreService {
     if (!raw) return null;
     const r = normalizeDojoPlan(raw);
     // Entwürfe dürfen unvollständig sein (z. B. Titel fehlt) – dann tolerant übernehmen
-    return r.plan ?? (typeof raw === 'object' && Array.isArray((raw as DojoPlan).blocks) ? (raw as DojoPlan) : null);
+    if (r.plan) return r.plan;
+    if (typeof raw !== 'object' || !Array.isArray((raw as DojoPlan).blocks)) return null;
+    // Titel fehlt o. Ä.: mit Platzhalter normalisieren (wandelt auch alte Entwürfe in Version 2 um), dann Kopf zurücksetzen
+    const o = raw as Record<string, unknown>;
+    const r2 = normalizeDojoPlan({ ...o, title: 'Entwurf' });
+    return r2.plan ? { ...r2.plan, title: typeof o['title'] === 'string' ? o['title'] : '', planId: typeof o['planId'] === 'string' ? o['planId'] : '' } : null;
   }
 
   writeDraft(key: string, plan: DojoPlan): void {

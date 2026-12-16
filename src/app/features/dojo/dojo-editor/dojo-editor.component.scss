@@ -189,34 +189,229 @@ textarea {
   }
 }
 
-.levels,
-.links {
-  margin-top: 0.6rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--border);
+/* ---------- Tags ---------- */
+.tags-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--shade) / calc(0.25 * var(--shade-k)));
 
-  h4 {
-    margin: 0 0 0.4rem;
-    font-size: 0.88rem;
+  .tag-input {
+    flex: 1 1 8rem;
+    width: auto;
+    min-width: 6rem;
+    margin: 0;
+    padding: 0.25rem 0.4rem;
+    border: none;
+    background: none;
+  }
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.1rem 0.25rem 0.1rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
   }
 
+  .tag-mv {
+    color: var(--text-muted);
+  }
+}
+
+/* ---------- Elemente ---------- */
+.items-title {
+  margin: 0.4rem 0 0.4rem;
+  font-size: 0.88rem;
+
   .muted {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 400;
   }
 }
 
-.level {
-  margin-bottom: 0.5rem;
-  padding: 0.55rem 0.6rem 0.5rem;
-  border: 1px solid var(--border);
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.15rem 0 0.3rem;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--text) 3%, transparent);
+
+  &.drop-end {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
 }
 
-.level.instr {
-  border-left: 4px solid var(--warn);
-  background: color-mix(in srgb, var(--warn) 7%, transparent);
+.items-empty {
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.item {
+  position: relative;
+  padding: 0.3rem 0.55rem 0.45rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text) 3%, var(--surface));
+
+  &.drop-before::before {
+    content: '';
+    position: absolute;
+    top: calc(-0.25rem - 2px);
+    right: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  &.item-level {
+    border-left: 4px solid var(--accent);
+  }
+
+  &.item-instruction {
+    border-left: 4px solid var(--warn);
+    background: color-mix(in srgb, var(--warn) 7%, var(--surface));
+  }
+
+  &.item-table {
+    border-left: 4px solid var(--info);
+  }
+
+  &.item-links {
+    border-style: dashed;
+  }
+
+  textarea {
+    margin-bottom: 0.2rem;
+  }
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.item-handle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.item-kind {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.icon-field {
+  flex: 0 1 5.5rem;
+}
+
+.move-to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 0 0.5rem;
+  padding: 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+
+  .muted {
+    width: 100%;
+    font-size: 0.78rem;
+  }
+}
+
+.item-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Tabelle ---------- */
+.tbl-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.3rem 0 0.4rem;
+}
+
+.trow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 2.2rem;
+  gap: 0.25rem;
+  align-items: start;
+
+  input,
+  textarea {
+    margin: 0;
+    padding: 0.4rem 0.45rem;
+    font-size: 0.8rem;
+    resize: vertical;
+  }
+
+  textarea {
+    min-height: 2.3rem;
+    field-sizing: content;
+  }
+
+  &.thead input {
+    font-weight: 700;
+  }
 }
 
 .danger {

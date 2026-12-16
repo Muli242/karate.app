@@ -88,121 +88,168 @@
                   </label>
                 </div>
               }
-              @if (b.type === 'highlight') {
-                <label class="field">
-                  <span>Tag</span>
-                  <input type="text" [value]="b.tag ?? ''" (input)="setText(b.id, 'tag', $event)" placeholder="z. B. Fokus">
-                </label>
-              }
 
               <div class="field">
-                <span>{{ b.type === 'note' ? 'Text' : 'Inhalt' }}</span>
-                <div class="fmt">
-                  <button type="button" (click)="fmt(ta, 'bold', b.id, 'content')" title="Fett (**…**)"><b>B</b></button>
-                  <button type="button" (click)="fmt(ta, 'list', b.id, 'content')" title="Listenpunkt am Zeilenanfang">• Liste</button>
-                  <button type="button" (click)="fmt(ta, 'sub', b.id, 'content')" title="Unterpunkt am Zeilenanfang">↳ Unterpunkt</button>
+                <span>Tags</span>
+                <div class="tags-edit">
+                  @for (t of b.tags ?? []; track t; let k = $index; let first = $first; let last = $last) {
+                    <span class="tag-chip">
+                      @if (!first) {
+                        <button type="button" class="tag-mv" (click)="moveTag(b.id, k, -1)" [attr.aria-label]="'Tag ' + t + ' nach links'">‹</button>
+                      }
+                      {{ t }}
+                      @if (!last) {
+                        <button type="button" class="tag-mv" (click)="moveTag(b.id, k, 1)" [attr.aria-label]="'Tag ' + t + ' nach rechts'">›</button>
+                      }
+                      <button type="button" class="tag-rm" (click)="removeTag(b.id, k)" [attr.aria-label]="'Tag ' + t + ' entfernen'">✕</button>
+                    </span>
+                  }
+                  <input #tagIn type="text" class="tag-input" placeholder="Tag + Enter" enterkeyhint="done"
+                    (keydown)="tagKey(b.id, $event)" (blur)="addTags(b.id, tagIn)" aria-label="Neuer Tag">
                 </div>
-                <textarea #ta rows="4" [value]="b.content ?? ''" (input)="setText(b.id, 'content', $event)"></textarea>
               </div>
 
-              @if (b.type === 'section') {
-                <div class="levels">
-                  <h4>Level-Blöcke <span class="muted">(z. B. Anfänger / Fortgeschrittene)</span></h4>
-                  @for (l of b.levels ?? []; track $index; let k = $index; let last = $last) {
-                    <div class="level">
-                      <div class="row2">
-                        <label class="field">
-                          <span>Titel</span>
-                          <input type="text" [value]="l.title" (input)="setLevel(b.id, k, 'title', $event)">
-                        </label>
-                        <label class="field small">
-                          <span>Tag</span>
-                          <input type="text" [value]="l.tag ?? ''" (input)="setLevel(b.id, k, 'tag', $event)" placeholder="z. B. 9.–7. Kyu">
-                        </label>
-                      </div>
-                      <div class="field">
-                        <span>Beschreibung</span>
-                        <div class="fmt">
-                          <button type="button" (click)="fmt(lta, 'bold', b.id, 'description', k)"><b>B</b></button>
-                          <button type="button" (click)="fmt(lta, 'list', b.id, 'description', k)">• Liste</button>
-                          <button type="button" (click)="fmt(lta, 'sub', b.id, 'description', k)">↳ Unterpunkt</button>
-                        </div>
-                        <textarea #lta rows="3" [value]="l.description" (input)="setLevel(b.id, k, 'description', $event)"></textarea>
-                      </div>
-                      <div class="mini-actions">
-                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="k === 0" (click)="moveLevel(b.id, k, -1)" aria-label="Level nach oben">↑</button>
-                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="last" (click)="moveLevel(b.id, k, 1)" aria-label="Level nach unten">↓</button>
-                        <button type="button" class="btn btn-ghost btn-sm danger" (click)="removeLevel(b.id, k)">Entfernen</button>
-                      </div>
+              <h4 class="items-title">Inhalt <span class="muted">– Elemente am Griff ⠿ ziehen, auch in andere Bausteine</span></h4>
+              <div class="items" [appDragGroup]="'dojo-items'" [dragListId]="b.id" (transfer)="transfer($event)">
+                @for (it of b.items; track it.id; let k = $index) {
+                  <div [class]="'item item-' + it.kind" data-dg-item [id]="'it-' + it.id">
+                    <div class="item-head">
+                      <span class="item-handle" title="Ziehen – auch in andere Bausteine" aria-label="Element verschieben (ziehen)">⠿</span>
+                      <span class="item-kind">{{ itemIcon[it.kind] }} {{ itemLabel[it.kind] }}</span>
+                      <app-kebab [items]="itemMenu(b, i, it, k)" />
                     </div>
-                  }
-                  <button type="button" class="btn btn-ghost btn-sm" (click)="addLevel(b.id)">＋ Level-Block</button>
-                </div>
 
-                <div class="levels instrs">
-                  <h4>Anweisungsboxen <span class="muted">(Ansage an die Gruppe, z. B. Ablauf oder Partnerwechsel)</span></h4>
-                  @for (x of b.instructions ?? []; track $index; let k = $index; let last = $last) {
-                    <div class="level instr">
-                      <label class="field">
-                        <span>Überschrift <span class="muted">(leer = „Anweisung“)</span></span>
-                        <input type="text" [value]="x.title ?? ''" (input)="setInstr(b.id, k, 'title', $event)" placeholder="Anweisung">
-                      </label>
-                      <div class="field">
-                        <span>Text</span>
-                        <div class="fmt">
-                          <button type="button" (click)="fmtInstr(ita, 'bold', b.id, k)"><b>B</b></button>
-                          <button type="button" (click)="fmtInstr(ita, 'list', b.id, k)">• Liste</button>
-                          <button type="button" (click)="fmtInstr(ita, 'sub', b.id, k)">↳ Unterpunkt</button>
-                        </div>
-                        <textarea #ita rows="3" [value]="x.content" (input)="setInstr(b.id, k, 'content', $event)"></textarea>
-                      </div>
-                      <div class="mini-actions">
-                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="k === 0" (click)="moveInstr(b.id, k, -1)" aria-label="Anweisung nach oben">↑</button>
-                        <button type="button" class="btn btn-ghost btn-sm" [disabled]="last" (click)="moveInstr(b.id, k, 1)" aria-label="Anweisung nach unten">↓</button>
-                        <button type="button" class="btn btn-ghost btn-sm danger" (click)="removeInstr(b.id, k)">Entfernen</button>
-                      </div>
-                    </div>
-                  }
-                  <button type="button" class="btn btn-ghost btn-sm" (click)="addInstr(b.id)">＋ Anweisungsbox</button>
-                </div>
-              }
-
-              @if (b.type !== 'note') {
-                <div class="links">
-                  <h4>Verweise <span class="muted">(Fibel, Kata, Formen &amp; Anwendung)</span></h4>
-                  @for (l of b.links ?? []; track $index; let k = $index) {
-                    <div class="link-row">
-                      <select class="select" (change)="setLink(b.id, k, 'kind', $event)" aria-label="Art des Verweises">
-                        <option value="fibel" [selected]="l.kind === 'fibel'">Fibel</option>
-                        <option value="kata" [selected]="l.kind === 'kata'">Kata</option>
-                        <option value="formen" [selected]="l.kind === 'formen'">Formen</option>
-                      </select>
-                      <select class="select" (change)="setLink(b.id, k, 'ref', $event)" aria-label="Ziel des Verweises">
-                        <option value="" [selected]="!l.ref">– wählen –</option>
-                        @switch (l.kind) {
-                          @case ('kata') {
-                            @for (k2 of katas.katas(); track k2.id) {
-                              <option [value]="k2.id" [selected]="k2.id === l.ref">{{ k2.name }}</option>
-                            }
-                          }
-                          @case ('formen') {
-                            @for (f of forms.plans(); track f.key) {
-                              <option [value]="f.key" [selected]="f.key === l.ref">{{ f.plan.meta.title }}</option>
-                            }
-                          }
-                          @default {
-                            @for (c of fibel.chapters(); track c.id) {
-                              <option [value]="c.id" [selected]="c.id === l.ref">{{ c.number }}. {{ c.title }}</option>
-                            }
-                          }
+                    @if (moving()?.item === it.id) {
+                      <div class="move-to" role="group" aria-label="Verschieben nach">
+                        <span class="muted">Verschieben nach:</span>
+                        @for (t of moveTargets(b.id); track t.id) {
+                          <button type="button" class="btn btn-ghost btn-sm" (click)="moveTo(b.id, it.id, t.id)">{{ t.label }}</button>
                         }
-                      </select>
-                      <button type="button" class="icon-btn rm" (click)="removeLink(b.id, k)" aria-label="Verweis entfernen" title="Entfernen">✕</button>
-                    </div>
-                  }
-                  <button type="button" class="btn btn-ghost btn-sm" (click)="addLink(b.id)">＋ Verweis</button>
-                </div>
-              }
+                        <button type="button" class="btn btn-ghost btn-sm" (click)="moving.set(null)">Abbrechen</button>
+                      </div>
+                    }
+
+                    @switch (it.kind) {
+                      @case ('text') {
+                        <div class="field">
+                          <div class="fmt">
+                            <button type="button" (click)="fmt(ta, 'bold', b.id, it.id)" title="Fett (**…**)"><b>B</b></button>
+                            <button type="button" (click)="fmt(ta, 'list', b.id, it.id)" title="Listenpunkt am Zeilenanfang">• Liste</button>
+                            <button type="button" (click)="fmt(ta, 'sub', b.id, it.id)" title="Unterpunkt am Zeilenanfang">↳ Unterpunkt</button>
+                          </div>
+                          <textarea #ta rows="4" [value]="it.text" (input)="setItem(b.id, it.id, 'text', $event)" aria-label="Text"></textarea>
+                        </div>
+                      }
+                      @case ('level') {
+                        <div class="row2">
+                          <label class="field">
+                            <span>Titel</span>
+                            <input type="text" [value]="it.title" (input)="setItem(b.id, it.id, 'title', $event)" placeholder="z. B. Anfänger">
+                          </label>
+                          <label class="field small">
+                            <span>Tag</span>
+                            <input type="text" [value]="it.tag ?? ''" (input)="setItem(b.id, it.id, 'tag', $event)" placeholder="z. B. 9.–7. Kyu">
+                          </label>
+                        </div>
+                        <div class="field">
+                          <span>Beschreibung</span>
+                          <div class="fmt">
+                            <button type="button" (click)="fmt(lta, 'bold', b.id, it.id)"><b>B</b></button>
+                            <button type="button" (click)="fmt(lta, 'list', b.id, it.id)">• Liste</button>
+                            <button type="button" (click)="fmt(lta, 'sub', b.id, it.id)">↳ Unterpunkt</button>
+                          </div>
+                          <textarea #lta rows="3" [value]="it.text" (input)="setItem(b.id, it.id, 'text', $event)"></textarea>
+                        </div>
+                      }
+                      @case ('instruction') {
+                        <div class="row2 instr-row">
+                          <label class="field">
+                            <span>Überschrift <span class="muted">(optional)</span></span>
+                            <input type="text" [value]="it.title ?? ''" (input)="setItem(b.id, it.id, 'title', $event)" placeholder="z. B. Ablauf">
+                          </label>
+                          <label class="field icon-field">
+                            <span>Symbol</span>
+                            <input type="text" maxlength="4" [value]="it.icon ?? ''" (input)="setItem(b.id, it.id, 'icon', $event)" placeholder="–">
+                          </label>
+                        </div>
+                        <div class="field">
+                          <span>Text <span class="muted">(auch als Liste)</span></span>
+                          <div class="fmt">
+                            <button type="button" (click)="fmt(ita, 'bold', b.id, it.id)"><b>B</b></button>
+                            <button type="button" (click)="fmt(ita, 'list', b.id, it.id)">• Liste</button>
+                            <button type="button" (click)="fmt(ita, 'sub', b.id, it.id)">↳ Unterpunkt</button>
+                          </div>
+                          <textarea #ita rows="3" [value]="it.text" (input)="setItem(b.id, it.id, 'text', $event)"></textarea>
+                        </div>
+                      }
+                      @case ('table') {
+                        <label class="check"><input type="checkbox" [checked]="!!it.head" (change)="toggleHead(b.id, it.id)"> Kopfzeile</label>
+                        <div class="tbl-edit">
+                          @if (it.head; as h) {
+                            <div class="trow thead">
+                              @for (c of [0, 1, 2]; track c) {
+                                <input type="text" [value]="h[c] ?? ''" (input)="setCell(b.id, it.id, -1, c, $event)" [attr.aria-label]="'Kopf Spalte ' + (c + 1)" [placeholder]="'Spalte ' + (c + 1)">
+                              }
+                              <span class="trow-sp"></span>
+                            </div>
+                          }
+                          @for (r of it.rows; track $index; let ri = $index) {
+                            <div class="trow">
+                              @for (c of [0, 1, 2]; track c) {
+                                <textarea rows="1" [value]="r[c] ?? ''" (input)="setCell(b.id, it.id, ri, c, $event)" [attr.aria-label]="'Zeile ' + (ri + 1) + ', Spalte ' + (c + 1)"></textarea>
+                              }
+                              <app-kebab [items]="rowMenu(b.id, it.id, ri, it.rows.length)" />
+                            </div>
+                          }
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm" (click)="addRow(b.id, it.id)">＋ Zeile</button>
+                      }
+                      @case ('links') {
+                        @for (l of it.links; track $index; let k2 = $index) {
+                          <div class="link-row">
+                            <select class="select" (change)="setLink(b.id, it.id, k2, 'kind', $event)" aria-label="Art des Verweises">
+                              <option value="fibel" [selected]="l.kind === 'fibel'">Fibel</option>
+                              <option value="kata" [selected]="l.kind === 'kata'">Kata</option>
+                              <option value="formen" [selected]="l.kind === 'formen'">Formen</option>
+                            </select>
+                            <select class="select" (change)="setLink(b.id, it.id, k2, 'ref', $event)" aria-label="Ziel des Verweises">
+                              <option value="" [selected]="!l.ref">– wählen –</option>
+                              @switch (l.kind) {
+                                @case ('kata') {
+                                  @for (k3 of katas.katas(); track k3.id) {
+                                    <option [value]="k3.id" [selected]="k3.id === l.ref">{{ k3.name }}</option>
+                                  }
+                                }
+                                @case ('formen') {
+                                  @for (f of forms.plans(); track f.key) {
+                                    <option [value]="f.key" [selected]="f.key === l.ref">{{ f.plan.meta.title }}</option>
+                                  }
+                                }
+                                @default {
+                                  @for (c of fibel.chapters(); track c.id) {
+                                    <option [value]="c.id" [selected]="c.id === l.ref">{{ c.number }}. {{ c.title }}</option>
+                                  }
+                                }
+                              }
+                            </select>
+                            <button type="button" class="icon-btn rm" (click)="removeLink(b.id, it.id, k2)" aria-label="Verweis entfernen" title="Entfernen">✕</button>
+                          </div>
+                        }
+                        <button type="button" class="btn btn-ghost btn-sm" (click)="addLink(b.id, it.id)">＋ Verweis</button>
+                      }
+                    }
+                  </div>
+                }
+                @if (!b.items.length) {
+                  <p class="items-empty muted">Noch kein Inhalt – unten ein Element hinzufügen oder eines hierher ziehen.</p>
+                }
+              </div>
+
+              <div class="item-add">
+                @for (kind of itemKinds; track kind) {
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="addItem(b.id, kind)">＋ {{ itemLabel[kind] }}</button>
+                }
+              </div>
             </div>
           }
         </section>
@@ -216,7 +263,7 @@
       }
     </div>
 
-    <p class="muted hint">Format: <code>**fett**</code>, Listen mit <code>- </code>, Unterpunkte mit <code>  - </code> (zwei Leerzeichen davor), Leerzeile = neuer Absatz.</p>
+    <p class="muted hint">Format (Text, Beschreibung, Anweisung, Tabellenzellen): <code>**fett**</code>, Listen mit <code>- </code>, Unterpunkte mit <code>  - </code> (zwei Leerzeichen davor), Leerzeile = neuer Absatz.</p>
 
     @if (errors().length) {
       <ul class="errors" role="alert">

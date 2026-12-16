@@ -1,11 +1,12 @@
 import {
   DojoBlock,
   DojoBlockType,
-  DojoInstruction,
-  DojoLevel,
+  DojoItem,
+  DojoItemKind,
   DojoLink,
   DojoPlan,
   DojoSection,
+  TABLE_COLS,
 } from '../models/dojo-plan.model';
 import { slugify } from './kata.utils';
 
@@ -32,21 +33,34 @@ export function newBlockId(prefix = 'b'): string {
 }
 
 export function emptyDojoPlan(): DojoPlan {
-  return { schemaVersion: 1, planId: '', title: '', showTotal: true, numbering: true, blocks: [] };
+  return { schemaVersion: 2, planId: '', title: '', showTotal: true, numbering: true, blocks: [] };
+}
+
+export function newItem(kind: DojoItemKind): DojoItem {
+  const id = newBlockId('i');
+  switch (kind) {
+    case 'text':
+      return { id, kind, text: '' };
+    case 'level':
+      return { id, kind, title: '', tag: '', text: '' };
+    case 'instruction':
+      return { id, kind, title: '', icon: '', text: '' };
+    case 'table':
+      return { id, kind, head: ['', '', ''], rows: [['', '', ''], ['', '', '']] };
+    case 'links':
+      return { id, kind, links: [{ kind: 'fibel', ref: '' }] };
+  }
 }
 
 export function newBlock(type: DojoBlockType): DojoBlock {
   const id = newBlockId(type.slice(0, 3));
-  switch (type) {
-    case 'section':
-      return { id, type, title: '', minutes: 10, content: '', levels: [] };
-    case 'infobox':
-      return { id, type, title: '', content: '' };
-    case 'highlight':
-      return { id, type, title: '', content: '', tag: '' };
-    case 'note':
-      return { id, type, title: '', content: '' };
-  }
+  const items = [newItem('text')];
+  return type === 'section' ? { id, type, title: '', minutes: 10, tags: [], items } : { id, type, title: '', tags: [], items };
+}
+
+/** Kopie eines Elements mit neuer Kennung */
+export function copyItem(it: DojoItem): DojoItem {
+  return { ...(JSON.parse(JSON.stringify(it)) as DojoItem), id: newBlockId('i') };
 }
 
 /**
@@ -111,7 +125,7 @@ export function formatDate(iso: string | undefined): string {
 }
 
 /**
- * Plan-Datei prüfen und normalisieren. Akzeptiert das neue Format (schemaVersion 1)
+ * Plan-Datei prüfen und normalisieren. Akzeptiert Version 2 (Elemente), Version 1 (content/levels/…)
  * und Dateien des alten Generators (Minuten aus dem Dauer-Text, theme/collapsed werden verworfen).
  */
 export function parseDojoPlan(text: string): DojoParseResult {
@@ -132,7 +146,8 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
   // Alte Generator-Dateien: Kopf ggf. in "header"/"meta", kein schemaVersion
   const head = isObj(raw['header']) ? raw['header'] : isObj(raw['meta']) ? raw['meta'] : raw;
   const legacy = raw['schemaVersion'] === undefined;
-  if (!legacy && raw['schemaVersion'] !== 1) errors.push(`schemaVersion ${str(raw['schemaVersion'])} wird nicht unterstützt (erwartet: 1).`);
+  if (!legacy && raw['schemaVersion'] !== 1 && raw['schemaVersion'] !== 2)
+    errors.push(`schemaVersion ${str(raw['schemaVersion'])} wird nicht unterstützt (erwartet: 1 oder 2).`);
   if (!Array.isArray(raw['blocks'])) {
     errors.push('„blocks“ fehlt oder ist keine Liste.');
     return { plan: null, errors, warnings, legacy };
@@ -145,7 +160,7 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
 
   const showTotalRaw = head['showTotal'] ?? head['showTotalDuration'] ?? raw['showTotal'] ?? raw['showTotalDuration'];
   const plan: DojoPlan = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     planId: opt(raw['planId']) ?? opt(head['planId']) ?? '',
     title,
     subtitle: opt(head['subtitle'] ?? raw['subtitle']),
@@ -157,6 +172,7 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
   if (!plan.planId) plan.planId = slugify(title) || 'trainingsplan';
 
   const ids = new Set<string>();
+  const itemIds = new Set<string>();
   (raw['blocks'] as unknown[]).forEach((b, i) => {
     const where = `Block ${i + 1}`;
     if (!isObj(b)) {
@@ -175,12 +191,8 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
       warnings.push(`${where}: doppelte ID „${old}“ → „${id}“.`);
     }
     ids.add(id);
-    const base = {
-      id,
-      title: str(b['title'] ?? b['heading']).trim(),
-      content: str(b['content'] ?? b['text']) || undefined,
-      links: parseLinks(b['links'], where, warnings),
-    };
+    const tags = parseTags(b['tags'] ?? b['tag']);
+    const base = { id, title: str(b['title'] ?? b['heading']).trim(), tags, items: parseItems(b, where, warnings, itemIds) };
     if (type === 'section') {
       const durText = opt(b['durationText'] ?? b['duration']);
       let minutes = typeof b['minutes'] === 'number' && b['minutes'] >= 0 ? b['minutes'] : undefined;
@@ -189,13 +201,7 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
       const section: DojoSection = { ...base, type, minutes };
       // Anzeigetext nur behalten, wenn er mehr sagt als „15 Min.“
       if (durText && !/^\d+(?:[.,]\d+)?\s*(min\.?|minuten)?$/i.test(durText)) section.durationText = durText;
-      const levels = parseLevels(b['levels'] ?? b['kumite'] ?? b['levelBlocks'], where, warnings);
-      if (levels.length) section.levels = levels;
-      const instructions = parseInstructions(b['instructions'], where, warnings);
-      if (instructions.length) section.instructions = instructions;
       plan.blocks.push(section);
-    } else if (type === 'highlight') {
-      plan.blocks.push({ ...base, type, tag: opt(b['tag']) });
     } else {
       plan.blocks.push({ ...base, type });
     }
@@ -212,28 +218,88 @@ export function normalizeDojoPlan(raw: unknown): DojoParseResult {
   return { plan: errors.length ? null : plan, errors, warnings, legacy };
 }
 
-function parseLevels(raw: unknown, where: string, warnings: string[]): DojoLevel[] {
-  if (raw === undefined) return [];
-  if (!Array.isArray(raw)) {
-    warnings.push(`${where}: Level-Blöcke sind keine Liste und wurden ignoriert.`);
-    return [];
+function parseTags(raw: unknown): string[] {
+  const list = Array.isArray(raw) ? raw : typeof raw === 'string' ? [raw] : [];
+  const out: string[] = [];
+  for (const t of list) {
+    const v = str(t).trim();
+    if (v && !out.includes(v)) out.push(v);
   }
-  return raw
-    .filter(isObj)
-    .map((l) => ({ title: str(l['title']).trim(), description: str(l['description'] ?? l['desc'] ?? l['text']), tag: opt(l['tag']) }))
-    .filter((l) => l.title || l.description);
+  return out;
 }
 
-function parseInstructions(raw: unknown, where: string, warnings: string[]): DojoInstruction[] {
-  if (raw === undefined) return [];
-  if (!Array.isArray(raw)) {
-    warnings.push(`${where}: Anweisungsboxen sind keine Liste und wurden ignoriert.`);
-    return [];
+/**
+ * Elemente eines Bausteins. Version 2: Liste „items“.
+ * Version 1 / alter Generator: content → Text, levels (kumite, levelBlocks) → Level-Blöcke,
+ * instructions → Anweisungen, links → Verweise – in dieser Reihenfolge.
+ */
+function parseItems(b: Record<string, unknown>, where: string, warnings: string[], ids: Set<string>): DojoItem[] {
+  const id = (v: unknown) => {
+    let x = opt(v) ?? newBlockId('i');
+    while (ids.has(x)) x = newBlockId('i');
+    ids.add(x);
+    return x;
+  };
+  const out: DojoItem[] = [];
+
+  if (b['items'] !== undefined) {
+    if (!Array.isArray(b['items'])) {
+      warnings.push(`${where}: „items“ ist keine Liste und wurde ignoriert.`);
+      return out;
+    }
+    (b['items'] as unknown[]).forEach((x, k) => {
+      if (!isObj(x)) return;
+      const kind = str(x['kind']);
+      switch (kind) {
+        case 'text':
+          out.push({ id: id(x['id']), kind, text: str(x['text']) });
+          break;
+        case 'level':
+          out.push({ id: id(x['id']), kind, title: str(x['title']).trim(), tag: opt(x['tag']), text: str(x['text'] ?? x['description']) });
+          break;
+        case 'instruction':
+          out.push({ id: id(x['id']), kind, title: opt(x['title']), icon: opt(x['icon']), text: str(x['text'] ?? x['content']) });
+          break;
+        case 'table': {
+          const row = (r: unknown) => Array.from({ length: TABLE_COLS }, (_, c) => (Array.isArray(r) ? str(r[c]) : ''));
+          const head = Array.isArray(x['head']) ? row(x['head']) : undefined;
+          const rows = Array.isArray(x['rows']) ? (x['rows'] as unknown[]).map(row) : [];
+          if (Array.isArray(x['rows']) && (x['rows'] as unknown[]).some((r) => Array.isArray(r) && r.length > TABLE_COLS))
+            warnings.push(`${where}, Element ${k + 1}: Tabelle hat mehr als ${TABLE_COLS} Spalten – überzählige wurden entfernt.`);
+          out.push({ id: id(x['id']), kind, head, rows });
+          break;
+        }
+        case 'links': {
+          const links = parseLinks(x['links'], where, warnings) ?? [];
+          out.push({ id: id(x['id']), kind, links });
+          break;
+        }
+        default:
+          warnings.push(`${where}, Element ${k + 1}: unbekannte Art „${kind || '(fehlt)'}“ wurde ignoriert.`);
+      }
+    });
+    return out;
   }
-  return raw
-    .filter(isObj)
-    .map((x) => ({ title: opt(x['title']), content: str(x['content'] ?? x['text']) }))
-    .filter((x) => x.title || x.content.trim());
+
+  // Version 1 und alter Generator
+  const content = str(b['content'] ?? b['text']);
+  if (content.trim()) out.push({ id: id(undefined), kind: 'text', text: content });
+  const levels = b['levels'] ?? b['kumite'] ?? b['levelBlocks'];
+  if (levels !== undefined && !Array.isArray(levels)) warnings.push(`${where}: Level-Blöcke sind keine Liste und wurden ignoriert.`);
+  if (Array.isArray(levels))
+    for (const l of levels.filter(isObj)) {
+      const title = str(l['title']).trim();
+      const text = str(l['description'] ?? l['desc'] ?? l['text']);
+      if (title || text) out.push({ id: id(undefined), kind: 'level', title, tag: opt(l['tag']), text });
+    }
+  if (Array.isArray(b['instructions']))
+    for (const x of (b['instructions'] as unknown[]).filter(isObj)) {
+      const text = str(x['content'] ?? x['text']);
+      if (opt(x['title']) || text.trim()) out.push({ id: id(undefined), kind: 'instruction', title: opt(x['title']), text });
+    }
+  const links = parseLinks(b['links'], where, warnings);
+  if (links?.length) out.push({ id: id(undefined), kind: 'links', links });
+  return out;
 }
 
 function parseLinks(raw: unknown, where: string, warnings: string[]): DojoLink[] | undefined {
@@ -249,10 +315,45 @@ function parseLinks(raw: unknown, where: string, warnings: string[]): DojoLink[]
   return out.length ? out : undefined;
 }
 
+/** Element für Speichern/Export bereinigen; leere Elemente → null */
+function cleanItem(it: DojoItem): Record<string, unknown> | null {
+  const trimEnd = (t: string) => t.replace(/\s+$/, '');
+  switch (it.kind) {
+    case 'text':
+      return it.text.trim() ? { id: it.id, kind: it.kind, text: trimEnd(it.text) } : null;
+    case 'level': {
+      if (!it.title.trim() && !it.text.trim()) return null;
+      return { id: it.id, kind: it.kind, title: it.title.trim(), ...(it.tag?.trim() ? { tag: it.tag.trim() } : {}), text: trimEnd(it.text) };
+    }
+    case 'instruction': {
+      if (!it.title?.trim() && !it.text.trim()) return null;
+      return {
+        id: it.id,
+        kind: it.kind,
+        ...(it.title?.trim() ? { title: it.title.trim() } : {}),
+        ...(it.icon?.trim() ? { icon: it.icon.trim() } : {}),
+        text: trimEnd(it.text),
+      };
+    }
+    case 'table': {
+      const norm = (r: string[]) => Array.from({ length: TABLE_COLS }, (_, c) => (r[c] ?? '').trim());
+      const rows = it.rows.map(norm).filter((r) => r.some(Boolean));
+      const head = it.head ? norm(it.head) : undefined;
+      const hasHead = !!head?.some(Boolean);
+      if (!rows.length && !hasHead) return null;
+      return { id: it.id, kind: it.kind, ...(hasHead ? { head } : {}), rows };
+    }
+    case 'links': {
+      const links = it.links.filter((l) => l.ref).map((l) => ({ kind: l.kind, ref: l.ref, ...(l.label?.trim() ? { label: l.label.trim() } : {}) }));
+      return links.length ? { id: it.id, kind: it.kind, links } : null;
+    }
+  }
+}
+
 /** Für Speichern und Export: leere Felder entfernen, Reihenfolge der Schlüssel festlegen */
 export function cleanDojoPlan(p: DojoPlan): DojoPlan {
   const out: DojoPlan = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     planId: p.planId.trim() || planKeyOfDojo(p),
     title: p.title.trim(),
     showTotal: p.showTotal,
@@ -267,19 +368,9 @@ export function cleanDojoPlan(p: DojoPlan): DojoPlan {
       if (typeof b.minutes === 'number' && b.minutes >= 0) base['minutes'] = b.minutes;
       if (b.durationText?.trim()) base['durationText'] = b.durationText.trim();
     }
-    if (b.content?.trim()) base['content'] = b.content.replace(/\s+$/, '');
-    if (b.type === 'highlight' && b.tag?.trim()) base['tag'] = b.tag.trim();
-    if (b.type === 'section') {
-      const levels = (b.levels ?? [])
-        .map((l) => ({ title: l.title.trim(), description: l.description.replace(/\s+$/, ''), ...(l.tag?.trim() ? { tag: l.tag.trim() } : {}) }))
-        .filter((l) => l.title || l.description);
-      if (levels.length) base['levels'] = levels;
-      const instructions = (b.instructions ?? [])
-        .map((x) => ({ ...(x.title?.trim() ? { title: x.title.trim() } : {}), content: x.content.replace(/\s+$/, '') }))
-        .filter((x) => x.title || x.content);
-      if (instructions.length) base['instructions'] = instructions;
-    }
-    if (b.links?.length) base['links'] = b.links.map((l) => ({ kind: l.kind, ref: l.ref, ...(l.label?.trim() ? { label: l.label.trim() } : {}) }));
+    const tags = parseTags(b.tags ?? []);
+    if (tags.length) base['tags'] = tags;
+    base['items'] = (b.items ?? []).map(cleanItem).filter((x) => !!x);
     out.blocks.push(base as unknown as DojoBlock);
   }
   return out;
@@ -300,4 +391,26 @@ export function validateDojoPlan(p: DojoPlan): string[] {
     if (b.type === 'section' && b.minutes !== undefined && (!Number.isFinite(b.minutes) || b.minutes < 0)) errors.push(`Block ${i + 1}: Minuten müssen eine Zahl ≥ 0 sein.`);
   });
   return errors;
+}
+
+/**
+ * Element verschieben – innerhalb eines Bausteins oder in einen anderen.
+ * `toIndex` ist die Einfügestelle in der Ziel-Liste, wie sie VOR dem Herausnehmen aussieht (0 … Länge).
+ */
+export function transferItem(blocks: readonly DojoBlock[], fromBlock: string, fromIndex: number, toBlock: string, toIndex: number): DojoBlock[] {
+  const src = blocks.find((b) => b.id === fromBlock);
+  const dst = blocks.find((b) => b.id === toBlock);
+  const item = src?.items[fromIndex];
+  if (!src || !dst || !item) return [...blocks];
+  let at = Math.max(0, Math.min(toIndex, dst.items.length));
+  if (src === dst) {
+    if (at > fromIndex) at--;
+    if (at === fromIndex) return [...blocks];
+  }
+  return blocks.map((b) => {
+    let items = b.items;
+    if (b.id === fromBlock) items = items.filter((_, k) => k !== fromIndex);
+    if (b.id === toBlock) items = [...items.slice(0, at), item, ...items.slice(at)];
+    return items === b.items ? b : { ...b, items };
+  });
 }

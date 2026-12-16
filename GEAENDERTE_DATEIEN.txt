@@ -67,3 +67,15 @@ src/app/features/dojo/dojo-viewer/dojo-viewer.component.html + .ts + .scss
 src/app/features/dojo/dojo-list/dojo-list.component.ts
 public/data/trainingsplan.schema.json
 docs/TRAININGSPLAENE.md, docs/ANALYSE.md
+
+Trainingsplan-Editor flexibel, Format Version 2 (16.12.2026):
+src/styles.scss
+src/app/core/models/dojo-plan.model.ts
+src/app/core/utils/dojo-plan.utils.ts + .spec.ts
+src/app/core/utils/dojo-html.utils.ts
+src/app/core/services/dojo-plan-store.service.ts
+src/app/shared/drag-list/drag-group.directive.ts                (neu)
+src/app/features/dojo/dojo-editor/dojo-editor.component.html + .ts + .scss
+src/app/features/dojo/dojo-viewer/dojo-viewer.component.html + .ts + .scss
+public/data/trainingsplan.schema.json
+docs/TRAININGSPLAENE.md, docs/ANALYSE.md

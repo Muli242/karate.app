@@ -2,9 +2,13 @@
  * Trainingsplan für das Training im Dojo (Abschnitt „Trainingspläne“, Nachfolger von SuperGenerator.html).
  * Nicht zu verwechseln mit den Kihon-/Bunkai-Plänen in „Formen & Anwendung“ (training-plan.model.ts).
  * Format: siehe docs/TRAININGSPLAENE.md und public/data/trainingsplan.schema.json.
+ *
+ * Version 2: Jeder Baustein hat Tags und eine frei sortierbare Liste von Elementen (Text, Level-Block,
+ * Anweisung, Tabelle, Verweise). Elemente lassen sich innerhalb eines Bausteins und zwischen Bausteinen verschieben.
+ * Dateien der Version 1 und des alten Generators werden beim Laden umgewandelt.
  */
 export interface DojoPlan {
-  schemaVersion: 1;
+  schemaVersion: 2;
   /** eindeutige Kennung, auch Teil der Adresse */
   planId: string;
   title: string;
@@ -28,25 +32,63 @@ export interface DojoLink {
   label?: string;
 }
 
-/** Level-Block innerhalb eines Abschnitts, z. B. „Anfänger“ / „Fortgeschrittene“ */
-export interface DojoLevel {
-  title: string;
-  description: string;
-  tag?: string;
+// ---------- Elemente innerhalb eines Bausteins ----------
+
+export type DojoItemKind = 'text' | 'level' | 'instruction' | 'table' | 'links';
+
+interface ItemBase {
+  /** stabile Kennung (Sortieren, Verschieben) */
+  id: string;
 }
 
-/** Anweisungsbox innerhalb eines Abschnitts – Ansage an die Gruppe bzw. Aufgabe, z. B. „Partnerwechsel nach jeder Runde“ */
-export interface DojoInstruction {
-  /** Überschrift der Box; leer = „Anweisung“ */
-  title?: string;
-  content: string;
+/** Freitext (Textformat: **fett**, Listen, Unterpunkte) */
+export interface DojoTextItem extends ItemBase {
+  kind: 'text';
+  text: string;
 }
+
+/** Level-Block, z. B. „Anfänger“ / „Fortgeschrittene“ */
+export interface DojoLevelItem extends ItemBase {
+  kind: 'level';
+  title: string;
+  tag?: string;
+  text: string;
+}
+
+/** Anweisung – Ansage an die Gruppe; Symbol frei wählbar (leer = keins) */
+export interface DojoInstructionItem extends ItemBase {
+  kind: 'instruction';
+  title?: string;
+  icon?: string;
+  text: string;
+}
+
+/** Tabelle mit 3 Spalten; Zellen erlauben **fett** */
+export interface DojoTableItem extends ItemBase {
+  kind: 'table';
+  /** Kopfzeile (3 Zellen), optional */
+  head?: string[];
+  rows: string[][];
+}
+
+/** Verweise auf Fibel, Kata, Formen & Anwendung */
+export interface DojoLinksItem extends ItemBase {
+  kind: 'links';
+  links: DojoLink[];
+}
+
+export type DojoItem = DojoTextItem | DojoLevelItem | DojoInstructionItem | DojoTableItem | DojoLinksItem;
+
+export const TABLE_COLS = 3;
+
+// ---------- Bausteine ----------
 
 interface BlockBase {
   id: string;
   title: string;
-  content?: string;
-  links?: DojoLink[];
+  /** frei vergebene Tags, z. B. „Kihon“, „Partner“, „ab 6. Kyu“ */
+  tags?: string[];
+  items: DojoItem[];
 }
 
 export interface DojoSection extends BlockBase {
@@ -55,8 +97,6 @@ export interface DojoSection extends BlockBase {
   minutes?: number;
   /** optionaler Anzeigetext statt „15 Min.“, z. B. „3 × 3 Min.“ */
   durationText?: string;
-  levels?: DojoLevel[];
-  instructions?: DojoInstruction[];
 }
 
 export interface DojoInfobox extends BlockBase {
@@ -65,7 +105,6 @@ export interface DojoInfobox extends BlockBase {
 
 export interface DojoHighlight extends BlockBase {
   type: 'highlight';
-  tag?: string;
 }
 
 export interface DojoNote extends BlockBase {
@@ -95,4 +134,20 @@ export const DOJO_BLOCK_ICON: Record<DojoBlockType, string> = {
   infobox: 'ℹ',
   highlight: '★',
   note: '¶',
+};
+
+export const DOJO_ITEM_LABEL: Record<DojoItemKind, string> = {
+  text: 'Text',
+  level: 'Level-Block',
+  instruction: 'Anweisung',
+  table: 'Tabelle',
+  links: 'Verweise',
+};
+
+export const DOJO_ITEM_ICON: Record<DojoItemKind, string> = {
+  text: '¶',
+  level: '◧',
+  instruction: '!',
+  table: '▤',
+  links: '↗',
 };

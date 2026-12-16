@@ -1,6 +1,6 @@
 # Trainingspläne (Dojo) – Bedienung und Datenformat
 
-Stand: 15.12.2026 · Menü **Trainingspläne** (`#/trainingsplaene`) · Nachfolger des Trainingsplan-Generators (`SuperGenerator.html`).
+Stand: 16.12.2026 · Menü **Trainingspläne** (`#/trainingsplaene`) · Nachfolger des Trainingsplan-Generators (`SuperGenerator.html`).
 Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
 
 ## Bedienung
@@ -21,35 +21,50 @@ Hintergrund und Entscheidungen: *claude/Analyse Trainingsplan-Generator.md*.
   Akzentfarbe für Titel, Nummern, Dauer, Tags, Randlinien und Aufzählungszeichen, getönte Kopfzeilen.
 - **Editor:** getrennt von der Ansicht (keine Live-Vorschau). Jede Änderung wird sofort als Entwurf gesichert; beim
   nächsten Öffnen wird ein nicht gespeicherter Entwurf angeboten (Wiederherstellen / Verwerfen). Löschen und Abbrechen
-  fragen nach. Bausteine per Ziehgriff oder Menü ⋮ verschieben, duplizieren, löschen; im Editor einzeln auf-/zuklappbar.
+  fragen nach. Bausteine per Ziehgriff ⠿ oder Menü ⋮ verschieben, duplizieren, löschen, „Neuer Abschnitt darunter“;
+  im Editor einzeln auf-/zuklappbar.
+- **Elemente frei anordnen:** Jeder Baustein enthält eine Liste von Elementen – Text, Level-Block, Anweisung, Tabelle,
+  Verweise – in beliebiger Reihenfolge und Anzahl (Knöpfe „＋ …“ unter dem Baustein). Verschieben:
+  - am Griff ⠿ ziehen – innerhalb des Bausteins **und in andere (aufgeklappte) Bausteine**;
+  - Menü ⋮ des Elements: Nach oben/unten (am Rand weiter in den vorigen bzw. nächsten Baustein), **Verschieben nach …**
+    (Auswahl des Ziel-Bausteins, auch eingeklappte), Duplizieren, Löschen (leere Elemente ohne Rückfrage).
+- **Tags** an jedem Baustein: eintippen und Enter (oder Komma), mehrere mit Komma; mit ‹ › umsortieren, ✕ entfernt.
+  In der Ansicht unter dem Titel.
 - **Import:** neue Dateien und Dateien des alten Generators. Gibt es den Plan schon, fragt die App vor dem Ersetzen.
 
 ## Bausteine
 
-| Typ | Felder | Darstellung |
+| Typ | Kopf | Darstellung |
 |---|---|---|
-| `section` Abschnitt | Titel, Minuten, Anzeigetext (optional), Inhalt, Level-Blöcke (Titel, Tag, Beschreibung), Anweisungsboxen (Überschrift, Text), Verweise | Karte mit Nummer und Dauer-Abzeichen; Anweisungsbox gelb-orange mit 📣 |
-| `infobox` Infobox | Titel, Inhalt, Verweise | getönte Box (z. B. Legende) |
-| `highlight` Fokus-Block | Titel, Tag, Inhalt, Verweise | Randlinie links |
-| `note` Text / Trenner | Überschrift (leer = nur Linie), Text | Zwischenüberschrift mit Linie |
+| `section` Abschnitt | Titel, Minuten, Anzeigetext (optional), Tags | Karte mit Nummer und Dauer-Abzeichen |
+| `infobox` Infobox | Titel, Tags | getönte Box (z. B. Legende) |
+| `highlight` Fokus-Block | Titel, Tags | Randlinie links |
+| `note` Text / Trenner | Überschrift (leer = nur Linie), Tags | Zwischenüberschrift mit Linie |
 
-**Anweisungsbox** (nur Abschnitt, beliebig viele): Ansage an die Gruppe, z. B. Ablauf, Paarbildung, Partnerwechsel.
-Überschrift optional (leer = „ANWEISUNG“). Reihenfolge im Abschnitt: Inhalt → Level-Blöcke → Anweisungsboxen → Verweise.
+Alle Bausteine haben dieselben **Elemente** (`items`), frei sortierbar und zwischen Bausteinen verschiebbar:
 
-**Textformat** (Inhalt, Level-Beschreibung und Anweisungsbox): `**fett**`, Listen mit `- `, Unterpunkte mit `  - ` (zwei Leerzeichen),
-Leerzeile = neuer Absatz. Die Knöpfe „• Liste“ und „↳ Unterpunkt“ setzen das Zeichen immer an den Zeilenanfang.
+| Element | Felder | Darstellung |
+|---|---|---|
+| `text` Text | Text | Absätze und Listen |
+| `level` Level-Block | Titel, Tag, Beschreibung | Kasten mit Titel und Tag (z. B. „Anfänger · 9.–7. Kyu“) |
+| `instruction` Anweisung | Überschrift (optional), Symbol (optional, z. B. 🔔), Text – auch als Liste | gelb-orange Box; ohne Überschrift steht das Symbol links neben dem Text, ohne Symbol gibt es keins |
+| `table` Tabelle | Kopfzeile (abschaltbar), Zeilen mit je 3 Zellen | Tabelle; Zeilen über ⋮ einfügen (darüber/darunter), verschieben, löschen |
+| `links` Verweise | Fibel-Kapitel, Kata, Plan aus „Formen & Anwendung“ | Chips (in der App antippbar), im HTML-Export „Siehe: …“ |
 
-**Verweise:** Fibel-Kapitel, Kata (öffnet den Kata-Trainer) oder Plan aus „Formen & Anwendung“ – Auswahl aus Listen.
+**Textformat** (Text, Beschreibung, Anweisung, Tabellenzellen): `**fett**`, Listen mit `- `, Unterpunkte mit `  - `
+(zwei Leerzeichen), Leerzeile = neuer Absatz. Die Knöpfe „• Liste“ und „↳ Unterpunkt“ setzen das Zeichen immer an den Zeilenanfang.
 
 **Nummerierung und Dauer:** Nummern vergibt die App (abschaltbar), die Gesamtdauer ist die Summe der Minuten.
 
-## Datenformat (Version 1)
+## Datenformat (Version 2)
 
-Schema: `public/data/trainingsplan.schema.json`
+Schema: `public/data/trainingsplan.schema.json`. Dateien der Version 1 (Felder `content`, `levels`, `instructions`,
+`links`, `tag`) werden beim Import und beim Start der App automatisch umgewandelt: Text → Level-Blöcke → Anweisungen →
+Verweise, `tag` → `tags`.
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "planId": "montag-kyu-2026-12-14",
   "title": "Montagstraining Kyu-Gruppe",
   "subtitle": "Schwerpunkt Hüfteinsatz",
@@ -57,17 +72,22 @@ Schema: `public/data/trainingsplan.schema.json`
   "showTotal": true,
   "numbering": true,
   "blocks": [
-    { "id": "sec-aufw", "type": "section", "title": "Aufwärmen", "minutes": 15, "content": "- Laufen\n- Mobilisation\n  - Hüfte\n  - Schultern" },
-    { "id": "sec-kum", "type": "section", "title": "Kumite", "minutes": 9, "durationText": "3 × 3 Min.",
-      "levels": [
-        { "title": "Anfänger", "tag": "9.–7. Kyu", "description": "**Gohon Kumite** Jodan/Chudan" },
-        { "title": "Fortgeschrittene", "tag": "ab 6. Kyu", "description": "Kihon Ippon Kumite" }
-      ],
-      "instructions": [{ "title": "Ablauf", "content": "- nach jeder Runde **Partnerwechsel**" }],
-      "links": [{ "kind": "fibel", "ref": "kapitel-10" }, { "kind": "kata", "ref": "heian-shodan" }] },
-    { "id": "info-leg", "type": "infobox", "title": "Legende", "content": "**EX** = Exercise-Block" },
-    { "id": "hl-1", "type": "highlight", "title": "Fokus des Tages", "tag": "Hüfte", "content": "Hüfte vor Arm" },
-    { "id": "note-1", "type": "note", "title": "Abschluss", "content": "Mokuso, Dojo Kun" }
+    { "id": "sec-aufw", "type": "section", "title": "Aufwärmen", "minutes": 15,
+      "items": [{ "id": "i1", "kind": "text", "text": "- Laufen\n- Mobilisation\n  - Hüfte\n  - Schultern" }] },
+    { "id": "sec-kihon", "type": "section", "title": "Kihon", "minutes": 20, "tags": ["Kihon", "alle Gürtel"],
+      "items": [
+        { "id": "i2", "kind": "table", "head": ["Technik", "Stand", "Wdh."],
+          "rows": [["**Oi-zuki**", "Zenkutsu-dachi", "10×"], ["Mae-geri", "Kokutsu-dachi", "5× je Seite"]] },
+        { "id": "i3", "kind": "instruction", "title": "Ablauf", "text": "- auf Zählung\n- zurück in Kamae" }
+      ] },
+    { "id": "sec-kum", "type": "section", "title": "Kumite", "minutes": 9, "durationText": "3 × 3 Min.", "tags": ["Partner"],
+      "items": [
+        { "id": "i4", "kind": "level", "title": "Anfänger", "tag": "9.–7. Kyu", "text": "**Gohon Kumite** Jodan/Chudan" },
+        { "id": "i5", "kind": "instruction", "icon": "🔔", "text": "Nach jeder Runde **Partnerwechsel**" },
+        { "id": "i6", "kind": "links", "links": [{ "kind": "fibel", "ref": "kapitel-10" }, { "kind": "kata", "ref": "heian-shodan" }] }
+      ] },
+    { "id": "info-leg", "type": "infobox", "title": "Legende", "items": [{ "id": "i7", "kind": "text", "text": "**EX** = Exercise-Block" }] },
+    { "id": "note-1", "type": "note", "title": "Abschluss", "items": [{ "id": "i8", "kind": "text", "text": "Mokuso, Dojo Kun" }] }
   ]
 }
 ```

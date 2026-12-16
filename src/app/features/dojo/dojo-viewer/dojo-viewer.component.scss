@@ -95,11 +95,18 @@
   font-weight: 700;
   text-align: left;
   cursor: pointer;
+  flex-wrap: wrap;
+  row-gap: 0.3rem;
 
   > span:first-child:not(.num) {
-    flex: 1;
+    flex: 1 1 8rem;
     min-width: 0;
   }
+}
+
+.box-title {
+  flex: 1 1 8rem;
+  min-width: 0;
 }
 
 .num {
@@ -115,7 +122,7 @@
 }
 
 .sec-title {
-  flex: 1;
+  flex: 1 1 8rem;
   min-width: 0;
   font-size: 1.05rem;
 }
@@ -151,8 +158,12 @@
   font-size: 0.95rem;
 }
 
-.level {
+/* Elemente in gespeicherter Reihenfolge, gleichmäßiger Abstand */
+.it + .it {
   margin-top: 0.6rem;
+}
+
+.level {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -161,7 +172,6 @@
 
 /* Anweisungsbox: Ansage an die Gruppe – Warnfarbe, damit sie sich von Level-Blöcken und Infobox abhebt */
 .instr {
-  margin-top: 0.6rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
   border-left: 4px solid var(--warn);
@@ -178,11 +188,36 @@
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.3px;
-  text-transform: uppercase;
 }
 
 .instr-icon {
   font-size: 0.95rem;
+}
+
+/* Symbol ohne Überschrift: links neben dem Text */
+.instr.icon-left {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+
+  .instr-icon {
+    line-height: 1.55;
+  }
+}
+
+/* Tags im Kopf: eigene Zeile unter dem Titel, bündig mit dem Titel */
+.head-tags {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  order: 10;
+  gap: 0.3rem;
+  font-weight: 400;
+}
+
+.sec-head .num ~ .head-tags {
+  padding-left: 2.5rem;
 }
 
 .level-head {
@@ -252,7 +287,41 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 0.6rem;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+}
+
+/* Tabelle (3 Spalten); auf schmalen Handys waagerecht scrollbar */
+.tbl-wrap {
+  overflow-x: auto;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+  }
 }
 
 .chip {
@@ -380,6 +449,24 @@
 
   .instr-head {
     color: var(--p-warn) !important;
+  }
+
+  .tbl {
+    break-inside: avoid;
+
+    th,
+    td {
+      border-color: color-mix(in srgb, var(--p-accent) 25%, #fff) !important;
+      color: var(--p-text) !important;
+    }
+
+    th {
+      background: color-mix(in srgb, var(--p-accent) 10%, #fff) !important;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--p-accent) 4%, #fff) !important;
+    }
   }
 
   .tag {

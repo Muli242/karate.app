@@ -98,6 +98,10 @@ export class DojoViewerComponent implements OnInit {
     return c ? `Fibel ${c.number}: ${c.title}` : 'Karate-Fibel';
   }
 
+  protected hasHead(head: string[] | undefined): boolean {
+    return !!head?.some((c) => c.trim());
+  }
+
   protected linkIcon(l: DojoLink): string {
     return l.kind === 'kata' ? '形' : l.kind === 'formen' ? '分' : '書';
   }

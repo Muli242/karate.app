@@ -575,7 +575,8 @@ label.btn {
   border-radius: var(--radius-md);
 }
 
-.drag-active {
+.drag-active,
+.dg-active {
   user-select: none;
   -webkit-user-select: none;
 }

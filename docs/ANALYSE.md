@@ -1,6 +1,6 @@
 # Karate App – Analyse und Stand
 
-Stand: 15.12.2026 · Projekt `karate-do-trainer` v3.x (Angular 18, Android-APK + PWA)
+Stand: 16.12.2026 · Projekt `karate-do-trainer` v3.x (Angular 18, Android-APK + PWA)
 
 ## Ausgangslage
 
@@ -235,6 +235,21 @@ Anleitung: `docs/ANDROID_APK.md`.
 - **Anweisungsbox (15.12.2026, 9):** Abschnitte haben neben Level-Blöcken und Verweisen jetzt beliebig viele
   Anweisungsboxen (`instructions: [{ title?, content }]`, Textformat wie Inhalt; leere Überschrift = „Anweisung“).
   Darstellung in Warnfarbe (`--warn`) mit 📣, in Ansicht, Druck/PDF und HTML-Export; Schema ergänzt. 1 neuer Test.
+
+## v3.x (16.12.2026) – Trainingsplan-Editor flexibel (Datenformat Version 2)
+
+- **Elemente statt fester Felder:** Jeder Baustein (Abschnitt, Infobox, Fokus-Block, Text/Trenner) hat eine frei
+  sortierbare Liste `items` mit Text, Level-Block, Anweisung, Tabelle und Verweisen – beliebig viele, beliebige Reihenfolge.
+- **Verschieben:** Elemente am Griff ⠿ ziehen, auch in andere aufgeklappte Bausteine (neue Direktive
+  `shared/drag-list/drag-group.directive.ts`, Einfüge-Linie zeigt das Ziel); Menü ⋮: Nach oben/unten (am Rand in den
+  Nachbar-Baustein), „Verschieben nach …“ (jeder Baustein), Duplizieren, Löschen. Bausteine zusätzlich „Neuer Abschnitt darunter“.
+- **Tags** an jedem Baustein (Enter/Komma, umsortierbar), in der Ansicht unter dem Titel. Der einzelne Tag des
+  Fokus-Blocks geht darin auf.
+- **Anweisung:** kein festes Symbol mehr (📣 entfällt); Überschrift und Symbol optional, Text mit Listen.
+- **Tabelle:** 3 Spalten, Kopfzeile abschaltbar, Zeilen nach Bedarf (einfügen darüber/darunter, verschieben, löschen),
+  Zellen mit Textformat; in Ansicht, Druck/PDF und HTML-Export.
+- **Format Version 2** (`schemaVersion: 2`, Schema neu). Version 1 und alte Generator-Dateien werden beim Import, gespeicherte
+  Pläne und Entwürfe beim Start umgewandelt. Export immer Version 2. Neue Tests: Umwandlung, Tabellen/Tags, Verschieben (3).
 
 ## Offene Punkte / nächste Schritte
 
